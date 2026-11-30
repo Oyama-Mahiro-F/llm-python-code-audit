@@ -1,0 +1,133 @@
+{
+ "aggregate": {
+  "n_vulns": 8,
+  "total_candidates": 14,
+  "TP": 0,
+  "FP": 0,
+  "Unconfirmed": 14,
+  "vulns_with_tp_on_truth": 0
+ },
+ "per_vuln": [
+  {
+   "vuln_id": "CVE-2023-26145",
+   "cwes": [
+    "CWE-78"
+   ],
+   "repo": "https://github.com/dgilland/pydash",
+   "sast_alerts": 0,
+   "llm_alerts": null,
+   "counts": {
+    "TP": 0,
+    "FP": 0,
+    "Unconfirmed": 0
+   },
+   "tp_on_truth_file": false
+  },
+  {
+   "vuln_id": "CVE-2023-32309",
+   "cwes": [
+    "CWE-22"
+   ],
+   "repo": "https://github.com/facelessuser/pymdown-extensions",
+   "sast_alerts": 1,
+   "llm_alerts": null,
+   "counts": {
+    "TP": 0,
+    "FP": 0,
+    "Unconfirmed": 1
+   },
+   "tp_on_truth_file": false
+  },
+  {
+   "vuln_id": "CVE-2023-41040",
+   "cwes": [
+    "CWE-22"
+   ],
+   "repo": "https://github.com/gitpython-developers/GitPython",
+   "sast_alerts": 0,
+   "llm_alerts": null,
+   "counts": {
+    "TP": 0,
+    "FP": 0,
+    "Unconfirmed": 0
+   },
+   "tp_on_truth_file": false
+  },
+  {
+   "vuln_id": "CVE-2024-47164",
+   "cwes": [
+    "CWE-22"
+   ],
+   "repo": "https://github.com/gradio-app/gradio",
+   "sast_alerts": 6,
+   "llm_alerts": null,
+   "counts": {
+    "TP": 0,
+    "FP": 0,
+    "Unconfirmed": 6
+   },
+   "tp_on_truth_file": false
+  },
+  {
+   "vuln_id": "CVE-2024-4941",
+   "cwes": [
+    "CWE-22"
+   ],
+   "repo": "https://github.com/gradio-app/gradio",
+   "sast_alerts": 4,
+   "llm_alerts": null,
+   "counts": {
+    "TP": 0,
+    "FP": 0,
+    "Unconfirmed": 4
+   },
+   "tp_on_truth_file": false
+  },
+  {
+   "vuln_id": "CVE-2024-51998",
+   "cwes": [
+    "CWE-22"
+   ],
+   "repo": "https://github.com/dgtlmoon/changedetection.io",
+   "sast_alerts": 3,
+   "llm_alerts": null,
+   "counts": {
+    "TP": 0,
+    "FP": 0,
+    "Unconfirmed": 3
+   },
+   "tp_on_truth_file": false
+  },
+  {
+   "vuln_id": "CVE-2025-58180",
+   "cwes": [
+    "CWE-78"
+   ],
+   "repo": "https://github.com/OctoPrint/OctoPrint",
+   "sast_alerts": 0,
+   "llm_alerts": null,
+   "counts": {
+    "TP": 0,
+    "FP": 0,
+    "Unconfirmed": 0
+   },
+   "tp_on_truth_file": false
+  },
+  {
+   "vuln_id": "CVE-2025-58438",
+   "cwes": [
+    "CWE-22"
+   ],
+   "repo": "https://github.com/jjjake/internetarchive",
+   "sast_alerts": 0,
+   "llm_alerts": null,
+   "counts": {
+    "TP": 0,
+    "FP": 0,
+    "Unconfirmed": 0
+   },
+   "tp_on_truth_file": false
+  }
+ ],
+ "note": "审计单元=修复 commit 触及的 .py 文件;真值=CWE 标签 + 文件位置。未确认不计入误报(已知局限:跨文件依赖/类方法/环境)。"
+}

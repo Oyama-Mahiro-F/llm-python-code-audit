@@ -332,7 +332,44 @@ Semgrep 的 `command injection` 规则把 CWE 记为 CWE-94(代码注入,父类)
 
 ---
 
-## 十、已知局限(与方案 4.5 对应)
+## 十、Vul4Py 子集跑批(2026-12-01,真实数据集首跑)
+
+**接入方式**(`auditor/dataset_vul4py.py`):Vul4Py v2 的 `dataset/vul4py.csv`
+(repo_url + fix_commit) → CWE 标签经 **OSV API** 取得 → 只保留注入类
+(`CWE-78/22`)共 **8 条** → 浅取 fix commit 及其父(`git fetch --depth 2`),
+**审计单元 = 修复 commit 触及的 .py 文件**(漏洞就在被修复的位置,这是可自动构造的
+最小真值单元;被拒的条目与原因见 `records/dataset_manifest_vul4py.json`)。
+
+**mock 后端消融(同一批候选、只换后端)** — `records/batch_vul4py/ablation_report.md`:
+
+| mock 后端 | 候选 | TP | FP | 未确认 | 真值文件上取得 TP 的漏洞数 |
+|---|---|---|---|---|---|
+| template(仅内置模板) | 14 | **0** | 0 | 14 | 0 |
+| deepseek(LLM 生成 mock) | 14 | **3** | 0 | 11 | **2** |
+
+- 模板后端 13 条直接失败于"该 CWE 无内置模板";换 LLM 生成后 **TP 0→3**,且 3 条全部
+  落在真值文件上 —— **"LLM 生成 mock 覆盖真实代码"这一判断在真实数据上得到实证**;
+- 剩余 11 条未确认的归因:harness 执行失败 5(真实代码的依赖/接口)、payload 执行抛错 4
+  (payload 与真实函数签名不匹配)、提取失败 1、无模板 1 —— 全部如实计入"未确认",
+  **不计入误报**;
+- 候选覆盖率 50%(8 条中 4 条 SAST 有候选,LLM 通道按 4 函数/条的预算未产出)——
+  需在报告中单列,不能与"分诊精确率"混为一谈;
+- 边界:Vul4Py 中 **无带 CWE-89 标签的样本**,故 SQL 注入类结论仍来自自建案例。
+
+跑批命令(多阶段,容器步骤由 shell 代执行):
+
+```bash
+python -m auditor.dataset_vul4py fetch && python -m auditor.dataset_vul4py manifest
+python -m auditor.batch_vul4py scan && bash records/batch_vul4py/semgrep_all.sh
+python -m auditor.batch_vul4py prepare --mock-backend deepseek --with-llm
+bash records/batch_vul4py/sandbox_all.sh
+python -m auditor.batch_vul4py collect
+# 消融对照(另存目录):--out-dir records/batch_vul4py_template --mock-backend template
+```
+
+---
+
+## 十一、已知局限(与方案 4.5 对应)
 
 1. Extract 仅取**同文件**函数与被引用的模块级常量,丢失跨文件全局状态
    与净化逻辑;此类样本将按三分类口径归入"**未确认**",如实统计;

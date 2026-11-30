@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+set -u
+export MSYS_NO_PATHCONV=1
+echo "semgrep batch start"
+echo "--- CVE-2023-26145 ---"
+docker run --rm -v "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2023-26145/files:/src" -e SEMGREP_SEND_METRICS=off semgrep/semgrep:latest semgrep scan --json --config p/default /src > "D:/university_learning/4.1/信息安全工程概论/06-代码/records/batch_vul4py/CVE-2023-26145.semgrep.json" 2> "D:/university_learning/4.1/信息安全工程概论/06-代码/records/batch_vul4py/CVE-2023-26145.semgrep.err"
+echo "--- CVE-2023-32309 ---"
+docker run --rm -v "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2023-32309/files:/src" -e SEMGREP_SEND_METRICS=off semgrep/semgrep:latest semgrep scan --json --config p/default /src > "D:/university_learning/4.1/信息安全工程概论/06-代码/records/batch_vul4py/CVE-2023-32309.semgrep.json" 2> "D:/university_learning/4.1/信息安全工程概论/06-代码/records/batch_vul4py/CVE-2023-32309.semgrep.err"
+echo "--- CVE-2023-41040 ---"
+docker run --rm -v "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2023-41040/files:/src" -e SEMGREP_SEND_METRICS=off semgrep/semgrep:latest semgrep scan --json --config p/default /src > "D:/university_learning/4.1/信息安全工程概论/06-代码/records/batch_vul4py/CVE-2023-41040.semgrep.json" 2> "D:/university_learning/4.1/信息安全工程概论/06-代码/records/batch_vul4py/CVE-2023-41040.semgrep.err"
+echo "--- CVE-2024-47164 ---"
+docker run --rm -v "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2024-47164/files:/src" -e SEMGREP_SEND_METRICS=off semgrep/semgrep:latest semgrep scan --json --config p/default /src > "D:/university_learning/4.1/信息安全工程概论/06-代码/records/batch_vul4py/CVE-2024-47164.semgrep.json" 2> "D:/university_learning/4.1/信息安全工程概论/06-代码/records/batch_vul4py/CVE-2024-47164.semgrep.err"
+echo "--- CVE-2024-4941 ---"
+docker run --rm -v "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2024-4941/files:/src" -e SEMGREP_SEND_METRICS=off semgrep/semgrep:latest semgrep scan --json --config p/default /src > "D:/university_learning/4.1/信息安全工程概论/06-代码/records/batch_vul4py/CVE-2024-4941.semgrep.json" 2> "D:/university_learning/4.1/信息安全工程概论/06-代码/records/batch_vul4py/CVE-2024-4941.semgrep.err"
+echo "--- CVE-2024-51998 ---"
+docker run --rm -v "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2024-51998/files:/src" -e SEMGREP_SEND_METRICS=off semgrep/semgrep:latest semgrep scan --json --config p/default /src > "D:/university_learning/4.1/信息安全工程概论/06-代码/records/batch_vul4py/CVE-2024-51998.semgrep.json" 2> "D:/university_learning/4.1/信息安全工程概论/06-代码/records/batch_vul4py/CVE-2024-51998.semgrep.err"
+echo "--- CVE-2025-58180 ---"
+docker run --rm -v "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2025-58180/files:/src" -e SEMGREP_SEND_METRICS=off semgrep/semgrep:latest semgrep scan --json --config p/default /src > "D:/university_learning/4.1/信息安全工程概论/06-代码/records/batch_vul4py/CVE-2025-58180.semgrep.json" 2> "D:/university_learning/4.1/信息安全工程概论/06-代码/records/batch_vul4py/CVE-2025-58180.semgrep.err"
+echo "--- CVE-2025-58438 ---"
+docker run --rm -v "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2025-58438/files:/src" -e SEMGREP_SEND_METRICS=off semgrep/semgrep:latest semgrep scan --json --config p/default /src > "D:/university_learning/4.1/信息安全工程概论/06-代码/records/batch_vul4py/CVE-2025-58438.semgrep.json" 2> "D:/university_learning/4.1/信息安全工程概论/06-代码/records/batch_vul4py/CVE-2025-58438.semgrep.err"
+echo "semgrep batch done"

@@ -49,3 +49,6 @@ desktop.ini
 
 # 第三方下载的设计模板(97MB,仅本地留存,不入库)
 99-归档/ppt模板（学术风答辩·20页）.pptx
+
+# Vul4Py 子集:被审计仓库的浅克隆(315MB,可重现,不入库)
+06-代码/dataset_raw/vul4py/repos/
