@@ -1,7 +1,7 @@
 # 06-代码 · 基于大语言模型的 Python 代码审计系统
 
 > 对应《项目方案》4.3 动态验证模块与开题 4.6 接口契约。
-> **当前状态(2026-11-26):多语言(含 PHP)+ 前端 + 三演示案例全部跑通**
+> **当前状态(2026-11-30):多语言(含 PHP)+ 前端 + 四个演示案例 + 指标/跑批脚手架**
 >
 > - 10/29:SAST 候选 → Extract → 模板 Mock → Docker 沙箱 → 模式 A 判定,2 条 CWE-89 → **TP×2**;
 > - 10/30:`llm_discover` 第二候选来源接入(真实 DeepSeek),合并验证 **TP=3**;
@@ -54,7 +54,9 @@
 │   ├── lang.py               多语言分发(.py / .php)
 │   ├── e2.py                 E2 消融报告(none/A/B/full 四配置)
 │   ├── dataset.py            数据集清单构建(S2:dataset_manifest.json)
-│   └── tests/                单元测试 36 项(extract 4 + llm_discover 9 + mock/verdict 23)
+│   ├── metrics.py            ★ 数据集指标(E1/E3/E5:精确率/召回率/未确认/成本)
+│   ├── benchmark.py          ★ 多案例跑批 + 指标汇总(老师反馈第 4 条)
+│   └── tests/                单元测试 61 项(extract 4 + llm 9 + mock/verdict 27 + 多语言/指标/案例)
 ├── records/                  实验记录(与任务书 3.2 各步骤产出一一对应)
 └── smoke_swerex.py           SWE-ReX 冒烟测试脚本
 ```
@@ -264,7 +266,7 @@ attempt 目录被清理,retry_trace 首行为其残留;修复措施:录制目录
 
 ---
 
-## 九、多语言 / 判定描述 / 前端 / 三案例(2026-11-26,落实老师反馈)
+## 九、多语言 / 判定描述 / 前端 / 演示案例(2026-11-26,落实老师反馈)
 
 ### 9.1 判定描述具体化(反馈第 1 条)
 
@@ -303,15 +305,17 @@ ZCode 会话沙箱),容器步骤会失败;界面会提示"本次未产生新判�
 历史运行结果。在标准终端(WSL2 / PowerShell)启动则无此限制。
 报告按 run_id 隔离(`run_<id>/audit_report.json`),多次运行互不覆盖。
 
-### 9.3 三个可演示案例(反馈第 3 条)
+### 9.3 四个可演示案例(反馈第 3 条 + 期末补充)
 
-见 [`demos/README.md`](demos/README.md)。三案例 **全部 TP**:
+见 [`demos/README.md`](demos/README.md)。前三案例为老师反馈落实版,`case4` 为期末补充的
+Python 命令注入案例;前三个已落盘 **全部 TP**,case4 在模板 mock 下同样可复现 TP:
 
 | 案例 | 语言/CWE | 候选来源 | CVE 参照 | SAST 规则集命中 |
 |---|---|---|---|---|
 | case1_php_sqli | PHP / CWE-89 | LLM 通道 | CVE-2019-15573 | p/default、p/php、p/security-audit、p/owasp-top-ten **均 0** |
 | case2_php_cmd | PHP / CWE-78 | SAST(p/default) | CVE-2019-9194 | 1 条(metadata 记 CWE-94,已归一) |
 | case3_python_path | Python / CWE-22 | LLM 通道 | CVE-2007-4559 | p/default **0** |
+| case4_python_cmd | Python / CWE-78 | 手工候选(演示用) | CVE-2024-3121 | 模板 mock,无需 DeepSeek Key |
 
 ### 9.4 PHP 支持的三个工程要点
 
@@ -329,6 +333,27 @@ Semgrep 的 `command injection` 规则把 CWE 记为 CWE-94(代码注入,父类)
 命令拼接的准确分类是 CWE-78。新增显式规则 `CWE_NORMALIZE_RULES`(仅在
 "消息含 command injection 且上报 CWE-94" 时触发),**原始值保留在 `cwe_reported`**,
 归一依据写入告警的 `cwe_normalization` 字段。
+
+### 9.6 数据集跑批与指标(老师反馈第 4 条 / D2–D3)
+
+`auditor/metrics.py` 从一份或多份 `audit_report.json` + 告警级 ground-truth 计算
+精确率、召回率、F1、误报率、动态验证确认率、未确认占比、抑制正确率、第三方复现率
+与成本;`auditor/benchmark.py` 负责多案例跑批和汇总。
+
+```bash
+cd 06-代码
+# 有 Docker 的标准环境:逐案例跑批 + 汇总
+.venv/Scripts/python.exe -m auditor.benchmark run \
+    --cases metrics/cases.example.json --out metrics/demo_run --mock-backend template
+# 只汇总已有报告(无 Docker 也可)
+.venv/Scripts/python.exe -m auditor.benchmark collect \
+    --cases metrics/cases.example.json --out metrics/demo_collect
+```
+
+输出 `metrics.json` / `metrics.md` / `findings.csv` 与零依赖 SVG 图。口径与
+cases.json schema 见 [`metrics/README.md`](metrics/README.md)。真实数据集
+(Vul4Py/SARD)接入时,把每个项目/告警文件按同样 schema 写进 cases.json 即可;
+报告必须如实记录数据集名称、许可证、抽样规则、真值构造与未确认样本。
 
 ---
 

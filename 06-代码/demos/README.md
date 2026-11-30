@@ -1,6 +1,7 @@
-# 三个可明确演示的案例
+# 四个可明确演示的案例
 
-> 对应老师 2026-11-22 反馈第 3 条:"我需要 3 个能够明确演示的例子,比如 php 漏洞"
+> 对应老师 2026-11-22 反馈第 3 条("3 个能够明确演示的例子,比如 php 漏洞");
+> 前三个为反馈落实版,`case4` 为期末补充的 Python 命令注入案例。
 > 每个案例都是**可独立运行的最小项目**:一个源文件 + 一条候选告警 + 完整证据链 +
 > 经 NVD 核验的真实 CVE 参照。
 
@@ -11,9 +12,10 @@
 | `case1_php_sqli` | PHP | SQL 注入(CWE-89) | **LLM 候选发现通道** | [CVE-2019-15573](https://nvd.nist.gov/vuln/detail/CVE-2019-15573)(CVSS 9.8) | TP |
 | `case2_php_cmd` | PHP | OS 命令注入(CWE-78) | **SAST 规则扫描**(p/default) | [CVE-2019-9194](https://nvd.nist.gov/vuln/detail/CVE-2019-9194) | TP |
 | `case3_python_path` | Python | 路径穿越(CWE-22) | **LLM 候选发现通道** | [CVE-2007-4559](https://nvd.nist.gov/vuln/detail/CVE-2007-4559) | TP |
+| `case4_python_cmd` | Python | OS 命令注入(CWE-78) | **手工候选**(演示用) | [CVE-2024-3121](https://nvd.nist.gov/vuln/detail/CVE-2024-3121) | TP(模板 mock,无需 Key) |
 
-**这组案例本身就在说明系统的价值**:三个案例中有两个(`case1`、`case3`)Semgrep 官方
-规则集(`p/default`、`p/php`、`p/security-audit`、`p/owasp-top-ten`)**全部零命中**,
+**这组案例本身就在说明系统的价值**:前三个案例中有两个(`case1`、`case3`)Semgrep
+官方规则集(`p/default`、`p/php`、`p/security-audit`、`p/owasp-top-ten`)**全部零命中**,
 只靠 SAST 会漏掉;而 LLM 通道找到后,仍必须通过沙箱动态验证才被采纳——**发现通道
 拓宽召回,验证环节守住精度**。
 
@@ -40,6 +42,14 @@
 - 为什么是漏洞:`../` 序列跳出预期目录,可读任意文件;未做 `realpath` 规范化与白名单;
 - 同类真实漏洞:Python `tarfile` 的 `extract/extractall`(CVE-2007-4559);
 - 附带演示:模块级常量 `REPORT_DIR` 被 Extract 一并提取(否则 harness 会 NameError)。
+
+### case4:Python 命令注入
+- 代码事实:`host` 经 `+` 拼接进 `cmd`(第 11 行),第 12 行交给 `os.system`;
+- 沙箱截获实参:`ping -c 1 127.0.0.1; echo zxq-demo-marker`;
+- 为什么是漏洞:shell 元字符 `;` 未过滤,payload 可追加任意命令;
+- 同类真实漏洞:lollms `create_conda_env` 的 `shell=True`(CVE-2024-3121);
+- 工程价值:模板 mock 已覆盖 Python CWE-78(`os.system`),本案例**不需要
+  DeepSeek Key** 即可端到端复现,适合验收现场快速演示。
 
 ## 复现(以 case1 为例)
 

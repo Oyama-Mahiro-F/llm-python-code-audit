@@ -54,6 +54,16 @@ CASES = [
         "note": "官方规则集零命中;同时演示模块级常量 REPORT_DIR 被 Extract 一并提取(否则 harness 会 NameError)。",
         "cwe_scope": ["CWE-89", "CWE-78", "CWE-22", "CWE-79"],
     },
+    {
+        "id": "case4_python_cmd",
+        "title": "案例 4:Python 命令注入",
+        "project": "demos/case4_python_cmd",
+        "alerts": "records/demos/case4_python_cmd/llm_candidates.json",
+        "run_id": "demo_case4_python_cmd",
+        "channel": "手工候选(演示用)",
+        "note": "模板 mock 覆盖 os.system,无需 DeepSeek Key;沙箱截获分号后的追加命令。",
+        "cwe_scope": ["CWE-89", "CWE-78", "CWE-22", "CWE-79"],
+    },
 ]
 
 

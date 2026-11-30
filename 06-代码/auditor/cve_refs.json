@@ -113,6 +113,17 @@
       "summary_zh": "Apache HTTP Server 2.4.50(CVE-2021-41773 修复不完整):路径穿越可将 URL 映射到配置目录之外",
       "pattern": "URL 路径解码后未规范化即拼接根目录",
       "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2021-42013"
+    },
+    {
+      "cwe": "CWE-78",
+      "cve_id": "CVE-2024-3121",
+      "language": "python",
+      "published": "2024-06-24",
+      "cvss": "3.3 LOW",
+      "nvd_cwe": "CWE-78",
+      "summary_zh": "lollms 5.9.0 的 create_conda_env 在 subprocess.Popen 中使用 shell=True,env_name/python_version 参数可注入任意命令",
+      "pattern": "外部参数拼接进 shell=True 的子进程命令",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2024-3121"
     }
   ]
 }

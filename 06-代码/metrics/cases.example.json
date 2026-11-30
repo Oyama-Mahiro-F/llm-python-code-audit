@@ -1,0 +1,78 @@
+{
+    "dataset":  "demo-cases",
+    "description":  "鍥涗釜鍙紨绀烘渚嬬殑鍛婅绾х湡鍊硷紱case4 闇€鍏堝湪鏍囧噯鐜璺戜竴娆＄敓鎴?audit_report.json",
+    "cases":  [
+                  {
+                      "case_id":  "case1_php_sqli",
+                      "project":  "../demos/case1_php_sqli",
+                      "alerts":  [
+                                     "../records/demos/case1_php_sqli/llm_candidates.json"
+                                 ],
+                      "run_id":  "demo_case1_php_sqli",
+                      "ground_truth":  {
+                                           "labels":  {
+                                                          "L-001":  {
+                                                                        "label":  "vulnerable",
+                                                                        "cwe":  "CWE-89",
+                                                                        "path":  "user_login.php"
+                                                                    }
+                                                      }
+                                       },
+                      "report":  "../records/demos/case1_php_sqli/audit_report.json"
+                  },
+                  {
+                      "case_id":  "case2_php_cmd",
+                      "project":  "../demos/case2_php_cmd",
+                      "alerts":  [
+                                     "../records/demos/case2_php_cmd/sast_alerts.json"
+                                 ],
+                      "run_id":  "demo_case2_php_cmd",
+                      "ground_truth":  {
+                                           "labels":  {
+                                                          "A-001":  {
+                                                                        "label":  "vulnerable",
+                                                                        "cwe":  "CWE-78",
+                                                                        "path":  "ping.php"
+                                                                    }
+                                                      }
+                                       },
+                      "report":  "../records/demos/case2_php_cmd/audit_report.json"
+                  },
+                  {
+                      "case_id":  "case3_python_path",
+                      "project":  "../demos/case3_python_path",
+                      "alerts":  [
+                                     "../records/demos/case3_python_path/llm_candidates.json"
+                                 ],
+                      "run_id":  "demo_case3_python_path",
+                      "ground_truth":  {
+                                           "labels":  {
+                                                          "L-001":  {
+                                                                        "label":  "vulnerable",
+                                                                        "cwe":  "CWE-22",
+                                                                        "path":  "report_reader.py"
+                                                                    }
+                                                      }
+                                       },
+                      "report":  "../records/demos/case3_python_path/audit_report.json"
+                  },
+                  {
+                      "case_id":  "case4_python_cmd",
+                      "project":  "../demos/case4_python_cmd",
+                      "alerts":  [
+                                     "../records/demos/case4_python_cmd/llm_candidates.json"
+                                 ],
+                      "run_id":  "demo_case4_python_cmd",
+                      "ground_truth":  {
+                                           "labels":  {
+                                                          "L-001":  {
+                                                                        "label":  "vulnerable",
+                                                                        "cwe":  "CWE-78",
+                                                                        "path":  "host_check.py"
+                                                                    }
+                                                      }
+                                       },
+                      "report":  "../records/demos/case4_python_cmd/audit_report.json"
+                  }
+              ]
+}

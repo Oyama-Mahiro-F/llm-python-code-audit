@@ -73,6 +73,7 @@
   - **②前端**：`frontend/app.py`（Streamlit）——选案例 → 运行 → 统计卡 + 逐条证据链（五段）+ 代码与 mock 并排 + 运行日志 + CVE 链接 + 复现命令；已实测（浏览器操作 + 截图）；
   - **③三个可演示案例**：`demos/`（PHP SQL 注入 / PHP 命令注入 / Python 路径穿越），**三案例全部 TP**；为支持 PHP 打通了多语言提取、PHP 沙箱（`php:8.2-cli`）与"接缝重定向"式 mock；其中两个案例 Semgrep 四种官方规则集全部零命中、由 LLM 通道发现——这正是双通道设计的实证；
   - 单元测试扩至 **53 项全过**；`README` 第九章记录实现细节与环境限制
+- [x] **D2–D3 脚手架（11/30）**：`auditor/metrics.py`（八项指标 + 成本 + SVG 图）与 `auditor/benchmark.py`（多案例跑批/汇总）落地，schema 与示例见 `06-代码/metrics/`；`case4_python_cmd`（Python CWE-78，模板 mock 无需 Key）补齐第四个演示案例；单测扩至 **61 项全过**。
 - [x] 工具链补全：`tree-sitter-php`、`streamlit`、`php:8.2-cli` 镜像；CWE 归一化规则（Semgrep 的 CWE-94 → CWE-78，原值保留可审计）
 
 ### 待完成（对照中期报告「下一步工作计划」）
