@@ -20,6 +20,8 @@ ALERT_89 = {"alert_id": "A-001", "cwe": "CWE-89",
             "message": "SQL 注入告警", "line": 20}
 ALERT_78 = {"alert_id": "A-078", "cwe": "CWE-78",
             "message": "os.system 命令注入告警", "line": 8}
+ALERT_79 = {"alert_id": "A-079", "cwe": "CWE-79",
+            "message": "XSS 告警(无模板,用于失败路径)", "line": 12}
 EXTRACT = {"ok": True, "sink_function": "run_command",
            "snippet_path": "unused"}
 
@@ -70,7 +72,7 @@ class TestMockGenTemplate(unittest.TestCase):
 
     def test_template_unsupported_cwe_fails_cleanly(self):
         with tempfile.TemporaryDirectory() as td:
-            info = mock_gen.generate(ALERT_78, EXTRACT, td)
+            info = mock_gen.generate(ALERT_79, EXTRACT, td)
             self.assertFalse(info["ok"])
             self.assertIn("no_template_for", info["error"])
 
@@ -101,16 +103,16 @@ class TestMockGenLLM(unittest.TestCase):
 
     def test_llm_bad_python_no_fallback_for_unsupported_cwe(self):
         with tempfile.TemporaryDirectory() as td:
-            rf = _replay_file(Path(td), "A-078::attempt1", BROKEN_PY)
-            info = mock_gen.generate(ALERT_78, EXTRACT, td, backend="replay",
+            rf = _replay_file(Path(td), "A-079::attempt1", BROKEN_PY)
+            info = mock_gen.generate(ALERT_79, EXTRACT, td, backend="replay",
                                      replay_file=rf)
             self.assertFalse(info["ok"])
             self.assertIn("no_template", info["error"])
 
     def test_blocklist_rejects_mock_that_calls_dangerous_api(self):
         with tempfile.TemporaryDirectory() as td:
-            rf = _replay_file(Path(td), "A-078::attempt1", BAD_MOCK_CALL)
-            info = mock_gen.generate(ALERT_78, EXTRACT, td, backend="replay",
+            rf = _replay_file(Path(td), "A-079::attempt1", BAD_MOCK_CALL)
+            info = mock_gen.generate(ALERT_79, EXTRACT, td, backend="replay",
                                      replay_file=rf)
             self.assertFalse(info["ok"])
             self.assertIn("危险调用形态", info["error"])

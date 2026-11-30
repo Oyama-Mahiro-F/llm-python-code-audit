@@ -53,6 +53,12 @@ DEMOS = {
         "channel": "LLM 候选发现通道",
         "note": "官方规则集零命中;同时演示模块级常量 REPORT_DIR 被一并提取",
     },
+    "案例 4:Python 命令注入(CWE-78)": {
+        "project": "demos/case4_python_cmd",
+        "alerts": "records/demos/case4_python_cmd/llm_candidates.json",
+        "channel": "手工候选(演示用)",
+        "note": "模板 mock 覆盖 os.system,无需 DeepSeek Key;首次运行需 Docker 标准环境",
+    },
     "综合样本集:4 文件 5 告警": {
         "project": "samples",
         "alerts": "records/sast_alerts_multi.json records/llm_candidates_multi.json",

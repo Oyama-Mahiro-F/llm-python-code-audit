@@ -116,6 +116,22 @@ def _install_mock():
     builtins.open = _fake_open
 '''
 
+# ---------------------------------------------------------------- Python 命令注入模板
+_PY_OS_SYSTEM_MOCK = '''\
+# --- mock 桩(模板生成,拦截 os.system 命令执行)---
+CAPTURED = {"sink_api": "os.system", "calls": []}
+
+
+def _fake_system(cmd):
+    CAPTURED["calls"].append({"args": str(cmd)})
+    return 0
+
+
+def _install_mock():
+    import os
+    os.system = _fake_system
+'''
+
 # ---------------------------------------------------------------- PHP 模板
 # PHP 内建函数无法 monkey-patch,改用组装期"接缝重定向":
 # harness 把业务片段中的 NAME(...) 改写为 __mock_NAME(...)(见 redirect 字段),
@@ -221,6 +237,15 @@ TEMPLATES = {
         "sink_api": "builtins.open",
         "cwe_scope": ["CWE-22"],
     },
+    "py:os.system": {
+        "language": "python",
+        "imports": ["import os"],
+        "mock_code": _PY_OS_SYSTEM_MOCK,
+        "payload_fn": _payload_const("127.0.0.1; echo " + MARKER),
+        "redirect": [],
+        "sink_api": "os.system",
+        "cwe_scope": ["CWE-78"],
+    },
     # ---------------- php ----------------
     "php:mysqli_query": {
         "language": "php",
@@ -255,6 +280,7 @@ TEMPLATES = {
 TEMPLATE_SELECTION = {
     ("python", "CWE-89"): "py:sqlite3.Cursor.execute",
     ("python", "CWE-22"): "py:builtins.open",
+    ("python", "CWE-78"): "py:os.system",
     ("php", "CWE-89"): "php:mysqli_query",
     ("php", "CWE-78"): "php:shell_exec",
     ("php", "CWE-22"): "php:file_get_contents",
