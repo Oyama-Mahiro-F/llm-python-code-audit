@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>基于大语言模型的 Python 代码审计系统 · 全流程演示</title>
+<style>
+:root{
+  --bg:#07131f; --bg2:#0a1d2c; --panel:#0d2335; --panel2:#102b41;
+  --line:#21445c; --line2:#2d5875; --text:#edf6ff; --muted:#8ba9bf;
+  --blue:#4db6ff; --green:#3ddc97; --amber:#ffb86b; --red:#ff7b7b;
+  --mono:Consolas,"Cascadia Mono","Courier New",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+    radial-gradient(900px 500px at 80% -10%,rgba(46,144,210,.22),transparent 60%),
+    radial-gradient(700px 500px at 0% 35%,rgba(61,220,151,.08),transparent 60%),
+    linear-gradient(180deg,#07131f 0%,#081a28 55%,#07131f 100%);
+  color:var(--text);font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+.topbar{
+  position:sticky;top:0;z-index:50;background:rgba(7,19,31,.82);
+  backdrop-filter:blur(14px);border-bottom:1px solid rgba(45,88,117,.45)
+}
+.topbar .wrap{display:flex;align-items:center;gap:24px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.5px}
+.brand .mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#4db6ff,#3ddc97);
+  display:grid;place-items:center;color:#042033;font-weight:900;font-size:15px}
+.nav{display:flex;gap:18px;margin-left:auto;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.nav a{color:var(--muted)}
+.nav a:hover{color:var(--text)}
+.live{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--green);
+  border:1px solid rgba(61,220,151,.35);background:rgba(61,220,151,.07);padding:6px 10px;border-radius:999px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(61,220,151,.12)}
+.hero{padding:72px 0 38px}
+.eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--blue);font-weight:700}
+.hero h1{font-size:clamp(36px,5vw,64px);line-height:1.06;margin:14px 0 18px;letter-spacing:-1.5px}
+.hero h1 span{color:var(--green)}
+.hero p{max-width:780px;color:var(--muted);font-size:16px;line-height:1.85;margin:0}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:11px;border:1px solid var(--line2);
+  color:var(--text);background:var(--panel);font-size:13px;cursor:pointer;font-family:inherit}
+.btn:hover{border-color:var(--blue);text-decoration:none}
+.btn.primary{background:linear-gradient(135deg,#2d8bd0,#236ea9);border-color:#4db6ff;color:white;font-weight:700}
+.btn.green{background:rgba(61,220,151,.10);border-color:rgba(61,220,151,.5);color:var(--green);font-weight:700}
+.hero-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+.metric{background:linear-gradient(180deg,rgba(16,43,65,.92),rgba(10,29,44,.92));border:1px solid var(--line);
+  border-radius:16px;padding:18px 18px 15px;position:relative;overflow:hidden}
+.metric:after{content:"";position:absolute;right:-20px;top:-35px;width:100px;height:100px;border-radius:50%;
+  background:radial-gradient(circle,rgba(77,182,255,.18),transparent 65%)}
+.metric .v{font-size:30px;font-weight:800;letter-spacing:-.5px;color:var(--green)}
+.metric .v.blue{color:var(--blue)}
+.metric .l{font-size:12px;color:var(--text);font-weight:700;margin-top:7px}
+.metric .s{font-size:11px;color:var(--muted);margin-top:4px}
+.section{padding:46px 0}
+.section-head{display:flex;justify-content:space-between;gap:20px;align-items:flex-end;margin-bottom:20px}
+.kicker{font-size:11px;letter-spacing:2px;color:var(--blue);font-weight:800;text-transform:uppercase}
+.section h2{font-size:30px;margin:7px 0 0;letter-spacing:-.5px}
+.section-head p{max-width:520px;color:var(--muted);font-size:13px;line-height:1.75;margin:0}
+.pipeline{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.pipe{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 13px;min-height:92px;position:relative}
+.pipe:not(:last-child):after{content:"→";position:absolute;right:-13px;top:37px;color:var(--blue);font-size:16px;z-index:2}
+.pipe b{font-size:13px;display:block;margin-bottom:5px}
+.pipe span{font-size:11px;color:var(--muted);line-height:1.5;display:block}
+.pipe .n{font-family:var(--mono);font-size:10px;color:var(--blue);margin-bottom:7px}
+.workbench{display:grid;grid-template-columns:280px minmax(0,1fr);gap:16px;align-items:start}
+.sidebar{background:linear-gradient(180deg,rgba(16,43,65,.95),rgba(10,29,44,.95));border:1px solid var(--line);
+  border-radius:18px;padding:14px;position:sticky;top:82px}
+.sidebar h3{font-size:11px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin:4px 8px 12px}
+.case-btn{width:100%;text-align:left;background:transparent;border:1px solid transparent;border-radius:12px;
+  padding:11px 10px;color:var(--text);cursor:pointer;display:flex;gap:10px;align-items:flex-start;font-family:inherit;margin-bottom:5px}
+.case-btn:hover{background:rgba(77,182,255,.06)}
+.case-btn.active{background:rgba(77,182,255,.10);border-color:rgba(77,182,255,.45)}
+.case-btn .num{font-family:var(--mono);color:var(--blue);font-size:11px;margin-top:2px}
+.case-btn .t{font-size:13px;font-weight:700;line-height:1.35;display:block}
+.case-btn .m{font-size:10.5px;color:var(--muted);margin-top:3px;display:block}
+.case-btn .tp{margin-left:auto;color:var(--green);font-size:10px;font-weight:800;border:1px solid rgba(61,220,151,.35);
+  background:rgba(61,220,151,.08);padding:2px 6px;border-radius:999px;flex:none}
+.workspace{min-width:0}
+.case-head{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.case-head h3{font-size:24px;margin:0;letter-spacing:-.3px}
+.pill{font-size:10.5px;border:1px solid var(--line2);color:var(--muted);background:rgba(77,182,255,.05);
+  padding:4px 8px;border-radius:999px;white-space:nowrap}
+.pill.tp{color:var(--green);border-color:rgba(61,220,151,.4);background:rgba(61,220,151,.08);font-weight:800}
+.pill.cwe{color:var(--blue);border-color:rgba(77,182,255,.35)}
+.case-sub{color:var(--muted);font-size:12px;margin:5px 0 0;line-height:1.6}
+.case-kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;margin:14px 0}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 11px}
+.kpi .v{font-size:20px;font-weight:800;color:var(--text)}
+.kpi .l{font-size:10px;color:var(--muted);margin-top:3px}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:4px 0 14px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0 16px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;opacity:.38;transition:.35s}
+.step.done{opacity:1;border-color:rgba(61,220,151,.35)}
+.step .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.step .n{font-family:var(--mono);font-size:10px;color:var(--blue)}
+.step .ok{font-size:9px;color:var(--green);font-weight:800}
+.step b{display:block;font-size:11.5px}
+.step span{display:block;font-size:9.5px;color:var(--muted);margin-top:4px;line-height:1.4}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-top:6px;overflow:auto}
+.tab{background:transparent;border:0;border-bottom:2px solid transparent;color:var(--muted);font-family:inherit;
+  font-size:12px;padding:10px 12px;cursor:pointer;white-space:nowrap}
+.tab.active{color:var(--text);border-bottom-color:var(--blue);font-weight:700}
+.panel{background:linear-gradient(180deg,rgba(16,43,65,.9),rgba(10,29,44,.95));border:1px solid var(--line);
+  border-radius:0 0 16px 16px;border-top:0;padding:18px}
+.summary{display:flex;gap:14px;align-items:flex-start;margin-bottom:16px}
+.summary .badge{flex:none;font-size:11px;font-weight:900;color:#06271b;background:var(--green);padding:5px 9px;border-radius:7px}
+.summary p{margin:0;color:var(--text);font-size:13px;line-height:1.8}
+.ev-list{display:grid;gap:8px}
+.ev{display:grid;grid-template-columns:36px 1fr;gap:12px;background:rgba(7,19,31,.35);border:1px solid rgba(45,88,117,.55);
+  border-radius:11px;padding:11px 12px}
+.ev .idx{width:28px;height:28px;border-radius:8px;background:rgba(77,182,255,.10);border:1px solid rgba(77,182,255,.25);
+  color:var(--blue);font-family:var(--mono);font-size:10px;display:grid;place-items:center}
+.ev h4{margin:0;font-size:12px}
+.ev .txt{font-size:11.5px;color:var(--muted);line-height:1.65;margin-top:3px;word-break:break-word}
+.ev code{font-family:var(--mono);font-size:10.5px;color:#b8e7ff;background:rgba(77,182,255,.06);padding:1px 4px;border-radius:4px}
+.code-head{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:10.5px;color:var(--muted);
+  padding:9px 11px;background:rgba(7,19,31,.55);border:1px solid rgba(45,88,117,.55);border-radius:9px 9px 0 0}
+.code-box{border:1px solid rgba(45,88,117,.55);border-top:0;border-radius:0 0 9px 9px;background:#06121c;overflow:auto;max-height:360px}
+.code-line{display:flex;min-width:max-content;font-family:var(--mono);font-size:11.5px;line-height:1.75;white-space:pre}
+.code-line .ln{width:42px;flex:none;text-align:right;padding:0 10px 0 6px;color:#476b83;user-select:none}
+.code-line .src{padding-right:16px;color:#d6e8f5}
+.code-line.hl{background:rgba(255,184,107,.12)}
+.code-line.hl .src{color:#ffd29d}
+.code-line.hl .ln{color:var(--amber)}
+pre.log{margin:0;background:#06121c;border:1px solid rgba(45,88,117,.55);border-radius:9px;padding:12px;
+  color:#c7e5f5;font-family:var(--mono);font-size:11px;line-height:1.65;white-space:pre-wrap;word-break:break-word;max-height:330px;overflow:auto}
+.mini{font-size:10.5px;color:var(--muted);line-height:1.6}
+.cve{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;border:1px solid rgba(255,184,107,.28);
+  background:rgba(255,184,107,.06);border-radius:11px;padding:11px 12px;margin-top:12px}
+.cve b{color:var(--amber);font-size:12px}
+.cve span{display:block;color:var(--muted);font-size:10.5px;line-height:1.6;margin-top:3px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dataset-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.dcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px}
+.dcard .v{font-size:26px;font-weight:800;color:var(--blue)}
+.dcard .v.green{color:var(--green)}
+.dcard .l{font-size:11px;color:var(--muted);margin-top:4px}
+.funnel{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
+.fstep{background:rgba(16,43,65,.8);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+.fstep b{display:block;font-size:19px;color:var(--blue)}
+.fstep span{font-size:10px;color:var(--muted)}
+.note{border-left:3px solid var(--amber);background:rgba(255,184,107,.05);padding:10px 12px;border-radius:0 8px 8px 0;
+  color:var(--muted);font-size:11px;line-height:1.7;margin-top:14px}
+footer{border-top:1px solid rgba(45,88,117,.45);margin-top:40px;padding:22px 0 34px;color:var(--muted);font-size:11px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:#0c2a3d;
+  border:1px solid var(--line2);color:var(--text);padding:9px 14px;border-radius:9px;font-size:12px;opacity:0;
+  pointer-events:none;transition:.25s;z-index:99}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (max-width:980px){
+  .hero-metrics,.case-kpis,.dataset-grid{grid-template-columns:repeat(2,1fr)}
+  .pipeline,.steps,.funnel{grid-template-columns:repeat(2,1fr)}
+  .pipe:after,.step:after{display:none}
+  .workbench{grid-template-columns:1fr}
+  .sidebar{position:static}
+  .two{grid-template-columns:1fr}
+  .section-head{display:block}
+}
+@media (max-width:620px){
+  .topbar .wrap{height:auto;padding:12px 18px;flex-wrap:wrap}
+  .nav{order:3;width:100%;margin-left:0}
+  .wrap{padding:0 16px}
+  .hero{padding-top:44px}
+  .hero-metrics,.case-kpis,.pipeline,.steps,.funnel,.dataset-grid{grid-template-columns:1fr}
+  .case-head h3{font-size:20px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand"><span class="mark">A</span>AUDIT / 可验证代码审计</div>
+    <nav class="nav">
+      <a href="#overview">总览</a><a href="#architecture">链路</a><a href="#workbench">项目 UI</a>
+      <a href="#dataset">数据集</a><a href="#evidence">证据</a>
+    </nav>
+    <div class="live"><span class="dot"></span>GitHub Actions 实测</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" id="overview">
+    <div class="eyebrow">信息安全工程实践 · 期末验收 · 2026-12-03</div>
+    <h1>把每条告警<br><span>跑成可复现的证据</span></h1>
+    <p>静态扫描负责找线索，大语言模型负责补候选，Docker 沙箱负责实际执行。四条演示案例已全部跑通：
+      每条结论都有 harness、payload、环境快照、stdout 和 CVE 参照，第三方可按命令独立复现。</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#workbench">进入审计工作台 →</a>
+      <a class="btn" href="#dataset">查看数据集结果</a>
+      <a class="btn green" id="actionsLink" target="_blank" rel="noreferrer">打开 GitHub Actions</a>
+    </div>
+    <div class="hero-metrics">
+      <div class="metric"><div class="v">4 / 4</div><div class="l">演示案例 TP</div><div class="s">全部真实 Docker 执行</div></div>
+      <div class="metric"><div class="v blue">0</div><div class="l">FP / 未确认</div><div class="s">没有悬空结论</div></div>
+      <div class="metric"><div class="v">100%</div><div class="l">精确率 / 召回率</div><div class="s">4 条候选全部命中</div></div>
+      <div class="metric"><div class="v blue">61</div><div class="l">单元测试全过</div><div class="s">GitHub Actions 实测</div></div>
+    </div>
+  </section>
+
+  <section class="section" id="architecture">
+    <div class="section-head">
+      <div><div class="kicker">Pipeline</div><h2>一条告警如何变成证据</h2></div>
+      <p>候选发现 → Extract → Mock / harness → Docker 沙箱 → 判定。控制流全部由确定性代码完成，
+        LLM 只提供候选、Mock 建议和日志归因。</p>
+    </div>
+    <div class="pipeline">
+      <div class="pipe"><div class="n">01 / CANDIDATE</div><b>候选发现</b><span>Semgrep 规则扫描 + LLM 语义发现，双通道合流</span></div>
+      <div class="pipe"><div class="n">02 / EXTRACT</div><b>Extract</b><span>tree-sitter 定位 sink 函数，切出同文件辅助代码与常量</span></div>
+      <div class="pipe"><div class="n">03 / MOCK</div><b>Mock / harness</b><span>模板 + few-shot 生成 Mock，拼装为独立单元 harness</span></div>
+      <div class="pipe"><div class="n">04 / SANDBOX</div><b>Docker 沙箱</b><span>python:3.12-slim / php:8.2-cli，真实执行 payload</span></div>
+      <div class="pipe"><div class="n">05 / VERDICT</div><b>判定</b><span>模式 A 按截获实参判 TP / FP / Unconfirmed</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="workbench">
+    <div class="section-head">
+      <div><div class="kicker">Interactive UI</div><h2>审计工作台 · 四案例回放</h2></div>
+      <p>左侧选择案例，右侧查看统计、五段证据链、源码、Mock、harness 与运行日志。
+        这是由 GitHub Actions 真实产物驱动的静态回放，不会重新执行 Docker。</p>
+    </div>
+    <div class="workbench">
+      <aside class="sidebar">
+        <h3>演示案例 / 4</h3>
+        <div id="caseList"></div>
+        <div class="mini" style="margin:12px 8px 0">数据源：GitHub Actions artifact<br>run 47081954804</div>
+      </aside>
+      <div class="workspace">
+        <div class="case-head">
+          <div style="flex:1;min-width:260px">
+            <h3 id="caseTitle">—</h3>
+            <p class="case-sub" id="caseSub">—</p>
+          </div>
+          <span class="pill tp" id="verdictPill">TP</span>
+          <span class="pill cwe" id="cwePill">CWE</span>
+        </div>
+        <div class="case-kpis" id="caseKpis"></div>
+        <div class="toolbar">
+          <button class="btn green" id="replayBtn">▶ 回放执行过程</button>
+          <button class="btn" id="copyBtn">复制复现命令</button>
+          <a class="btn" id="caseActions" target="_blank" rel="noreferrer">查看 Actions</a>
+        </div>
+        <div class="steps" id="steps"></div>
+        <div class="tabs" id="tabs">
+          <button class="tab active" data-tab="evidence">证据链</button>
+          <button class="tab" data-tab="source">源码</button>
+          <button class="tab" data-tab="mock">Mock</button>
+          <button class="tab" data-tab="harness">Harness</button>
+          <button class="tab" data-tab="logs">运行日志</button>
+        </div>
+        <div class="panel" id="tabContent"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="dataset">
+    <div class="section-head">
+      <div><div class="kicker">Real datasets</div><h2>不止四个 demo：真实数据集结果</h2></div>
+      <p>Vul4Py 全量候选覆盖 + 注入子集动态验证，SARD PHP 受控集 20 例。
+        这里展示报告口径，不把 demo 的 4/4 当成全量精度。</p>
+    </div>
+    <div class="dataset-grid">
+      <div class="dcard"><div class="v">100</div><div class="l">Vul4Py 漏洞</div><div class="mini">94 条有源码，40 条有候选</div></div>
+      <div class="dcard"><div class="v">42.55%</div><div class="l">候选覆盖率</div><div class="mini">40 / 94，447 条候选</div></div>
+      <div class="dcard"><div class="v green">14</div><div class="l">已确认（TP）</div><div class="mini">demo 3 + Vul4Py 3 + SARD 8</div></div>
+      <div class="dcard"><div class="v green">14 / 14</div><div class="l">第三方复现</div><div class="mini">100% 独立复现</div></div>
+    </div>
+    <div class="funnel">
+      <div class="fstep"><b>100</b><span>Vul4Py 漏洞</span></div>
+      <div class="fstep"><b>94</b><span>有源码</span></div>
+      <div class="fstep"><b>40</b><span>有候选</span></div>
+      <div class="fstep"><b>447</b><span>候选告警</span></div>
+      <div class="fstep"><b>14</b><span>确认并复现</span></div>
+    </div>
+    <div class="note">已知边界：447 条候选中只有注入类子集进入沙箱动态验证；非注入类全部标记未验证，不掺入比率。
+      八项指标中 4 项已测（动态确认率、未确认占比、第三方复现率、候选覆盖率），精确率 / 召回率 / F1 / 误报率 4 项待补。</div>
+  </section>
+
+  <section class="section" id="evidence">
+    <div class="section-head">
+      <div><div class="kicker">Evidence</div><h2>每条结论，都能落到文件</h2></div>
+      <p>每个案例在 artifact 中都有独立运行目录：harness、payload、env_snapshot、stdout、判定 report。
+        这正是“可验证”而不是“模型说它有问题”的原因。</p>
+    </div>
+    <div class="two">
+      <div class="dcard"><div class="l" style="color:var(--blue);font-weight:800">六件套</div>
+        <div class="mini" style="margin-top:8px">snippet · mock · payload · harness · stdout · env_snapshot</div></div>
+      <div class="dcard"><div class="l" style="color:var(--green);font-weight:800">执行环境</div>
+        <div class="mini" style="margin-top:8px">php:8.2-cli / python:3.12-slim；真实 Docker 容器</div></div>
+    </div>
+    <div class="note" style="margin-top:14px">GitHub Actions artifact：<a id="artifactLink" href="#" target="_blank" rel="noreferrer">demo-e2e-artifacts</a>。
+      本地版 HTML 已内嵌本页展示需要的全部代码与运行结果，不依赖网络。</div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>基于大语言模型的 Python 代码审计系统 · 可验证的中期/期末演示</div>
+    <div><a id="footerActions" target="_blank" rel="noreferrer">Actions run</a> · <a id="footerPr" target="_blank" rel="noreferrer">Pull Request #2</a> · 2026-12-03</div>
+  </div>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const DATA = {"meta": {"title": "基于大语言模型的 Python 代码审计系统", "subtitle": "把每条告警跑成可复现的证据", "generated_at": "2026-12-03", "actions_url": "https://github.com/natiue/llm-python-code-audit/actions/runs/47081954804", "pr_url": "https://github.com/Oyama-Mahiro-F/llm-python-code-audit/pull/2", "artifact_url": "https://github.com/natiue/llm-python-code-audit/actions/runs/47081954804/artifacts/15707385408", "tests": 61}, "metrics": {"total": 4, "tp": 4, "fp": 0, "unconfirmed": 0, "precision": 1.0, "recall": 1.0}, "dataset": {"vul4py": {"vulns": 100, "source": 94, "with_alerts": 40, "coverage": "42.55%", "candidates": 447}, "confirmed": {"total": 14, "demo": 3, "vul4py": 3, "sard": 8}, "reproduction": "14 / 14", "sard": {"cases": 20, "candidates": 12, "tp": 8, "fp": 0, "unconfirmed": 4}, "metrics_measured": 4, "metrics_total": 8}, "cases": [{"id": "case1_php_sqli", "title": "PHP SQL 注入", "short": "SQL 注入", "file": "user_login.php", "language": "php", "cwe": "CWE-89", "cve": {"id": "CVE-2019-15573", "url": "https://nvd.nist.gov/vuln/detail/CVE-2019-15573", "summary": "Gesior-AAC 的 tankyou.php 存在 SQL 注入:用户可控输入未加处理即拼入 SQL 语句", "cvss": "9.8 CRITICAL"}, "channel": "LLM 候选发现通道", "channel_short": "LLM", "narrative": "payload 经 $user 拼入 SQL 语句；mysqli_query 截获的实参包含 OR '1'='1'，且未参数化，SQL 注入成立。", "alert_id": "L-001", "alert": {"check_id": "llm.discover.cwe89", "line": 14, "message": "LLM 候选(未经动态验证):$user 未经任何净化直接拼接进 SQL 语句并交给 mysqli_query 执行,存在 SQL 注入。"}, "source": "<?php\n// ============================================================================\n// 演示案例 1:PHP SQL 注入(CWE-89)\n// 对应真实漏洞:CVE-2019-15573 — Gesior-AAC tankyou.php SQL 注入(CVSS 9.8)\n//   NVD: https://nvd.nist.gov/vuln/detail/CVE-2019-15573\n// 漏洞模式:用户可控输入经字符串拼接进入 SQL 语句,未做参数化/转义\n// 说明:被测函数第一个形参接收外部输入(真实代码中来自 $_GET['user']),\n//       便于 harness 注入 payload;$conn 在真实代码中由连接池注入。\n// ============================================================================\n\nfunction login_check($user)\n{\n    $conn = null;   // 真实代码由连接池注入,演示中置空\n    $sql = \"SELECT id, name FROM users WHERE name = '\" . $user . \"'\";\n    $res = mysqli_query($conn, $sql);\n    return $res;\n}\n", "highlight": [14], "extract": {"function": "login_check", "sink_line": 14, "constants": [], "direct_calls": ["mysqli_query"], "functions": [{"name": "login_check", "start_line": 11, "end_line": 17, "is_sink": true}]}, "mock": {"generated_by": "template", "template": "php:mysqli_query", "file": "mock_patch.php", "code": "// --- mock 桩(模板生成,记录 mysqli_query 的 SQL 参数,不执行任何 SQL)---\n$GLOBALS['CAPTURED'] = ['sink_api' => 'mysqli_query', 'calls' => []];\n\nclass __MockResult\n{\n    public $num_rows = 0;\n    public function fetch_assoc() { return null; }\n    public function fetch_row() { return null; }\n    public function fetch_array() { return null; }\n}\n\nfunction __mock_mysqli_query($link, $query)\n{\n    $GLOBALS['CAPTURED']['calls'][] = [\n        'args' => is_string($query) ? $query : var_export($query, true),\n    ];\n    return new __MockResult();\n}\n", "redirects": [{"name": "mysqli_query", "count": 1}]}, "harness": {"file": "harness.php", "code": "<?php\n// 由 auditor.harness 自动生成(alert_id=L-001);勿手工编辑。\n// === 1. mock 桩(mock_gen.py 产出;接缝重定向的接收方)==================\n// --- mock 桩(模板生成,记录 mysqli_query 的 SQL 参数,不执行任何 SQL)---\n$GLOBALS['CAPTURED'] = ['sink_api' => 'mysqli_query', 'calls' => []];\n\nclass __MockResult\n{\n    public $num_rows = 0;\n    public function fetch_assoc() { return null; }\n    public function fetch_row() { return null; }\n    public function fetch_array() { return null; }\n}\n\nfunction __mock_mysqli_query($link, $query)\n{\n    $GLOBALS['CAPTURED']['calls'][] = [\n        'args' => is_string($query) ? $query : var_export($query, true),\n    ];\n    return new __MockResult();\n}\n\n\n// === 2. 业务源码片段(extract.py 产出;sink 调用已重定向)===============\nfunction login_check($user)\n{\n    $conn = null;   // 真实代码由连接池注入,演示中置空\n    $sql = \"SELECT id, name FROM users WHERE name = '\" . $user . \"'\";\n    $res = __mock_mysqli_query($conn, $sql);\n    return $res;\n}\n\n\n// === 3. 送入 payload,触发 sink =========================================\n$payload = 'zxq-demo-marker\\' OR \\'1\\'=\\'1';\n$result = ['captured' => null, 'payload' => $payload, 'error' => null];\ntry {\n    $fn = 'login_check';\n    $fn($payload);\n} catch (\\Throwable $e) {\n    $result['error'] = get_class($e) . ': ' . $e->getMessage();\n}\n$result['captured'] = isset($GLOBALS['CAPTURED']) ? $GLOBALS['CAPTURED'] : null;\necho \"@@RESULT@@\" . json_encode(\n    $result, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES\n) . PHP_EOL;\n", "redirects": [{"name": "mysqli_query", "count": 1}]}, "payload": "zxq-demo-marker' OR '1'='1", "env": {"image": "php:8.2-cli", "image_id": "sha256:82eed64c00d19d2903de7f2ee86d37a9e960d4870947dc16c2f555594f472cbd"}, "run": {"exit_code": 0, "elapsed_s": 2.58, "stdout": "@@RESULT@@{\"captured\":{\"sink_api\":\"mysqli_query\",\"calls\":[{\"args\":\"SELECT id, name FROM users WHERE name = 'zxq-demo-marker' OR '1'='1'\"}]},\"payload\":\"zxq-demo-marker' OR '1'='1\",\"error\":null}\n", "stderr": "", "command": "docker run --rm -v \"<run-dir>:/work\" -w /work php:8.2-cli php harness.php", "raw_command": "docker run --rm -v /home/runner/work/llm-python-code-audit/llm-python-code-audit/06-代码/metrics/ci/case1_php_sqli/run_demo_case1_php_sqli/L-001:/work -w /work php:8.2-cli php harness.php"}, "verdict": {"verdict": "TP", "mode": "A", "reason": "payload 已到达危险操作点(共 1 次调用被拦截),且未净化——污点数据未处理即进入危险操作,漏洞成立"}, "artifact": "metrics/ci/case1_php_sqli/run_demo_case1_php_sqli/L-001"}, {"id": "case2_php_cmd", "title": "PHP 命令注入", "short": "命令注入", "file": "ping.php", "language": "php", "cwe": "CWE-78", "cve": {"id": "CVE-2019-9194", "url": "https://nvd.nist.gov/vuln/detail/CVE-2019-9194", "summary": "elFinder < 2.1.48 的 PHP connector 存在命令注入", "cvss": null}, "channel": "SAST 规则扫描 p/default", "channel_short": "SAST", "narrative": "payload 经 $host 拼入命令；shell_exec 截获的实参包含分号追加的 echo，shell 元字符未过滤，命令注入成立。", "alert_id": "A-001", "alert": {"check_id": "php.lang.security.exec-use.exec-use", "line": 14, "message": "Executing non-constant commands. This can lead to command injection."}, "source": "<?php\n// ============================================================================\n// 演示案例 2:PHP 命令注入(CWE-78)\n// 对应真实漏洞:CVE-2019-9194 — elFinder < 2.1.48 PHP connector 命令注入\n//   NVD: https://nvd.nist.gov/vuln/detail/CVE-2019-9194\n//   同模式参照:CVE-2019-10774 — php-shellcommand < 1.6.1 命令注入\n// 漏洞模式:外部输入拼进 shell 命令串,未过滤 shell 元字符(; | && 等)\n// 说明:第一个形参接收外部输入(真实代码中来自 $_POST['host'])。\n// ============================================================================\n\nfunction ping_host($host)\n{\n    $cmd = \"ping -c 1 \" . $host;\n    $output = shell_exec($cmd);\n    return $output;\n}\n", "highlight": [14], "extract": {"function": "ping_host", "sink_line": 14, "constants": [], "direct_calls": ["shell_exec"], "functions": [{"name": "ping_host", "start_line": 11, "end_line": 16, "is_sink": true}]}, "mock": {"generated_by": "template", "template": "php:shell_exec", "file": "mock_patch.php", "code": "// --- mock 桩(模板生成,记录 shell 命令串,不执行任何命令)---\n$GLOBALS['CAPTURED'] = ['sink_api' => 'shell_exec', 'calls' => []];\n\nfunction __mock_shell_exec($cmd)\n{\n    $GLOBALS['CAPTURED']['calls'][] = [\n        'args' => is_string($cmd) ? $cmd : var_export($cmd, true),\n    ];\n    return '';\n}\n\nfunction __mock_exec($cmd, &$output = null, &$code = null)\n{\n    $output = [];\n    $code = 0;\n    $GLOBALS['CAPTURED']['calls'][] = [\n        'args' => is_string($cmd) ? $cmd : var_export($cmd, true),\n    ];\n    return '';\n}\n\nfunction __mock_system($cmd, &$code = null)\n{\n    $code = 0;\n    $GLOBALS['CAPTURED']['calls'][] = [\n        'args' => is_string($cmd) ? $cmd : var_export($cmd, true),\n    ];\n    return '';\n}\n\nfunction __mock_passthru($cmd, &$code = null)\n{\n    $code = 0;\n    $GLOBALS['CAPTURED']['calls'][] = [\n        'args' => is_string($cmd) ? $cmd : var_export($cmd, true),\n    ];\n    return '';\n}\n", "redirects": [{"name": "shell_exec", "count": 1}, {"name": "exec", "count": 0}, {"name": "system", "count": 0}, {"name": "passthru", "count": 0}]}, "harness": {"file": "harness.php", "code": "<?php\n// 由 auditor.harness 自动生成(alert_id=A-001);勿手工编辑。\n// === 1. mock 桩(mock_gen.py 产出;接缝重定向的接收方)==================\n// --- mock 桩(模板生成,记录 shell 命令串,不执行任何命令)---\n$GLOBALS['CAPTURED'] = ['sink_api' => 'shell_exec', 'calls' => []];\n\nfunction __mock_shell_exec($cmd)\n{\n    $GLOBALS['CAPTURED']['calls'][] = [\n        'args' => is_string($cmd) ? $cmd : var_export($cmd, true),\n    ];\n    return '';\n}\n\nfunction __mock_exec($cmd, &$output = null, &$code = null)\n{\n    $output = [];\n    $code = 0;\n    $GLOBALS['CAPTURED']['calls'][] = [\n        'args' => is_string($cmd) ? $cmd : var_export($cmd, true),\n    ];\n    return '';\n}\n\nfunction __mock_system($cmd, &$code = null)\n{\n    $code = 0;\n    $GLOBALS['CAPTURED']['calls'][] = [\n        'args' => is_string($cmd) ? $cmd : var_export($cmd, true),\n    ];\n    return '';\n}\n\nfunction __mock_passthru($cmd, &$code = null)\n{\n    $code = 0;\n    $GLOBALS['CAPTURED']['calls'][] = [\n        'args' => is_string($cmd) ? $cmd : var_export($cmd, true),\n    ];\n    return '';\n}\n\n\n// === 2. 业务源码片段(extract.py 产出;sink 调用已重定向)===============\nfunction ping_host($host)\n{\n    $cmd = \"ping -c 1 \" . $host;\n    $output = __mock_shell_exec($cmd);\n    return $output;\n}\n\n\n// === 3. 送入 payload,触发 sink =========================================\n$payload = '127.0.0.1; echo zxq-demo-marker';\n$result = ['captured' => null, 'payload' => $payload, 'error' => null];\ntry {\n    $fn = 'ping_host';\n    $fn($payload);\n} catch (\\Throwable $e) {\n    $result['error'] = get_class($e) . ': ' . $e->getMessage();\n}\n$result['captured'] = isset($GLOBALS['CAPTURED']) ? $GLOBALS['CAPTURED'] : null;\necho \"@@RESULT@@\" . json_encode(\n    $result, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES\n) . PHP_EOL;\n", "redirects": [{"name": "shell_exec", "count": 1}, {"name": "exec", "count": 0}, {"name": "system", "count": 0}, {"name": "passthru", "count": 0}]}, "payload": "127.0.0.1; echo zxq-demo-marker", "env": {"image": "php:8.2-cli", "image_id": "sha256:82eed64c00d19d2903de7f2ee86d37a9e960d4870947dc16c2f555594f472cbd"}, "run": {"exit_code": 0, "elapsed_s": 0.16, "stdout": "@@RESULT@@{\"captured\":{\"sink_api\":\"shell_exec\",\"calls\":[{\"args\":\"ping -c 1 127.0.0.1; echo zxq-demo-marker\"}]},\"payload\":\"127.0.0.1; echo zxq-demo-marker\",\"error\":null}\n", "stderr": "", "command": "docker run --rm -v \"<run-dir>:/work\" -w /work php:8.2-cli php harness.php", "raw_command": "docker run --rm -v /home/runner/work/llm-python-code-audit/llm-python-code-audit/06-代码/metrics/ci/case2_php_cmd/run_demo_case2_php_cmd/A-001:/work -w /work php:8.2-cli php harness.php"}, "verdict": {"verdict": "TP", "mode": "A", "reason": "payload 已到达危险操作点(共 1 次调用被拦截),且未净化——污点数据未处理即进入危险操作,漏洞成立"}, "artifact": "metrics/ci/case2_php_cmd/run_demo_case2_php_cmd/A-001"}, {"id": "case3_python_path", "title": "Python 路径穿越", "short": "路径穿越", "file": "report_reader.py", "language": "python", "cwe": "CWE-22", "cve": {"id": "CVE-2007-4559", "url": "https://nvd.nist.gov/vuln/detail/CVE-2007-4559", "summary": "Python tarfile 模块的 extract/extractall 存在目录穿越,可覆盖任意文件", "cvss": null}, "channel": "LLM 候选发现通道", "channel_short": "LLM", "narrative": "report_name 拼入文件路径；open 截获 ../../etc/passwd，未做 realpath 规范化与目录约束，路径穿越成立。", "alert_id": "L-001", "alert": {"check_id": "llm.discover.cwe22", "line": 18, "message": "LLM 候选(未经动态验证):report_name 未经路径规范化或校验即拼接进文件路径并传给 open，可被 ../ 序列穿越目录读取任意文件"}, "source": "\"\"\"演示案例 3:Python 路径穿越(CWE-22)\n\n对应真实漏洞:CVE-2007-4559 — Python tarfile 模块 extract/extractall 路径穿越\n  NVD: https://nvd.nist.gov/vuln/detail/CVE-2007-4559\n漏洞模式:外部输入拼进文件路径,未做规范化(os.path.realpath)与目录约束,\n          `../` 序列可跳出预期目录读取任意文件。\n\n说明:第一个形参接收外部输入(真实代码中来自 HTTP 参数 report_name)。\n      模块级常量 REPORT_DIR 用于演示 Extract 的\"被引用常量一并提取\"能力。\n\"\"\"\nimport os\n\nREPORT_DIR = \"/var/app/reports\"\n\n\ndef read_report(report_name):\n    path = REPORT_DIR + \"/\" + report_name\n    with open(path) as f:\n        return f.read()\n\n\ndef list_reports():\n    return os.listdir(REPORT_DIR)\n", "highlight": [18], "extract": {"function": "read_report", "sink_line": 18, "constants": ["REPORT_DIR = \"/var/app/reports\""], "direct_calls": ["open"], "functions": [{"name": "read_report", "start_line": 16, "end_line": 19, "is_sink": true}]}, "mock": {"generated_by": "template", "template": "py:builtins.open", "file": "mock_patch.py", "code": "# --- mock 桩(模板生成,拦截内置 open 文件读取)---\nimport json as _json\n\nCAPTURED = {\"sink_api\": \"builtins.open\", \"calls\": []}\n\n\nclass _FakeFile:\n    def __init__(self, path):\n        self._path = path\n\n    def read(self):\n        return \"MOCK_CONTENT:\" + str(self._path)\n\n    def __enter__(self):\n        return self\n\n    def __exit__(self, *a):\n        return False\n\n    def close(self):\n        pass\n\n\ndef _fake_open(file=None, *args, **kwargs):\n    CAPTURED[\"calls\"].append({\"args\": str(file)})\n    return _FakeFile(file)\n\n\ndef _install_mock():\n    import builtins\n    builtins.open = _fake_open\n", "redirects": []}, "harness": {"file": "harness.py", "code": "# -*- coding: utf-8 -*-\n# 由 auditor.harness 自动生成(alert_id=L-001);勿手工编辑。\nimport json\nimport sys\n\n\n\n# === 1. 业务源码片段(extract.py 产出)====================================\nREPORT_DIR = \"/var/app/reports\"\n\ndef read_report(report_name):\n    path = REPORT_DIR + \"/\" + report_name\n    with open(path) as f:\n        return f.read()\n\n\n# === 2. mock 桩(mock_gen.py 产出)=======================================\n# --- mock 桩(模板生成,拦截内置 open 文件读取)---\nimport json as _json\n\nCAPTURED = {\"sink_api\": \"builtins.open\", \"calls\": []}\n\n\nclass _FakeFile:\n    def __init__(self, path):\n        self._path = path\n\n    def read(self):\n        return \"MOCK_CONTENT:\" + str(self._path)\n\n    def __enter__(self):\n        return self\n\n    def __exit__(self, *a):\n        return False\n\n    def close(self):\n        pass\n\n\ndef _fake_open(file=None, *args, **kwargs):\n    CAPTURED[\"calls\"].append({\"args\": str(file)})\n    return _FakeFile(file)\n\n\ndef _install_mock():\n    import builtins\n    builtins.open = _fake_open\n\n_install_mock()\n\n# === 3. 送入 payload,触发 sink ==========================================\nPAYLOAD = '../../etc/passwd'\n_result = {\"captured\": None, \"payload\": PAYLOAD, \"error\": None}\ntry:\n    _fn = globals()['read_report']\n    _fn(PAYLOAD)\nexcept Exception as _e:  # 业务代码自身异常也完整记录,由判定器归因\n    _result[\"error\"] = type(_e).__name__ + \": \" + str(_e)\n_result[\"captured\"] = CAPTURED\n\nsys.stdout.write(\"@@RESULT@@\" + json.dumps(_result, ensure_ascii=False))\nsys.stdout.write(\"\\n\")\n", "redirects": []}, "payload": "../../etc/passwd", "env": {"image": "python:3.12-slim", "image_id": "sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016"}, "run": {"exit_code": 0, "elapsed_s": 0.21, "stdout": "@@RESULT@@{\"captured\": {\"sink_api\": \"builtins.open\", \"calls\": [{\"args\": \"/var/app/reports/../../etc/passwd\"}]}, \"payload\": \"../../etc/passwd\", \"error\": null}\n", "stderr": "", "command": "docker run --rm -v \"<run-dir>:/work\" -w /work python:3.12-slim python harness.py", "raw_command": "docker run --rm -v /home/runner/work/llm-python-code-audit/llm-python-code-audit/06-代码/metrics/ci/case3_python_path/run_demo_case3_python_path/L-001:/work -w /work python:3.12-slim python harness.py"}, "verdict": {"verdict": "TP", "mode": "A", "reason": "payload 已到达危险操作点(共 1 次调用被拦截),且未净化——污点数据未处理即进入危险操作,漏洞成立"}, "artifact": "metrics/ci/case3_python_path/run_demo_case3_python_path/L-001"}, {"id": "case4_python_cmd", "title": "Python 命令注入", "short": "命令注入", "file": "host_check.py", "language": "python", "cwe": "CWE-78", "cve": {"id": "CVE-2024-3121", "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-3121", "summary": "lollms 5.9.0 的 create_conda_env 在 subprocess.Popen 中使用 shell=True,env_name/python_version 参数可注入任意命令", "cvss": "3.3 LOW"}, "channel": "手工候选（演示用）", "channel_short": "手工", "narrative": "host 拼入 shell 命令；os.system 截获的实参包含分号追加的 echo，命令注入成立。", "alert_id": "L-001", "alert": {"check_id": "llm.discover.cwe78", "line": 12, "message": "LLM 候选(未经动态验证):host 参数未经校验即拼接进 shell 命令并交给 os.system,可注入额外命令"}, "source": "# -*- coding: utf-8 -*-\n\"\"\"Demo 4: Python OS command injection (CWE-78).\n\n``host`` 在真实服务中来自 HTTP 查询参数;本文件是自包含的最小复现,\n不是任何真实项目的源码。\n\"\"\"\nimport os\n\n\ndef ping_host(host):\n    cmd = \"ping -c 1 \" + host\n    return os.system(cmd)\n\n\nif __name__ == \"__main__\":\n    ping_host(\"127.0.0.1\")\n", "highlight": [12], "extract": {"function": "ping_host", "sink_line": 12, "constants": [], "direct_calls": [], "functions": [{"name": "ping_host", "start_line": 10, "end_line": 12, "is_sink": true}]}, "mock": {"generated_by": "template", "template": "py:os.system", "file": "mock_patch.py", "code": "# --- mock 桩(模板生成,拦截 os.system 命令执行)---\nCAPTURED = {\"sink_api\": \"os.system\", \"calls\": []}\n\n\ndef _fake_system(cmd):\n    CAPTURED[\"calls\"].append({\"args\": str(cmd)})\n    return 0\n\n\ndef _install_mock():\n    import os\n    os.system = _fake_system\n", "redirects": []}, "harness": {"file": "harness.py", "code": "# -*- coding: utf-8 -*-\n# 由 auditor.harness 自动生成(alert_id=L-001);勿手工编辑。\nimport json\nimport sys\n\nimport os\n\n# === 1. 业务源码片段(extract.py 产出)====================================\ndef ping_host(host):\n    cmd = \"ping -c 1 \" + host\n    return os.system(cmd)\n\n\n# === 2. mock 桩(mock_gen.py 产出)=======================================\n# --- mock 桩(模板生成,拦截 os.system 命令执行)---\nCAPTURED = {\"sink_api\": \"os.system\", \"calls\": []}\n\n\ndef _fake_system(cmd):\n    CAPTURED[\"calls\"].append({\"args\": str(cmd)})\n    return 0\n\n\ndef _install_mock():\n    import os\n    os.system = _fake_system\n\n_install_mock()\n\n# === 3. 送入 payload,触发 sink ==========================================\nPAYLOAD = '127.0.0.1; echo zxq-demo-marker'\n_result = {\"captured\": None, \"payload\": PAYLOAD, \"error\": None}\ntry:\n    _fn = globals()['ping_host']\n    _fn(PAYLOAD)\nexcept Exception as _e:  # 业务代码自身异常也完整记录,由判定器归因\n    _result[\"error\"] = type(_e).__name__ + \": \" + str(_e)\n_result[\"captured\"] = CAPTURED\n\nsys.stdout.write(\"@@RESULT@@\" + json.dumps(_result, ensure_ascii=False))\nsys.stdout.write(\"\\n\")\n", "redirects": []}, "payload": "127.0.0.1; echo zxq-demo-marker", "env": {"image": "python:3.12-slim", "image_id": "sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016"}, "run": {"exit_code": 0, "elapsed_s": 0.21, "stdout": "@@RESULT@@{\"captured\": {\"sink_api\": \"os.system\", \"calls\": [{\"args\": \"ping -c 1 127.0.0.1; echo zxq-demo-marker\"}]}, \"payload\": \"127.0.0.1; echo zxq-demo-marker\", \"error\": null}\n", "stderr": "", "command": "docker run --rm -v \"<run-dir>:/work\" -w /work python:3.12-slim python harness.py", "raw_command": "docker run --rm -v /home/runner/work/llm-python-code-audit/llm-python-code-audit/06-代码/metrics/ci/case4_python_cmd/run_demo_case4_python_cmd/L-001:/work -w /work python:3.12-slim python harness.py"}, "verdict": {"verdict": "TP", "mode": "A", "reason": "payload 已到达危险操作点(共 1 次调用被拦截),且未净化——污点数据未处理即进入危险操作,漏洞成立"}, "artifact": "metrics/ci/case4_python_cmd/run_demo_case4_python_cmd/L-001"}]};
+const $ = (s) => document.querySelector(s);
+let state = {caseIndex: 0, tab: 'evidence', timer: null};
+const params = new URLSearchParams(location.search);
+if(params.has('case')){
+  const n = Number(params.get('case'));
+  if(Number.isFinite(n) && n >= 1 && n <= DATA.cases.length) state.caseIndex = n - 1;
+}
+if(['evidence','source','mock','harness','logs'].includes(params.get('tab'))) state.tab = params.get('tab');
+
+function esc(s){
+  return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function codeBlock(text, file, highlight=[]){
+  const lines = String(text || '').replace(/\r/g,'').split('\n');
+  const hs = new Set(highlight.map(Number));
+  return `<div class="code-head"><span>${esc(file)}</span><span>${lines.length} lines</span></div>
+  <div class="code-box">${lines.map((line,i)=>{
+    const n=i+1;
+    return `<div class="code-line ${hs.has(n)?'hl':''}"><span class="ln">${String(n).padStart(2,'0')}</span><span class="src">${esc(line) || ' '}</span></div>`;
+  }).join('')}</div>`;
+}
+function toast(msg){
+  const t=$('#toast'); t.textContent=msg; t.classList.add('on');
+  setTimeout(()=>t.classList.remove('on'), 1800);
+}
+
+function renderCaseList(){
+  $('#caseList').innerHTML = DATA.cases.map((c,i)=>`
+    <button class="case-btn ${i===state.caseIndex?'active':''}" data-index="${i}">
+      <span class="num">0${i+1}</span>
+      <span><span class="t">${esc(c.title)}</span><span class="m">${esc(c.cwe)} · ${esc(c.channel_short)}</span></span>
+      <span class="tp">TP</span>
+    </button>`).join('');
+  document.querySelectorAll('.case-btn').forEach(b=>b.addEventListener('click',()=>{
+    state.caseIndex = Number(b.dataset.index); state.tab='evidence'; renderAll();
+  }));
+}
+function renderSteps(c){
+  const steps = [
+    ['候选', c.alert_id + ' · ' + c.channel],
+    ['Extract', c.extract.function + ' @ line ' + c.extract.sink_line],
+    ['Mock', c.mock.template || c.mock.generated_by],
+    ['Docker', c.env.image + ' · exit ' + c.run.exit_code],
+    ['判定', c.verdict.verdict + ' · 模式 ' + c.verdict.mode],
+  ];
+  $('#steps').innerHTML = steps.map((s,i)=>`
+    <div class="step done" data-step="${i}">
+      <div class="top"><span class="n">0${i+1}</span><span class="ok">DONE</span></div>
+      <b>${esc(s[0])}</b><span>${esc(s[1])}</span>
+    </div>`).join('');
+}
+function renderEvidence(c){
+  return `<div class="summary"><span class="badge">${esc(c.verdict.verdict)}</span><p>${esc(c.narrative)}</p></div>
+  <div class="ev-list">
+    <div class="ev"><div class="idx">01</div><div><h4>候选来源</h4><div class="txt"><code>${esc(c.alert_id)}</code> · ${esc(c.channel)} · ${esc(c.cwe)}<br>${esc(c.alert.message || '')}</div></div></div>
+    <div class="ev"><div class="idx">02</div><div><h4>Extract 上下文</h4><div class="txt">sink 函数 <code>${esc(c.extract.function)}</code> @ line ${esc(c.extract.sink_line)}；模块常量 ${esc((c.extract.constants||[]).join(', ') || '无')}；直接调用 ${esc((c.extract.direct_calls||[]).join(', ') || '无')}</div></div></div>
+    <div class="ev"><div class="idx">03</div><div><h4>Mock / harness</h4><div class="txt">模板 <code>${esc(c.mock.template || c.mock.generated_by)}</code>；mock 文件 <code>${esc(c.mock.file)}</code>；harness <code>${esc(c.harness.file)}</code>${c.mock.redirects && c.mock.redirects.length ? '；接缝重定向 ' + esc(JSON.stringify(c.mock.redirects)) : ''}</div></div></div>
+    <div class="ev"><div class="idx">04</div><div><h4>Docker 沙箱</h4><div class="txt">镜像 <code>${esc(c.env.image)}</code>；exit code ${esc(c.run.exit_code)}；elapsed ${esc(c.run.elapsed_s)}s<br><code>${esc(c.run.command)}</code></div></div></div>
+    <div class="ev"><div class="idx">05</div><div><h4>判定依据</h4><div class="txt">模式 ${esc(c.verdict.mode)}；${esc(c.verdict.reason)}</div></div></div>
+  </div>
+  <div class="cve"><div><b>${esc(c.cve.id)}</b><span>${esc(c.cve.summary || '同类真实漏洞参照')}</span></div><a href="${esc(c.cve.url)}" target="_blank" rel="noreferrer">NVD →</a></div>`;
+}
+function renderTab(c){
+  const t = state.tab;
+  if (t === 'source') return codeBlock(c.source, c.file, c.highlight);
+  if (t === 'mock') return codeBlock(c.mock.code, c.mock.file);
+  if (t === 'harness') return codeBlock(c.harness.code, c.harness.file);
+  if (t === 'logs') return `<div class="code-head"><span>stdout · ${esc(c.alert_id)}</span><span>exit ${esc(c.run.exit_code)}</span></div><pre class="log">${esc(c.run.stdout || '(empty)')}</pre>
+    <div class="mini" style="margin:12px 0 6px">stderr</div><pre class="log" style="max-height:120px">${esc(c.run.stderr || '(empty)')}</pre>
+    <div class="mini" style="margin-top:12px">复现命令：<code>${esc(c.run.command)}</code></div>`;
+  return renderEvidence(c);
+}
+function renderAll(){
+  const c = DATA.cases[state.caseIndex];
+  renderCaseList();
+  $('#caseTitle').textContent = 'case' + (state.caseIndex + 1) + ' · ' + c.title;
+  $('#caseSub').textContent = `${c.file} · ${c.language.toUpperCase()} · ${c.channel}`;
+  $('#verdictPill').textContent = c.verdict.verdict + ' · 模式 ' + c.verdict.mode;
+  $('#cwePill').textContent = c.cwe;
+  $('#caseKpis').innerHTML = [
+    ['候选', 1], ['TP', 1], ['FP', 0], ['未确认', 0], ['沙箱', 1], ['LLM 调用', 0]
+  ].map(([l,v])=>`<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`).join('');
+  renderSteps(c);
+  $('#tabContent').innerHTML = renderTab(c);
+  $('#caseActions').href = DATA.meta.actions_url;
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active', b.dataset.tab===state.tab));
+}
+function replay(){
+  const steps = [...document.querySelectorAll('.step')];
+  if(state.timer) clearInterval(state.timer);
+  steps.forEach(s=>s.classList.remove('done'));
+  let i=0;
+  $('#replayBtn').textContent = '回放中...';
+  state.timer = setInterval(()=>{
+    if(i < steps.length){ steps[i].classList.add('done'); i++; }
+    else { clearInterval(state.timer); state.timer=null; $('#replayBtn').textContent='▶ 回放执行过程'; toast('回放完成：4/4 TP'); }
+  }, 380);
+}
+function copyCommand(){
+  const c = DATA.cases[state.caseIndex];
+  const text = c.run.command;
+  const done = () => toast('复现命令已复制');
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(()=>fallbackCopy(text, done));
+  } else fallbackCopy(text, done);
+}
+function fallbackCopy(text, cb){
+  const ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta);
+  ta.select(); try{document.execCommand('copy'); cb();}catch(e){toast('复制失败，请手动选择命令');}
+  document.body.removeChild(ta);
+}
+document.addEventListener('DOMContentLoaded', ()=>{
+  $('#actionsLink').href = DATA.meta.actions_url;
+  $('#footerActions').href = DATA.meta.actions_url;
+  $('#footerPr').href = DATA.meta.pr_url;
+  $('#artifactLink').textContent = 'demo-e2e-artifacts';
+  $('#artifactLink').href = DATA.meta.artifact_url;
+  $('#replayBtn').addEventListener('click', replay);
+  $('#copyBtn').addEventListener('click', copyCommand);
+  document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
+    state.tab = b.dataset.tab; renderAll();
+  }));
+  renderAll();
+});
+</script>
+</body>
+</html>
