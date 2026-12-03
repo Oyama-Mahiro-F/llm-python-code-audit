@@ -1,0 +1,59 @@
+[
+  {
+    "alert_id": "A-001",
+    "cwe": "CWE-89",
+    "source_alert": {
+      "alert_id": "A-001",
+      "check_id": "php.lang.security.injection.tainted-sql-string.tainted-sql-string",
+      "path": "/src/sample.php",
+      "line": 34,
+      "end_line": 34,
+      "message": "User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL strings is a possible indicator of SQL injection, which could let an attacker steal or manipulate data from the database. Instead, use prepared statements (`$mysqli->prepare(\"INSERT INTO test(id, label) VALUES (?, ?)\");`) or a safe library."
+    },
+    "static_understanding": {
+      "status": "llm_pending",
+      "note": "逐告警静态理解未接入;候选发现已由 llm_discover 覆盖"
+    },
+    "extract": {
+      "ok": true,
+      "language": "php",
+      "unit_mode": "script",
+      "file": "D:\\university_learning\\4.1\\信息安全工程概论\\06-代码\\dataset_work\\sard\\500699-v1.0.0\\files\\sample.php",
+      "sink_line": 34,
+      "sink_function": "(脚本顶层)",
+      "entry_globals": [],
+      "sink_line_text": "$context = ((\"SELECT * FROM users WHERE password ='\" . $dataflow) . \"';\");",
+      "module_constants": [],
+      "functions": [],
+      "direct_calls": [],
+      "unresolved_calls": [],
+      "cross_file_missing": false,
+      "snippet_path": "D:/university_learning/4.1/信息安全工程概论/06-代码/records/sard/run_s_500699-v1.0.0/A-001/snippet.php",
+      "snippet_file": "snippet.php",
+      "constants_note": null
+    },
+    "harness": {
+      "assemble_ok": false,
+      "assemble_error": "mock_failed:script_mode_sink_not_found:CWE-89"
+    },
+    "run": null,
+    "verdict": {
+      "verdict": "Unconfirmed",
+      "reason": "流水线前段失败:mock_failed:script_mode_sink_not_found:CWE-89",
+      "mode": "A",
+      "fix_suggestion": null,
+      "confirmed_by": "execution"
+    },
+    "retries": [],
+    "pending_attempt": null,
+    "overhead": {
+      "llm_calls": 0,
+      "sandbox_runs": 1,
+      "wall_time_s": null
+    },
+    "evidence": null,
+    "mock": {
+      "error": "script_mode_sink_not_found:CWE-89"
+    }
+  }
+]

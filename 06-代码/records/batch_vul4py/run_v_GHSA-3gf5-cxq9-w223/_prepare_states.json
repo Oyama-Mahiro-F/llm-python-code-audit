@@ -1,0 +1,1596 @@
+[
+  {
+    "alert_id": "A-001",
+    "cwe": "CWE-295",
+    "source_alert": {
+      "alert_id": "A-001",
+      "check_id": "python.lang.security.audit.httpsconnection-detected.httpsconnection-detected",
+      "path": "/src/scanner.py",
+      "line": 230,
+      "end_line": 230,
+      "message": "The HTTPSConnection API has changed frequently with minor releases of Python. Ensure you are using the API for your version of Python securely. For example, Python 3 versions prior to 3.4.3 will not verify SSL certificates by default. See https://docs.python.org/3/library/http.client.html#http.client.HTTPSConnection for more information."
+    },
+    "static_understanding": {
+      "status": "llm_pending",
+      "note": "逐告警静态理解未接入;候选发现已由 llm_discover 覆盖"
+    },
+    "extract": {
+      "ok": true,
+      "language": "python",
+      "file": "D:\\university_learning\\4.1\\信息安全工程概论\\06-代码\\dataset_work\\vul4py\\GHSA-3gf5-cxq9-w223\\files\\scanner.py",
+      "sink_line": 230,
+      "sink_function": "_http_get",
+      "module_constants": [
+        "_log = logging.getLogger(\"picklescan\")"
+      ],
+      "functions": [
+        {
+          "name": "_http_get",
+          "start_line": 224,
+          "end_line": 243,
+          "is_sink": true
+        }
+      ],
+      "direct_calls": [
+        "len",
+        "_http_get",
+        "RuntimeError"
+      ],
+      "unresolved_calls": [
+        "RuntimeError"
+      ],
+      "cross_file_missing": true,
+      "snippet_path": "D:/university_learning/4.1/信息安全工程概论/06-代码/records/batch_vul4py/run_v_GHSA-3gf5-cxq9-w223/A-001/snippet.py",
+      "snippet_file": "snippet.py",
+      "constants_note": null
+    },
+    "harness": {
+      "assemble_ok": false,
+      "assemble_error": "mock_failed:no_template_for:python/CWE-295"
+    },
+    "run": null,
+    "verdict": null,
+    "retries": [],
+    "pending_attempt": null,
+    "overhead": {
+      "llm_calls": 0,
+      "sandbox_runs": 1,
+      "wall_time_s": null
+    },
+    "evidence": null,
+    "mock": {
+      "error": "no_template_for:python/CWE-295"
+    }
+  },
+  {
+    "alert_id": "A-002",
+    "cwe": "CWE-502",
+    "source_alert": {
+      "alert_id": "A-002",
+      "check_id": "python.lang.security.deserialization.pickle.avoid-pickle",
+      "path": "/src/test_scanner.py",
+      "line": 70,
+      "end_line": 70,
+      "message": "Avoid using `pickle`, which is known to lead to code execution vulnerabilities. When unpickling, the serialized data could be manipulated to run arbitrary code. Instead, consider serializing the relevant data as JSON or a similar text-based serialization format."
+    },
+    "static_understanding": {
+      "status": "llm_pending",
+      "note": "逐告警静态理解未接入;候选发现已由 llm_discover 覆盖"
+    },
+    "extract": {
+      "ok": false,
+      "error": "sink_line_not_in_any_function",
+      "file": "D:\\university_learning\\4.1\\信息安全工程概论\\06-代码\\dataset_work\\vul4py\\GHSA-3gf5-cxq9-w223\\files\\test_scanner.py",
+      "sink_line": 70,
+      "language": "python"
+    },
+    "harness": null,
+    "run": null,
+    "verdict": null,
+    "retries": [],
+    "pending_attempt": null,
+    "overhead": {
+      "llm_calls": 0,
+      "sandbox_runs": 1,
+      "wall_time_s": null
+    },
+    "evidence": null
+  },
+  {
+    "alert_id": "A-003",
+    "cwe": "CWE-502",
+    "source_alert": {
+      "alert_id": "A-003",
+      "check_id": "python.lang.security.deserialization.pickle.avoid-pickle",
+      "path": "/src/test_scanner.py",
+      "line": 347,
+      "end_line": 347,
+      "message": "Avoid using `pickle`, which is known to lead to code execution vulnerabilities. When unpickling, the serialized data could be manipulated to run arbitrary code. Instead, consider serializing the relevant data as JSON or a similar text-based serialization format."
+    },
+    "static_understanding": {
+      "status": "llm_pending",
+      "note": "逐告警静态理解未接入;候选发现已由 llm_discover 覆盖"
+    },
+    "extract": {
+      "ok": true,
+      "language": "python",
+      "file": "D:\\university_learning\\4.1\\信息安全工程概论\\06-代码\\dataset_work\\vul4py\\GHSA-3gf5-cxq9-w223\\files\\test_scanner.py",
+      "sink_line": 347,
+      "sink_function": "request",
+      "module_constants": [],
+      "functions": [
+        {
+          "name": "request",
+          "start_line": 339,
+          "end_line": 368,
+          "is_sink": true
+        }
+      ],
+      "direct_calls": [
+        "HTTPResponse",
+        "Malicious2",
+        "Malicious1",
+        "ValueError"
+      ],
+      "unresolved_calls": [
+        "HTTPResponse",
+        "Malicious2",
+        "Malicious1",
+        "ValueError"
+      ],
+      "cross_file_missing": true,
+      "snippet_path": "D:/university_learning/4.1/信息安全工程概论/06-代码/records/batch_vul4py/run_v_GHSA-3gf5-cxq9-w223/A-003/snippet.py",
+      "snippet_file": "snippet.py",
+      "constants_note": null
+    },
+    "harness": {
+      "assemble_ok": false,
+      "assemble_error": "mock_failed:no_template_for:python/CWE-502"
+    },
+    "run": null,
+    "verdict": null,
+    "retries": [],
+    "pending_attempt": null,
+    "overhead": {
+      "llm_calls": 0,
+      "sandbox_runs": 1,
+      "wall_time_s": null
+    },
+    "evidence": null,
+    "mock": {
+      "error": "no_template_for:python/CWE-502"
+    }
+  },
+  {
+    "alert_id": "A-004",
+    "cwe": "CWE-502",
+    "source_alert": {
+      "alert_id": "A-004",
+      "check_id": "python.lang.security.deserialization.pickle.avoid-pickle",
+      "path": "/src/test_scanner.py",
+      "line": 349,
+      "end_line": 349,
+      "message": "Avoid using `pickle`, which is known to lead to code execution vulnerabilities. When unpickling, the serialized data could be manipulated to run arbitrary code. Instead, consider serializing the relevant data as JSON or a similar text-based serialization format."
+    },
+    "static_understanding": {
+      "status": "llm_pending",
+      "note": "逐告警静态理解未接入;候选发现已由 llm_discover 覆盖"
+    },
+    "extract": {
+      "ok": true,
+      "language": "python",
+      "file": "D:\\university_learning\\4.1\\信息安全工程概论\\06-代码\\dataset_work\\vul4py\\GHSA-3gf5-cxq9-w223\\files\\test_scanner.py",
+      "sink_line": 349,
+      "sink_function": "request",
+      "module_constants": [],
+      "functions": [
+        {
+          "name": "request",
+          "start_line": 339,
+          "end_line": 368,
+          "is_sink": true
+        }
+      ],
+      "direct_calls": [
+        "HTTPResponse",
+        "Malicious2",
+        "Malicious1",
+        "ValueError"
+      ],
+      "unresolved_calls": [
+        "HTTPResponse",
+        "Malicious2",
+        "Malicious1",
+        "ValueError"
+      ],
+      "cross_file_missing": true,
+      "snippet_path": "D:/university_learning/4.1/信息安全工程概论/06-代码/records/batch_vul4py/run_v_GHSA-3gf5-cxq9-w223/A-004/snippet.py",
+      "snippet_file": "snippet.py",
+      "constants_note": null
+    },
+    "harness": {
+      "assemble_ok": false,
+      "assemble_error": "mock_failed:no_template_for:python/CWE-502"
+    },
+    "run": null,
+    "verdict": null,
+    "retries": [],
+    "pending_attempt": null,
+    "overhead": {
+      "llm_calls": 0,
+      "sandbox_runs": 1,
+      "wall_time_s": null
+    },
+    "evidence": null,
+    "mock": {
+      "error": "no_template_for:python/CWE-502"
+    }
+  },
+  {
+    "alert_id": "A-005",
+    "cwe": "CWE-502",
+    "source_alert": {
+      "alert_id": "A-005",
+      "check_id": "python.lang.security.deserialization.pickle.avoid-pickle",
+      "path": "/src/test_scanner.py",
+      "line": 353,
+      "end_line": 353,
+      "message": "Avoid using `pickle`, which is known to lead to code execution vulnerabilities. When unpickling, the serialized data could be manipulated to run arbitrary code. Instead, consider serializing the relevant data as JSON or a similar text-based serialization format."
+    },
+    "static_understanding": {
+      "status": "llm_pending",
+      "note": "逐告警静态理解未接入;候选发现已由 llm_discover 覆盖"
+    },
+    "extract": {
+      "ok": true,
+      "language": "python",
+      "file": "D:\\university_learning\\4.1\\信息安全工程概论\\06-代码\\dataset_work\\vul4py\\GHSA-3gf5-cxq9-w223\\files\\test_scanner.py",
+      "sink_line": 353,
+      "sink_function": "request",
+      "module_constants": [],
+      "functions": [
+        {
+          "name": "request",
+          "start_line": 339,
+          "end_line": 368,
+          "is_sink": true
+        }
+      ],
+      "direct_calls": [
+        "HTTPResponse",
+        "Malicious2",
+        "Malicious1",
+        "ValueError"
+      ],
+      "unresolved_calls": [
+        "HTTPResponse",
+        "Malicious2",
+        "Malicious1",
+        "ValueError"
+      ],
+      "cross_file_missing": true,
+      "snippet_path": "D:/university_learning/4.1/信息安全工程概论/06-代码/records/batch_vul4py/run_v_GHSA-3gf5-cxq9-w223/A-005/snippet.py",
+      "snippet_file": "snippet.py",
+      "constants_note": null
+    },
+    "harness": {
+      "assemble_ok": false,
+      "assemble_error": "mock_failed:no_template_for:python/CWE-502"
+    },
+    "run": null,
+    "verdict": null,
+    "retries": [],
+    "pending_attempt": null,
+    "overhead": {
+      "llm_calls": 0,
+      "sandbox_runs": 1,
+      "wall_time_s": null
+    },
+    "evidence": null,
+    "mock": {
+      "error": "no_template_for:python/CWE-502"
+    }
+  },
+  {
+    "alert_id": "A-006",
+    "cwe": "CWE-502",
+    "source_alert": {
+      "alert_id": "A-006",
+      "check_id": "python.lang.security.deserialization.pickle.avoid-pickle",
+      "path": "/src/test_scanner.py",
+      "line": 358,
+      "end_line": 358,
+      "message": "Avoid using `pickle`, which is known to lead to code execution vulnerabilities. When unpickling, the serialized data could be manipulated to run arbitrary code. Instead, consider serializing the relevant data as JSON or a similar text-based serialization format."
+    },
+    "static_understanding": {
+      "status": "llm_pending",
+      "note": "逐告警静态理解未接入;候选发现已由 llm_discover 覆盖"
+    },
+    "extract": {
+      "ok": true,
+      "language": "python",
+      "file": "D:\\university_learning\\4.1\\信息安全工程概论\\06-代码\\dataset_work\\vul4py\\GHSA-3gf5-cxq9-w223\\files\\test_scanner.py",
+      "sink_line": 358,
+      "sink_function": "request",
+      "module_constants": [],
+      "functions": [
+        {
+          "name": "request",
+          "start_line": 339,
+          "end_line": 368,
+          "is_sink": true
+        }
+      ],
+      "direct_calls": [
+        "HTTPResponse",
+        "Malicious2",
+        "Malicious1",
+        "ValueError"
+      ],
+      "unresolved_calls": [
+        "HTTPResponse",
+        "Malicious2",
+        "Malicious1",
+        "ValueError"
+      ],
+      "cross_file_missing": true,
+      "snippet_path": "D:/university_learning/4.1/信息安全工程概论/06-代码/records/batch_vul4py/run_v_GHSA-3gf5-cxq9-w223/A-006/snippet.py",
+      "snippet_file": "snippet.py",
+      "constants_note": null
+    },
+    "harness": {
+      "assemble_ok": false,
+      "assemble_error": "mock_failed:no_template_for:python/CWE-502"
+    },
+    "run": null,
+    "verdict": null,
+    "retries": [],
+    "pending_attempt": null,
+    "overhead": {
+      "llm_calls": 0,
+      "sandbox_runs": 1,
+      "wall_time_s": null
+    },
+    "evidence": null,
+    "mock": {
+      "error": "no_template_for:python/CWE-502"
+    }
+  },
+  {
+    "alert_id": "A-007",
+    "cwe": "CWE-502",
+    "source_alert": {
+      "alert_id": "A-007",
+      "check_id": "python.lang.security.deserialization.pickle.avoid-pickle",
+      "path": "/src/test_scanner.py",
+      "line": 365,
+      "end_line": 365,
+      "message": "Avoid using `pickle`, which is known to lead to code execution vulnerabilities. When unpickling, the serialized data could be manipulated to run arbitrary code. Instead, consider serializing the relevant data as JSON or a similar text-based serialization format."
+    },
+    "static_understanding": {
+      "status": "llm_pending",
+      "note": "逐告警静态理解未接入;候选发现已由 llm_discover 覆盖"
+    },
+    "extract": {
+      "ok": true,
+      "language": "python",
+      "file": "D:\\university_learning\\4.1\\信息安全工程概论\\06-代码\\dataset_work\\vul4py\\GHSA-3gf5-cxq9-w223\\files\\test_scanner.py",
+      "sink_line": 365,
+      "sink_function": "request",
+      "module_constants": [],
+      "functions": [
+        {
+          "name": "request",
+          "start_line": 339,
+          "end_line": 368,
+          "is_sink": true
+        }
+      ],
+      "direct_calls": [
+        "HTTPResponse",
+        "Malicious2",
+        "Malicious1",
+        "ValueError"
+      ],
+      "unresolved_calls": [
+        "HTTPResponse",
+        "Malicious2",
+        "Malicious1",
+        "ValueError"
+      ],
+      "cross_file_missing": true,
+      "snippet_path": "D:/university_learning/4.1/信息安全工程概论/06-代码/records/batch_vul4py/run_v_GHSA-3gf5-cxq9-w223/A-007/snippet.py",
+      "snippet_file": "snippet.py",
+      "constants_note": null
+    },
+    "harness": {
+      "assemble_ok": false,
+      "assemble_error": "mock_failed:no_template_for:python/CWE-502"
+    },
+    "run": null,
+    "verdict": null,
+    "retries": [],
+    "pending_attempt": null,
+    "overhead": {
+      "llm_calls": 0,
+      "sandbox_runs": 1,
+      "wall_time_s": null
+    },
+    "evidence": null,
+    "mock": {
+      "error": "no_template_for:python/CWE-502"
+    }
+  },
+  {
+    "alert_id": "A-008",
+    "cwe": "CWE-502",
+    "source_alert": {
+      "alert_id": "A-008",
+      "check_id": "python.lang.security.deserialization.pickle.avoid-pickle",
+      "path": "/src/test_scanner.py",
+      "line": 385,
+      "end_line": 385,
+      "message": "Avoid using `pickle`, which is known to lead to code execution vulnerabilities. When unpickling, the serialized data could be manipulated to run arbitrary code. Instead, consider serializing the relevant data as JSON or a similar text-based serialization format."
+    },
+    "static_understanding": {
+      "status": "llm_pending",
+      "note": "逐告警静态理解未接入;候选发现已由 llm_discover 覆盖"
+    },
+    "extract": {
+      "ok": true,
+      "language": "python",
+      "file": "D:\\university_learning\\4.1\\信息安全工程概论\\06-代码\\dataset_work\\vul4py\\GHSA-3gf5-cxq9-w223\\files\\test_scanner.py",
+      "sink_line": 385,
+      "sink_function": "initialize_pickle_file",
+      "module_constants": [],
+      "functions": [
+        {
+          "name": "initialize_pickle_file",
+          "start_line": 382,
+          "end_line": 385,
+          "is_sink": true
+        }
+      ],
+      "direct_calls": [
+        "open"
+      ],
+      "unresolved_calls": [],
+      "cross_file_missing": false,
+      "snippet_path": "D:/university_learning/4.1/信息安全工程概论/06-代码/records/batch_vul4py/run_v_GHSA-3gf5-cxq9-w223/A-008/snippet.py",
+      "snippet_file": "snippet.py",
+      "constants_note": null
+    },
+    "harness": {
+      "assemble_ok": false,
+      "assemble_error": "mock_failed:no_template_for:python/CWE-502"
+    },
+    "run": null,
+    "verdict": null,
+    "retries": [],
+    "pending_attempt": null,
+    "overhead": {
+      "llm_calls": 0,
+      "sandbox_runs": 1,
+      "wall_time_s": null
+    },
+    "evidence": null,
+    "mock": {
+      "error": "no_template_for:python/CWE-502"
+    }
+  },
+  {
+    "alert_id": "A-009",
+    "cwe": "CWE-502",
+    "source_alert": {
+      "alert_id": "A-009",
+      "check_id": "python.lang.security.deserialization.pickle.avoid-pickle",
+      "path": "/src/test_scanner.py",
+      "line": 398,
+      "end_line": 398,
+      "message": "Avoid using `pickle`, which is known to lead to code execution vulnerabilities. When unpickling, the serialized data could be manipulated to run arbitrary code. Instead, consider serializing the relevant data as JSON or a similar text-based serialization format."
+    },
+    "static_understanding": {
+      "status": "llm_pending",
+      "note": "逐告警静态理解未接入;候选发现已由 llm_discover 覆盖"
+    },
+    "extract": {
+      "ok": true,
+      "language": "python",
+      "file": "D:\\university_learning\\4.1\\信息安全工程概论\\06-代码\\dataset_work\\vul4py\\GHSA-3gf5-cxq9-w223\\files\\test_scanner.py",
+      "sink_line": 398,
+      "sink_function": "initialize_pickle_file_from_reduce",
+      "module_constants": [
+        "_root_path = os.path.dirname(__file__)"
+      ],
+      "functions": [
+        {
+          "name": "initialize_pickle_file_from_reduce",
+          "start_line": 388,
+          "end_line": 398,
+          "is_sink": true
+        }
+      ],
+      "direct_calls": [
+        "reduce",
+        "open",
+        "Reduce"
+      ],
+      "unresolved_calls": [
+        "reduce",
+        "Reduce"
+      ],
+      "cross_file_missing": true,
+      "snippet_path": "D:/university_learning/4.1/信息安全工程概论/06-代码/records/batch_vul4py/run_v_GHSA-3gf5-cxq9-w223/A-009/snippet.py",
+      "snippet_file": "snippet.py",
+      "constants_note": null
+    },
+    "harness": {
+      "assemble_ok": false,
+      "assemble_error": "mock_failed:no_template_for:python/CWE-502"
+    },
+    "run": null,
+    "verdict": null,
+    "retries": [],
+    "pending_attempt": null,
+    "overhead": {
+      "llm_calls": 0,
+      "sandbox_runs": 1,
+      "wall_time_s": null
+    },
+    "evidence": null,
+    "mock": {
+      "error": "no_template_for:python/CWE-502"
+    }
+  },
+  {
+    "alert_id": "A-010",
+    "cwe": "CWE-502",
+    "source_alert": {
+      "alert_id": "A-010",
+      "check_id": "python.lang.security.deserialization.pickle.avoid-pickle",
+      "path": "/src/test_scanner.py",
+      "line": 410,
+      "end_line": 410,
+      "message": "Avoid using `pickle`, which is known to lead to code execution vulnerabilities. When unpickling, the serialized data could be manipulated to run arbitrary code. Instead, consider serializing the relevant data as JSON or a similar text-based serialization format."
+    },
+    "static_understanding": {
+      "status": "llm_pending",
+      "note": "逐告警静态理解未接入;候选发现已由 llm_discover 覆盖"
+    },
+    "extract": {
+      "ok": true,
+      "language": "python",
+      "file": "D:\\university_learning\\4.1\\信息安全工程概论\\06-代码\\dataset_work\\vul4py\\GHSA-3gf5-cxq9-w223\\files\\test_scanner.py",
+      "sink_line": 410,
+      "sink_function": "initialize_7z_file",
+      "module_constants": [
+        "_root_path = os.path.dirname(__file__)"
+      ],
+      "functions": [
+        {
+          "name": "initialize_7z_file",
+          "start_line": 407,
+          "end_line": 416,
+          "is_sink": true
+        }
+      ],
+      "direct_calls": [
+        "open",
+        "Malicious1"
+      ],
+      "unresolved_calls": [
+        "Malicious1"
+      ],
+      "cross_file_missing": true,
+      "snippet_path": "D:/university_learning/4.1/信息安全工程概论/06-代码/records/batch_vul4py/run_v_GHSA-3gf5-cxq9-w223/A-010/snippet.py",
+      "snippet_file": "snippet.py",
+      "constants_note": null
+    },
+    "harness": {
+      "assemble_ok": false,
+      "assemble_error": "mock_failed:no_template_for:python/CWE-502"
+    },
+    "run": null,
+    "verdict": null,
+    "retries": [],
+    "pending_attempt": null,
+    "overhead": {
+      "llm_calls": 0,
+      "sandbox_runs": 1,
+      "wall_time_s": null
+    },
+    "evidence": null,
+    "mock": {
+      "error": "no_template_for:python/CWE-502"
+    }
+  },
+  {
+    "alert_id": "A-011",
+    "cwe": "CWE-502",
+    "source_alert": {
+      "alert_id": "A-011",
+      "check_id": "python.lang.security.deserialization.pickle.avoid-pickle",
+      "path": "/src/test_scanner.py",
+      "line": 650,
+      "end_line": 650,
+      "message": "Avoid using `pickle`, which is known to lead to code execution vulnerabilities. When unpickling, the serialized data could be manipulated to run arbitrary code. Instead, consider serializing the relevant data as JSON or a similar text-based serialization format."
+    },
+    "static_understanding": {
+      "status": "llm_pending",
+      "note": "逐告警静态理解未接入;候选发现已由 llm_discover 覆盖"
+    },
+    "extract": {
+      "ok": true,
+      "language": "python",
+      "file": "D:\\university_learning\\4.1\\信息安全工程概论\\06-代码\\dataset_work\\vul4py\\GHSA-3gf5-cxq9-w223\\files\\test_scanner.py",
+      "sink_line": 650,
+      "sink_function": "initialize_pickle_files",
+      "module_constants": [
+        "_root_path = os.path.dirname(__file__)",
+        "malicious3_pickle_bytes = pickle.dumps(Malicious3(), protocol=0)"
+      ],
+      "functions": [
+        {
+          "name": "initialize_pickle_file",
+          "start_line": 382,
+          "end_line": 385,
+          "is_sink": false
+        },
+        {
+          "name": "initialize_pickle_file_from_reduce",
+          "start_line": 388,
+          "end_line": 398,
+          "is_sink": false
+        },
+        {
+          "name": "initialize_data_file",
+          "start_line": 401,
+          "end_line": 404,
+          "is_sink": false
+        },
+        {
+          "name": "initialize_7z_file",
+          "start_line": 407,
+          "end_line": 416,
+          "is_sink": false
+        },
+        {
+          "name": "initialize_zip_file",
+          "start_line": 419,
+          "end_line": 422,
+          "is_sink": false
+        },
+        {
+          "name": "initialize_corrupt_zip_file_central_directory",
+          "start_line": 425,
+          "end_line": 438,
+          "is_sink": false
+        },
+        {
+          "name": "initialize_pickle_files",
+          "start_line": 503,
+          "end_line": 746,
+          "is_sink": true
+        }
+      ],
+      "direct_calls": [
+        "initialize_pickle_file",
+        "Malicious1",
+        "Malicious2",
+        "initialize_data_file",
+        "Malicious4",
+        "Malicious5",
+        "Malicious6",
+        "Malicious7",
+        "Malicious8",
+        "Malicious13",
+        "Malicious14",
+        "Malicious15",
+        "Malicious16",
+        "Malicious17",
+        "Malicious18",
+        "Malicious19",
+        "Malicious20",
+        "initialize_7z_file",
+        "initialize_zip_file",
+        "initialize_corrupt_zip_file_central_directory",
+        "Malicious21",
+        "Malicious22",
+        "initialize_pickle_file_from_reduce"
+      ],
+      "unresolved_calls": [
+        "Malicious1",
+        "Malicious2",
+        "Malicious4",
+        "Malicious5",
+        "Malicious6",
+        "Malicious7",
+        "Malicious8",
+        "Malicious13",
+        "Malicious14",
+        "Malicious15",
+        "Malicious16",
+        "Malicious17",
+        "Malicious18",
+        "Malicious19",
+        "Malicious20",
+        "Malicious21",
+        "Malicious22"
+      ],
+      "cross_file_missing": true,
+      "snippet_path": "D:/university_learning/4.1/信息安全工程概论/06-代码/records/batch_vul4py/run_v_GHSA-3gf5-cxq9-w223/A-011/snippet.py",
+      "snippet_file": "snippet.py",
+      "constants_note": null
+    },
+    "harness": {
+      "assemble_ok": false,
+      "assemble_error": "mock_failed:no_template_for:python/CWE-502"
+    },
+    "run": null,
+    "verdict": null,
+    "retries": [],
+    "pending_attempt": null,
+    "overhead": {
+      "llm_calls": 0,
+      "sandbox_runs": 1,
+      "wall_time_s": null
+    },
+    "evidence": null,
+    "mock": {
+      "error": "no_template_for:python/CWE-502"
+    }
+  },
+  {
+    "alert_id": "A-012",
+    "cwe": "CWE-502",
+    "source_alert": {
+      "alert_id": "A-012",
+      "check_id": "python.lang.security.deserialization.pickle.avoid-pickle",
+      "path": "/src/test_scanner.py",
+      "line": 650,
+      "end_line": 650,
+      "message": "Avoid using `pickle`, which is known to lead to code execution vulnerabilities. When unpickling, the serialized data could be manipulated to run arbitrary code. Instead, consider serializing the relevant data as JSON or a similar text-based serialization format."
+    },
+    "static_understanding": {
+      "status": "llm_pending",
+      "note": "逐告警静态理解未接入;候选发现已由 llm_discover 覆盖"
+    },
+    "extract": {
+      "ok": true,
+      "language": "python",
+      "file": "D:\\university_learning\\4.1\\信息安全工程概论\\06-代码\\dataset_work\\vul4py\\GHSA-3gf5-cxq9-w223\\files\\test_scanner.py",
+      "sink_line": 650,
+      "sink_function": "initialize_pickle_files",
+      "module_constants": [
+        "_root_path = os.path.dirname(__file__)",
+        "malicious3_pickle_bytes = pickle.dumps(Malicious3(), protocol=0)"
+      ],
+      "functions": [
+        {
+          "name": "initialize_pickle_file",
+          "start_line": 382,
+          "end_line": 385,
+          "is_sink": false
+        },
+        {
+          "name": "initialize_pickle_file_from_reduce",
+          "start_line": 388,
+          "end_line": 398,
+          "is_sink": false
+        },
+        {
+          "name": "initialize_data_file",
+          "start_line": 401,
+          "end_line": 404,
+          "is_sink": false
+        },
+        {
+          "name": "initialize_7z_file",
+          "start_line": 407,
+          "end_line": 416,
+          "is_sink": false
+        },
+        {
+          "name": "initialize_zip_file",
+          "start_line": 419,
+          "end_line": 422,
+          "is_sink": false
+        },
+        {
+          "name": "initialize_corrupt_zip_file_central_directory",
+          "start_line": 425,
+          "end_line": 438,
+          "is_sink": false
+        },
+        {
+          "name": "initialize_pickle_files",
+          "start_line": 503,
+          "end_line": 746,
+          "is_sink": true
+        }
+      ],
+      "direct_calls": [
+        "initialize_pickle_file",
+        "Malicious1",
+        "Malicious2",
+        "initialize_data_file",
+        "Malicious4",
+        "Malicious5",
+        "Malicious6",
+        "Malicious7",
+        "Malicious8",
+        "Malicious13",
+        "Malicious14",
+        "Malicious15",
+        "Malicious16",
+        "Malicious17",
+        "Malicious18",
+        "Malicious19",
+        "Malicious20",
+        "initialize_7z_file",
+        "initialize_zip_file",
+        "initialize_corrupt_zip_file_central_directory",
+        "Malicious21",
+        "Malicious22",
+        "initialize_pickle_file_from_reduce"
+      ],
+      "unresolved_calls": [
+        "Malicious1",
+        "Malicious2",
+        "Malicious4",
+        "Malicious5",
+        "Malicious6",
+        "Malicious7",
+        "Malicious8",
+        "Malicious13",
+        "Malicious14",
+        "Malicious15",
+        "Malicious16",
+        "Malicious17",
+        "Malicious18",
+        "Malicious19",
+        "Malicious20",
+        "Malicious21",
+        "Malicious22"
+      ],
+      "cross_file_missing": true,
+      "snippet_path": "D:/university_learning/4.1/信息安全工程概论/06-代码/records/batch_vul4py/run_v_GHSA-3gf5-cxq9-w223/A-012/snippet.py",
+      "snippet_file": "snippet.py",
+      "constants_note": null
+    },
+    "harness": {
+      "assemble_ok": false,
+      "assemble_error": "mock_failed:no_template_for:python/CWE-502"
+    },
+    "run": null,
+    "verdict": null,
+    "retries": [],
+    "pending_attempt": null,
+    "overhead": {
+      "llm_calls": 0,
+      "sandbox_runs": 1,
+      "wall_time_s": null
+    },
+    "evidence": null,
+    "mock": {
+      "error": "no_template_for:python/CWE-502"
+    }
+  },
+  {
+    "alert_id": "A-013",
+    "cwe": "CWE-502",
+    "source_alert": {
+      "alert_id": "A-013",
+      "check_id": "python.lang.security.deserialization.pickle.avoid-pickle",
+      "path": "/src/test_scanner.py",
+      "line": 681,
+      "end_line": 681,
+      "message": "Avoid using `pickle`, which is known to lead to code execution vulnerabilities. When unpickling, the serialized data could be manipulated to run arbitrary code. Instead, consider serializing the relevant data as JSON or a similar text-based serialization format."
+    },
+    "static_understanding": {
+      "status": "llm_pending",
+      "note": "逐告警静态理解未接入;候选发现已由 llm_discover 覆盖"
+    },
+    "extract": {
+      "ok": true,
+      "language": "python",
+      "file": "D:\\university_learning\\4.1\\信息安全工程概论\\06-代码\\dataset_work\\vul4py\\GHSA-3gf5-cxq9-w223\\files\\test_scanner.py",
+      "sink_line": 681,
+      "sink_function": "initialize_pickle_files",
+      "module_constants": [
+        "_root_path = os.path.dirname(__file__)",
+        "malicious3_pickle_bytes = pickle.dumps(Malicious3(), protocol=0)"
+      ],
+      "functions": [
+        {
+          "name": "initialize_pickle_file",
+          "start_line": 382,
+          "end_line": 385,
+          "is_sink": false
+        },
+        {
+          "name": "initialize_pickle_file_from_reduce",
+          "start_line": 388,
+          "end_line": 398,
+          "is_sink": false
+        },
+        {
+          "name": "initialize_data_file",
+          "start_line": 401,
+          "end_line": 404,
+          "is_sink": false
+        },
+        {
+          "name": "initialize_7z_file",
+          "start_line": 407,
+          "end_line": 416,
+          "is_sink": false
+        },
+        {
+          "name": "initialize_zip_file",
+          "start_line": 419,
+          "end_line": 422,
+          "is_sink": false
+        },
+        {
+          "name": "initialize_corrupt_zip_file_central_directory",
+          "start_line": 425,
+          "end_line": 438,
+          "is_sink": false
+        },
+        {
+          "name": "initialize_pickle_files",
+          "start_line": 503,
+          "end_line": 746,
+          "is_sink": true
+        }
+      ],
+      "direct_calls": [
+        "initialize_pickle_file",
+        "Malicious1",
+        "Malicious2",
+        "initialize_data_file",
+        "Malicious4",
+        "Malicious5",
+        "Malicious6",
+        "Malicious7",
+        "Malicious8",
+        "Malicious13",
+        "Malicious14",
+        "Malicious15",
+        "Malicious16",
+        "Malicious17",
+        "Malicious18",
+        "Malicious19",
+        "Malicious20",
+        "initialize_7z_file",
+        "initialize_zip_file",
+        "initialize_corrupt_zip_file_central_directory",
+        "Malicious21",
+        "Malicious22",
+        "initialize_pickle_file_from_reduce"
+      ],
+      "unresolved_calls": [
+        "Malicious1",
+        "Malicious2",
+        "Malicious4",
+        "Malicious5",
+        "Malicious6",
+        "Malicious7",
+        "Malicious8",
+        "Malicious13",
+        "Malicious14",
+        "Malicious15",
+        "Malicious16",
+        "Malicious17",
+        "Malicious18",
+        "Malicious19",
+        "Malicious20",
+        "Malicious21",
+        "Malicious22"
+      ],
+      "cross_file_missing": true,
+      "snippet_path": "D:/university_learning/4.1/信息安全工程概论/06-代码/records/batch_vul4py/run_v_GHSA-3gf5-cxq9-w223/A-013/snippet.py",
+      "snippet_file": "snippet.py",
+      "constants_note": null
+    },
+    "harness": {
+      "assemble_ok": false,
+      "assemble_error": "mock_failed:no_template_for:python/CWE-502"
+    },
+    "run": null,
+    "verdict": null,
+    "retries": [],
+    "pending_attempt": null,
+    "overhead": {
+      "llm_calls": 0,
+      "sandbox_runs": 1,
+      "wall_time_s": null
+    },
+    "evidence": null,
+    "mock": {
+      "error": "no_template_for:python/CWE-502"
+    }
+  },
+  {
+    "alert_id": "A-014",
+    "cwe": "CWE-502",
+    "source_alert": {
+      "alert_id": "A-014",
+      "check_id": "python.lang.security.deserialization.pickle.avoid-pickle",
+      "path": "/src/test_scanner.py",
+      "line": 687,
+      "end_line": 687,
+      "message": "Avoid using `pickle`, which is known to lead to code execution vulnerabilities. When unpickling, the serialized data could be manipulated to run arbitrary code. Instead, consider serializing the relevant data as JSON or a similar text-based serialization format."
+    },
+    "static_understanding": {
+      "status": "llm_pending",
+      "note": "逐告警静态理解未接入;候选发现已由 llm_discover 覆盖"
+    },
+    "extract": {
+      "ok": true,
+      "language": "python",
+      "file": "D:\\university_learning\\4.1\\信息安全工程概论\\06-代码\\dataset_work\\vul4py\\GHSA-3gf5-cxq9-w223\\files\\test_scanner.py",
+      "sink_line": 687,
+      "sink_function": "initialize_pickle_files",
+      "module_constants": [
+        "_root_path = os.path.dirname(__file__)",
+        "malicious3_pickle_bytes = pickle.dumps(Malicious3(), protocol=0)"
+      ],
+      "functions": [
+        {
+          "name": "initialize_pickle_file",
+          "start_line": 382,
+          "end_line": 385,
+          "is_sink": false
+        },
+        {
+          "name": "initialize_pickle_file_from_reduce",
+          "start_line": 388,
+          "end_line": 398,
+          "is_sink": false
+        },
+        {
+          "name": "initialize_data_file",
+          "start_line": 401,
+          "end_line": 404,
+          "is_sink": false
+        },
+        {
+          "name": "initialize_7z_file",
+          "start_line": 407,
+          "end_line": 416,
+          "is_sink": false
+        },
+        {
+          "name": "initialize_zip_file",
+          "start_line": 419,
+          "end_line": 422,
+          "is_sink": false
+        },
+        {
+          "name": "initialize_corrupt_zip_file_central_directory",
+          "start_line": 425,
+          "end_line": 438,
+          "is_sink": false
+        },
+        {
+          "name": "initialize_pickle_files",
+          "start_line": 503,
+          "end_line": 746,
+          "is_sink": true
+        }
+      ],
+      "direct_calls": [
+        "initialize_pickle_file",
+        "Malicious1",
+        "Malicious2",
+        "initialize_data_file",
+        "Malicious4",
+        "Malicious5",
+        "Malicious6",
+        "Malicious7",
+        "Malicious8",
+        "Malicious13",
+        "Malicious14",
+        "Malicious15",
+        "Malicious16",
+        "Malicious17",
+        "Malicious18",
+        "Malicious19",
+        "Malicious20",
+        "initialize_7z_file",
+        "initialize_zip_file",
+        "initialize_corrupt_zip_file_central_directory",
+        "Malicious21",
+        "Malicious22",
+        "initialize_pickle_file_from_reduce"
+      ],
+      "unresolved_calls": [
+        "Malicious1",
+        "Malicious2",
+        "Malicious4",
+        "Malicious5",
+        "Malicious6",
+        "Malicious7",
+        "Malicious8",
+        "Malicious13",
+        "Malicious14",
+        "Malicious15",
+        "Malicious16",
+        "Malicious17",
+        "Malicious18",
+        "Malicious19",
+        "Malicious20",
+        "Malicious21",
+        "Malicious22"
+      ],
+      "cross_file_missing": true,
+      "snippet_path": "D:/university_learning/4.1/信息安全工程概论/06-代码/records/batch_vul4py/run_v_GHSA-3gf5-cxq9-w223/A-014/snippet.py",
+      "snippet_file": "snippet.py",
+      "constants_note": null
+    },
+    "harness": {
+      "assemble_ok": false,
+      "assemble_error": "mock_failed:no_template_for:python/CWE-502"
+    },
+    "run": null,
+    "verdict": null,
+    "retries": [],
+    "pending_attempt": null,
+    "overhead": {
+      "llm_calls": 0,
+      "sandbox_runs": 1,
+      "wall_time_s": null
+    },
+    "evidence": null,
+    "mock": {
+      "error": "no_template_for:python/CWE-502"
+    }
+  },
+  {
+    "alert_id": "A-015",
+    "cwe": "CWE-502",
+    "source_alert": {
+      "alert_id": "A-015",
+      "check_id": "python.lang.security.deserialization.pickle.avoid-pickle",
+      "path": "/src/test_scanner.py",
+      "line": 693,
+      "end_line": 693,
+      "message": "Avoid using `pickle`, which is known to lead to code execution vulnerabilities. When unpickling, the serialized data could be manipulated to run arbitrary code. Instead, consider serializing the relevant data as JSON or a similar text-based serialization format."
+    },
+    "static_understanding": {
+      "status": "llm_pending",
+      "note": "逐告警静态理解未接入;候选发现已由 llm_discover 覆盖"
+    },
+    "extract": {
+      "ok": true,
+      "language": "python",
+      "file": "D:\\university_learning\\4.1\\信息安全工程概论\\06-代码\\dataset_work\\vul4py\\GHSA-3gf5-cxq9-w223\\files\\test_scanner.py",
+      "sink_line": 693,
+      "sink_function": "initialize_pickle_files",
+      "module_constants": [
+        "_root_path = os.path.dirname(__file__)",
+        "malicious3_pickle_bytes = pickle.dumps(Malicious3(), protocol=0)"
+      ],
+      "functions": [
+        {
+          "name": "initialize_pickle_file",
+          "start_line": 382,
+          "end_line": 385,
+          "is_sink": false
+        },
+        {
+          "name": "initialize_pickle_file_from_reduce",
+          "start_line": 388,
+          "end_line": 398,
+          "is_sink": false
+        },
+        {
+          "name": "initialize_data_file",
+          "start_line": 401,
+          "end_line": 404,
+          "is_sink": false
+        },
+        {
+          "name": "initialize_7z_file",
+          "start_line": 407,
+          "end_line": 416,
+          "is_sink": false
+        },
+        {
+          "name": "initialize_zip_file",
+          "start_line": 419,
+          "end_line": 422,
+          "is_sink": false
+        },
+        {
+          "name": "initialize_corrupt_zip_file_central_directory",
+          "start_line": 425,
+          "end_line": 438,
+          "is_sink": false
+        },
+        {
+          "name": "initialize_pickle_files",
+          "start_line": 503,
+          "end_line": 746,
+          "is_sink": true
+        }
+      ],
+      "direct_calls": [
+        "initialize_pickle_file",
+        "Malicious1",
+        "Malicious2",
+        "initialize_data_file",
+        "Malicious4",
+        "Malicious5",
+        "Malicious6",
+        "Malicious7",
+        "Malicious8",
+        "Malicious13",
+        "Malicious14",
+        "Malicious15",
+        "Malicious16",
+        "Malicious17",
+        "Malicious18",
+        "Malicious19",
+        "Malicious20",
+        "initialize_7z_file",
+        "initialize_zip_file",
+        "initialize_corrupt_zip_file_central_directory",
+        "Malicious21",
+        "Malicious22",
+        "initialize_pickle_file_from_reduce"
+      ],
+      "unresolved_calls": [
+        "Malicious1",
+        "Malicious2",
+        "Malicious4",
+        "Malicious5",
+        "Malicious6",
+        "Malicious7",
+        "Malicious8",
+        "Malicious13",
+        "Malicious14",
+        "Malicious15",
+        "Malicious16",
+        "Malicious17",
+        "Malicious18",
+        "Malicious19",
+        "Malicious20",
+        "Malicious21",
+        "Malicious22"
+      ],
+      "cross_file_missing": true,
+      "snippet_path": "D:/university_learning/4.1/信息安全工程概论/06-代码/records/batch_vul4py/run_v_GHSA-3gf5-cxq9-w223/A-015/snippet.py",
+      "snippet_file": "snippet.py",
+      "constants_note": null
+    },
+    "harness": {
+      "assemble_ok": false,
+      "assemble_error": "mock_failed:no_template_for:python/CWE-502"
+    },
+    "run": null,
+    "verdict": null,
+    "retries": [],
+    "pending_attempt": null,
+    "overhead": {
+      "llm_calls": 0,
+      "sandbox_runs": 1,
+      "wall_time_s": null
+    },
+    "evidence": null,
+    "mock": {
+      "error": "no_template_for:python/CWE-502"
+    }
+  },
+  {
+    "alert_id": "A-016",
+    "cwe": "CWE-502",
+    "source_alert": {
+      "alert_id": "A-016",
+      "check_id": "python.lang.security.deserialization.pickle.avoid-pickle",
+      "path": "/src/test_scanner.py",
+      "line": 786,
+      "end_line": 786,
+      "message": "Avoid using `pickle`, which is known to lead to code execution vulnerabilities. When unpickling, the serialized data could be manipulated to run arbitrary code. Instead, consider serializing the relevant data as JSON or a similar text-based serialization format."
+    },
+    "static_understanding": {
+      "status": "llm_pending",
+      "note": "逐告警静态理解未接入;候选发现已由 llm_discover 覆盖"
+    },
+    "extract": {
+      "ok": true,
+      "language": "python",
+      "file": "D:\\university_learning\\4.1\\信息安全工程概论\\06-代码\\dataset_work\\vul4py\\GHSA-3gf5-cxq9-w223\\files\\test_scanner.py",
+      "sink_line": 786,
+      "sink_function": "test_list_globals",
+      "module_constants": [],
+      "functions": [
+        {
+          "name": "test_list_globals",
+          "start_line": 785,
+          "end_line": 786,
+          "is_sink": true
+        }
+      ],
+      "direct_calls": [
+        "_list_globals",
+        "Malicious1"
+      ],
+      "unresolved_calls": [
+        "_list_globals",
+        "Malicious1"
+      ],
+      "cross_file_missing": true,
+      "snippet_path": "D:/university_learning/4.1/信息安全工程概论/06-代码/records/batch_vul4py/run_v_GHSA-3gf5-cxq9-w223/A-016/snippet.py",
+      "snippet_file": "snippet.py",
+      "constants_note": null
+    },
+    "harness": {
+      "assemble_ok": false,
+      "assemble_error": "mock_failed:no_template_for:python/CWE-502"
+    },
+    "run": null,
+    "verdict": null,
+    "retries": [],
+    "pending_attempt": null,
+    "overhead": {
+      "llm_calls": 0,
+      "sandbox_runs": 1,
+      "wall_time_s": null
+    },
+    "evidence": null,
+    "mock": {
+      "error": "no_template_for:python/CWE-502"
+    }
+  },
+  {
+    "alert_id": "A-017",
+    "cwe": "CWE-502",
+    "source_alert": {
+      "alert_id": "A-017",
+      "check_id": "python.lang.security.deserialization.pickle.avoid-pickle",
+      "path": "/src/test_scanner.py",
+      "line": 790,
+      "end_line": 790,
+      "message": "Avoid using `pickle`, which is known to lead to code execution vulnerabilities. When unpickling, the serialized data could be manipulated to run arbitrary code. Instead, consider serializing the relevant data as JSON or a similar text-based serialization format."
+    },
+    "static_understanding": {
+      "status": "llm_pending",
+      "note": "逐告警静态理解未接入;候选发现已由 llm_discover 覆盖"
+    },
+    "extract": {
+      "ok": true,
+      "language": "python",
+      "file": "D:\\university_learning\\4.1\\信息安全工程概论\\06-代码\\dataset_work\\vul4py\\GHSA-3gf5-cxq9-w223\\files\\test_scanner.py",
+      "sink_line": 790,
+      "sink_function": "test_scan_pickle_bytes",
+      "module_constants": [],
+      "functions": [
+        {
+          "name": "test_scan_pickle_bytes",
+          "start_line": 789,
+          "end_line": 792,
+          "is_sink": true
+        }
+      ],
+      "direct_calls": [
+        "scan_pickle_bytes",
+        "Malicious1",
+        "ScanResult",
+        "Global"
+      ],
+      "unresolved_calls": [
+        "scan_pickle_bytes",
+        "Malicious1",
+        "ScanResult",
+        "Global"
+      ],
+      "cross_file_missing": true,
+      "snippet_path": "D:/university_learning/4.1/信息安全工程概论/06-代码/records/batch_vul4py/run_v_GHSA-3gf5-cxq9-w223/A-017/snippet.py",
+      "snippet_file": "snippet.py",
+      "constants_note": null
+    },
+    "harness": {
+      "assemble_ok": false,
+      "assemble_error": "mock_failed:no_template_for:python/CWE-502"
+    },
+    "run": null,
+    "verdict": null,
+    "retries": [],
+    "pending_attempt": null,
+    "overhead": {
+      "llm_calls": 0,
+      "sandbox_runs": 1,
+      "wall_time_s": null
+    },
+    "evidence": null,
+    "mock": {
+      "error": "no_template_for:python/CWE-502"
+    }
+  },
+  {
+    "alert_id": "A-018",
+    "cwe": "CWE-502",
+    "source_alert": {
+      "alert_id": "A-018",
+      "check_id": "python.lang.security.deserialization.pickle.avoid-pickle",
+      "path": "/src/test_scanner.py",
+      "line": 798,
+      "end_line": 798,
+      "message": "Avoid using `pickle`, which is known to lead to code execution vulnerabilities. When unpickling, the serialized data could be manipulated to run arbitrary code. Instead, consider serializing the relevant data as JSON or a similar text-based serialization format."
+    },
+    "static_understanding": {
+      "status": "llm_pending",
+      "note": "逐告警静态理解未接入;候选发现已由 llm_discover 覆盖"
+    },
+    "extract": {
+      "ok": true,
+      "language": "python",
+      "file": "D:\\university_learning\\4.1\\信息安全工程概论\\06-代码\\dataset_work\\vul4py\\GHSA-3gf5-cxq9-w223\\files\\test_scanner.py",
+      "sink_line": 798,
+      "sink_function": "test_scan_zip_bytes",
+      "module_constants": [],
+      "functions": [
+        {
+          "name": "test_scan_zip_bytes",
+          "start_line": 795,
+          "end_line": 802,
+          "is_sink": true
+        }
+      ],
+      "direct_calls": [
+        "Malicious1",
+        "scan_zip_bytes",
+        "ScanResult",
+        "Global"
+      ],
+      "unresolved_calls": [
+        "Malicious1",
+        "scan_zip_bytes",
+        "ScanResult",
+        "Global"
+      ],
+      "cross_file_missing": true,
+      "snippet_path": "D:/university_learning/4.1/信息安全工程概论/06-代码/records/batch_vul4py/run_v_GHSA-3gf5-cxq9-w223/A-018/snippet.py",
+      "snippet_file": "snippet.py",
+      "constants_note": null
+    },
+    "harness": {
+      "assemble_ok": false,
+      "assemble_error": "mock_failed:no_template_for:python/CWE-502"
+    },
+    "run": null,
+    "verdict": null,
+    "retries": [],
+    "pending_attempt": null,
+    "overhead": {
+      "llm_calls": 0,
+      "sandbox_runs": 1,
+      "wall_time_s": null
+    },
+    "evidence": null,
+    "mock": {
+      "error": "no_template_for:python/CWE-502"
+    }
+  },
+  {
+    "alert_id": "A-019",
+    "cwe": "CWE-502",
+    "source_alert": {
+      "alert_id": "A-019",
+      "check_id": "python.lang.security.deserialization.pickle.avoid-pickle",
+      "path": "/src/test_scanner.py",
+      "line": 1174,
+      "end_line": 1174,
+      "message": "Avoid using `pickle`, which is known to lead to code execution vulnerabilities. When unpickling, the serialized data could be manipulated to run arbitrary code. Instead, consider serializing the relevant data as JSON or a similar text-based serialization format."
+    },
+    "static_understanding": {
+      "status": "llm_pending",
+      "note": "逐告警静态理解未接入;候选发现已由 llm_discover 覆盖"
+    },
+    "extract": {
+      "ok": true,
+      "language": "python",
+      "file": "D:\\university_learning\\4.1\\信息安全工程概论\\06-代码\\dataset_work\\vul4py\\GHSA-3gf5-cxq9-w223\\files\\test_scanner.py",
+      "sink_line": 1174,
+      "sink_function": "test_pickle_files",
+      "module_constants": [
+        "_root_path = os.path.dirname(__file__)"
+      ],
+      "functions": [
+        {
+          "name": "test_pickle_files",
+          "start_line": 1172,
+          "end_line": 1176,
+          "is_sink": true
+        }
+      ],
+      "direct_calls": [
+        "open"
+      ],
+      "unresolved_calls": [],
+      "cross_file_missing": false,
+      "snippet_path": "D:/university_learning/4.1/信息安全工程概论/06-代码/records/batch_vul4py/run_v_GHSA-3gf5-cxq9-w223/A-019/snippet.py",
+      "snippet_file": "snippet.py",
+      "constants_note": null
+    },
+    "harness": {
+      "assemble_ok": false,
+      "assemble_error": "mock_failed:no_template_for:python/CWE-502"
+    },
+    "run": null,
+    "verdict": null,
+    "retries": [],
+    "pending_attempt": null,
+    "overhead": {
+      "llm_calls": 0,
+      "sandbox_runs": 1,
+      "wall_time_s": null
+    },
+    "evidence": null,
+    "mock": {
+      "error": "no_template_for:python/CWE-502"
+    }
+  },
+  {
+    "alert_id": "A-020",
+    "cwe": "CWE-502",
+    "source_alert": {
+      "alert_id": "A-020",
+      "check_id": "python.lang.security.deserialization.pickle.avoid-pickle",
+      "path": "/src/test_scanner.py",
+      "line": 1176,
+      "end_line": 1176,
+      "message": "Avoid using `pickle`, which is known to lead to code execution vulnerabilities. When unpickling, the serialized data could be manipulated to run arbitrary code. Instead, consider serializing the relevant data as JSON or a similar text-based serialization format."
+    },
+    "static_understanding": {
+      "status": "llm_pending",
+      "note": "逐告警静态理解未接入;候选发现已由 llm_discover 覆盖"
+    },
+    "extract": {
+      "ok": true,
+      "language": "python",
+      "file": "D:\\university_learning\\4.1\\信息安全工程概论\\06-代码\\dataset_work\\vul4py\\GHSA-3gf5-cxq9-w223\\files\\test_scanner.py",
+      "sink_line": 1176,
+      "sink_function": "test_pickle_files",
+      "module_constants": [
+        "_root_path = os.path.dirname(__file__)"
+      ],
+      "functions": [
+        {
+          "name": "test_pickle_files",
+          "start_line": 1172,
+          "end_line": 1176,
+          "is_sink": true
+        }
+      ],
+      "direct_calls": [
+        "open"
+      ],
+      "unresolved_calls": [],
+      "cross_file_missing": false,
+      "snippet_path": "D:/university_learning/4.1/信息安全工程概论/06-代码/records/batch_vul4py/run_v_GHSA-3gf5-cxq9-w223/A-020/snippet.py",
+      "snippet_file": "snippet.py",
+      "constants_note": null
+    },
+    "harness": {
+      "assemble_ok": false,
+      "assemble_error": "mock_failed:no_template_for:python/CWE-502"
+    },
+    "run": null,
+    "verdict": null,
+    "retries": [],
+    "pending_attempt": null,
+    "overhead": {
+      "llm_calls": 0,
+      "sandbox_runs": 1,
+      "wall_time_s": null
+    },
+    "evidence": null,
+    "mock": {
+      "error": "no_template_for:python/CWE-502"
+    }
+  }
+]

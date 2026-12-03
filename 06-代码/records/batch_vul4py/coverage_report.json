@@ -1,0 +1,1587 @@
+{
+ "dataset": "Vul4Py v2 全量",
+ "n_attempted": 100,
+ "n_usable": 94,
+ "n_with_candidate": 40,
+ "candidate_coverage": 0.4255,
+ "total_alerts": 447,
+ "by_cwe": {
+  "(未标注)": {
+   "vulns": 16,
+   "with_alert": 5,
+   "alerts": 8
+  },
+  "CWE-613": {
+   "vulns": 1,
+   "with_alert": 1,
+   "alerts": 6
+  },
+  "CWE-327": {
+   "vulns": 1,
+   "with_alert": 1,
+   "alerts": 6
+  },
+  "CWE-20": {
+   "vulns": 5,
+   "with_alert": 2,
+   "alerts": 3
+  },
+  "CWE-770": {
+   "vulns": 8,
+   "with_alert": 3,
+   "alerts": 9
+  },
+  "CWE-78": {
+   "vulns": 2,
+   "with_alert": 0,
+   "alerts": 0
+  },
+  "CWE-173": {
+   "vulns": 1,
+   "with_alert": 0,
+   "alerts": 0
+  },
+  "CWE-1333": {
+   "vulns": 1,
+   "with_alert": 0,
+   "alerts": 0
+  },
+  "CWE-732": {
+   "vulns": 1,
+   "with_alert": 1,
+   "alerts": 1
+  },
+  "CWE-22": {
+   "vulns": 6,
+   "with_alert": 4,
+   "alerts": 14
+  },
+  "CWE-200": {
+   "vulns": 2,
+   "with_alert": 1,
+   "alerts": 37
+  },
+  "CWE-74": {
+   "vulns": 2,
+   "with_alert": 1,
+   "alerts": 1
+  },
+  "CWE-913": {
+   "vulns": 1,
+   "with_alert": 0,
+   "alerts": 0
+  },
+  "CWE-400": {
+   "vulns": 3,
+   "with_alert": 2,
+   "alerts": 8
+  },
+  "CWE-426": {
+   "vulns": 1,
+   "with_alert": 1,
+   "alerts": 4
+  },
+  "CWE-79": {
+   "vulns": 5,
+   "with_alert": 2,
+   "alerts": 54
+  },
+  "CWE-285": {
+   "vulns": 1,
+   "with_alert": 0,
+   "alerts": 0
+  },
+  "CWE-290": {
+   "vulns": 1,
+   "with_alert": 1,
+   "alerts": 17
+  },
+  "CWE-670": {
+   "vulns": 1,
+   "with_alert": 1,
+   "alerts": 39
+  },
+  "CWE-669": {
+   "vulns": 1,
+   "with_alert": 0,
+   "alerts": 0
+  },
+  "CWE-601": {
+   "vulns": 2,
+   "with_alert": 1,
+   "alerts": 5
+  },
+  "CWE-674": {
+   "vulns": 1,
+   "with_alert": 0,
+   "alerts": 0
+  },
+  "CWE-367": {
+   "vulns": 1,
+   "with_alert": 0,
+   "alerts": 0
+  },
+  "CWE-444": {
+   "vulns": 3,
+   "with_alert": 1,
+   "alerts": 4
+  },
+  "CWE-772": {
+   "vulns": 1,
+   "with_alert": 0,
+   "alerts": 0
+  },
+  "CWE-349": {
+   "vulns": 1,
+   "with_alert": 0,
+   "alerts": 0
+  },
+  "CWE-697": {
+   "vulns": 1,
+   "with_alert": 1,
+   "alerts": 85
+  },
+  "CWE-312": {
+   "vulns": 1,
+   "with_alert": 0,
+   "alerts": 0
+  },
+  "CWE-325": {
+   "vulns": 1,
+   "with_alert": 1,
+   "alerts": 1
+  },
+  "CWE-150": {
+   "vulns": 1,
+   "with_alert": 0,
+   "alerts": 0
+  },
+  "CWE-1336": {
+   "vulns": 2,
+   "with_alert": 2,
+   "alerts": 8
+  },
+  "CWE-693": {
+   "vulns": 2,
+   "with_alert": 2,
+   "alerts": 22
+  },
+  "CWE-346": {
+   "vulns": 1,
+   "with_alert": 0,
+   "alerts": 0
+  },
+  "CWE-178": {
+   "vulns": 1,
+   "with_alert": 0,
+   "alerts": 0
+  },
+  "CWE-502": {
+   "vulns": 5,
+   "with_alert": 3,
+   "alerts": 59
+  },
+  "CWE-184": {
+   "vulns": 1,
+   "with_alert": 1,
+   "alerts": 17
+  },
+  "CWE-345": {
+   "vulns": 4,
+   "with_alert": 3,
+   "alerts": 41
+  },
+  "CWE-843": {
+   "vulns": 1,
+   "with_alert": 0,
+   "alerts": 0
+  },
+  "CWE-134": {
+   "vulns": 1,
+   "with_alert": 1,
+   "alerts": 1
+  },
+  "CWE-749": {
+   "vulns": 1,
+   "with_alert": 1,
+   "alerts": 1
+  },
+  "CWE-1284": {
+   "vulns": 1,
+   "with_alert": 0,
+   "alerts": 0
+  },
+  "CWE-94": {
+   "vulns": 1,
+   "with_alert": 1,
+   "alerts": 1
+  },
+  "CWE-248": {
+   "vulns": 2,
+   "with_alert": 0,
+   "alerts": 0
+  },
+  "CWE-93": {
+   "vulns": 2,
+   "with_alert": 0,
+   "alerts": 0
+  },
+  "CWE-863": {
+   "vulns": 1,
+   "with_alert": 0,
+   "alerts": 0
+  },
+  "CWE-409": {
+   "vulns": 1,
+   "with_alert": 0,
+   "alerts": 0
+  },
+  "CWE-407": {
+   "vulns": 1,
+   "with_alert": 0,
+   "alerts": 0
+  },
+  "CWE-924": {
+   "vulns": 1,
+   "with_alert": 0,
+   "alerts": 0
+  }
+ },
+ "definition": "候选覆盖率 = 至少产出一条候选的漏洞数 / 可用漏洞数。分母是漏洞数,不是告警数,与分诊精确率无关。",
+ "per_vuln": [
+  {
+   "vuln_id": "CVE-2017-16615",
+   "cwes": [],
+   "audit_files": [
+    "parser.py",
+    "test_yaml_security.py"
+   ],
+   "n_alerts": 0,
+   "cwe_of_alerts": []
+  },
+  {
+   "vuln_id": "CVE-2017-16618",
+   "cwes": [],
+   "audit_files": [
+    "util.py",
+    "test_util.py"
+   ],
+   "n_alerts": 1,
+   "cwe_of_alerts": [
+    "CWE-939"
+   ]
+  },
+  {
+   "vuln_id": "CVE-2018-7753",
+   "cwes": [],
+   "audit_files": [
+    "sanitizer.py",
+    "test_clean.py"
+   ],
+   "n_alerts": 0,
+   "cwe_of_alerts": []
+  },
+  {
+   "vuln_id": "CVE-2019-10800",
+   "cwes": [],
+   "audit_files": [
+    "__init__.py",
+    "test.py"
+   ],
+   "n_alerts": 1,
+   "cwe_of_alerts": [
+    "CWE-502"
+   ]
+  },
+  {
+   "vuln_id": "CVE-2020-6802",
+   "cwes": [],
+   "audit_files": [
+    "html5lib_shim.py",
+    "test_clean.py"
+   ],
+   "n_alerts": 0,
+   "cwe_of_alerts": []
+  },
+  {
+   "vuln_id": "CVE-2021-23980",
+   "cwes": [],
+   "audit_files": [
+    "__init__.py",
+    "html5lib_shim.py",
+    "sanitizer.py",
+    "test_clean.py"
+   ],
+   "n_alerts": 0,
+   "cwe_of_alerts": []
+  },
+  {
+   "vuln_id": "CVE-2021-28363",
+   "cwes": [],
+   "audit_files": [
+    "connection.py",
+    "conftest.py",
+    "test_proxy_poolmanager.py"
+   ],
+   "n_alerts": 0,
+   "cwe_of_alerts": []
+  },
+  {
+   "vuln_id": "CVE-2021-32839",
+   "cwes": [],
+   "audit_files": [
+    "others.py",
+    "test_format.py"
+   ],
+   "n_alerts": 0,
+   "cwe_of_alerts": []
+  },
+  {
+   "vuln_id": "CVE-2022-24065",
+   "cwes": [],
+   "audit_files": [
+    "vcs.py",
+    "test_clone.py"
+   ],
+   "n_alerts": 0,
+   "cwe_of_alerts": []
+  },
+  {
+   "vuln_id": "CVE-2022-24439",
+   "cwes": [],
+   "audit_files": [
+    "exc.py",
+    "base.py",
+    "test_repo.py"
+   ],
+   "n_alerts": 2,
+   "cwe_of_alerts": [
+    "CWE-502"
+   ]
+  },
+  {
+   "vuln_id": "CVE-2022-2888",
+   "cwes": [
+    "CWE-613"
+   ],
+   "audit_files": [
+    "users.py",
+    "__init__.py",
+    "__init__.py",
+    "flask.py",
+    "sockjs.py",
+    "test_flask.py"
+   ],
+   "n_alerts": 6,
+   "cwe_of_alerts": [
+    "CWE-489",
+    "CWE-502",
+    "CWE-614",
+    "CWE-79"
+   ]
+  },
+  {
+   "vuln_id": "CVE-2022-29217",
+   "cwes": [
+    "CWE-327"
+   ],
+   "audit_files": [
+    "__init__.py",
+    "algorithms.py",
+    "utils.py",
+    "test_advisory.py",
+    "test_algorithms.py"
+   ],
+   "n_alerts": 6,
+   "cwe_of_alerts": [
+    "CWE-321",
+    "CWE-798"
+   ]
+  },
+  {
+   "vuln_id": "CVE-2022-3102",
+   "cwes": [],
+   "audit_files": [
+    "jwt.py",
+    "tests.py"
+   ],
+   "n_alerts": 3,
+   "cwe_of_alerts": [
+    "CWE-321",
+    "CWE-326",
+    "CWE-798"
+   ]
+  },
+  {
+   "vuln_id": "CVE-2023-23934",
+   "cwes": [
+    "CWE-20"
+   ],
+   "audit_files": [
+    "_internal.py",
+    "http.py",
+    "test_http.py"
+   ],
+   "n_alerts": 0,
+   "cwe_of_alerts": []
+  },
+  {
+   "vuln_id": "CVE-2023-25577",
+   "cwes": [
+    "CWE-770"
+   ],
+   "audit_files": [
+    "formparser.py",
+    "multipart.py",
+    "request.py",
+    "test_formparser.py"
+   ],
+   "n_alerts": 0,
+   "cwe_of_alerts": []
+  },
+  {
+   "vuln_id": "CVE-2023-26145",
+   "cwes": [
+    "CWE-78"
+   ],
+   "audit_files": [
+    "helpers.py",
+    "test_objects.py"
+   ],
+   "n_alerts": 0,
+   "cwe_of_alerts": []
+  },
+  {
+   "vuln_id": "CVE-2023-26302",
+   "cwes": [
+    "CWE-173"
+   ],
+   "audit_files": [
+    "parse.py",
+    "test_cli.py"
+   ],
+   "n_alerts": 0,
+   "cwe_of_alerts": []
+  },
+  {
+   "vuln_id": "CVE-2023-29483",
+   "cwes": [],
+   "audit_files": [
+    "asyncquery.py",
+    "query.py",
+    "test_async.py",
+    "test_query.py"
+   ],
+   "n_alerts": 0,
+   "cwe_of_alerts": []
+  },
+  {
+   "vuln_id": "CVE-2023-30608",
+   "cwes": [
+    "CWE-1333"
+   ],
+   "audit_files": [
+    "keywords.py",
+    "test_split.py"
+   ],
+   "n_alerts": 0,
+   "cwe_of_alerts": []
+  },
+  {
+   "vuln_id": "CVE-2023-32303",
+   "cwes": [
+    "CWE-732"
+   ],
+   "audit_files": [
+    "auth.py",
+    "test_auth.py"
+   ],
+   "n_alerts": 1,
+   "cwe_of_alerts": [
+    "CWE-287"
+   ]
+  },
+  {
+   "vuln_id": "CVE-2023-32309",
+   "cwes": [
+    "CWE-22"
+   ],
+   "audit_files": [
+    "__meta__.py",
+    "snippets.py",
+    "test_snippets.py"
+   ],
+   "n_alerts": 1,
+   "cwe_of_alerts": [
+    "CWE-939"
+   ]
+  },
+  {
+   "vuln_id": "CVE-2023-32681",
+   "cwes": [
+    "CWE-200"
+   ],
+   "audit_files": [
+    "sessions.py",
+    "test_requests.py"
+   ],
+   "n_alerts": 37,
+   "cwe_of_alerts": [
+    "CWE-319",
+    "CWE-502"
+   ]
+  },
+  {
+   "vuln_id": "CVE-2023-34457",
+   "cwes": [
+    "CWE-20"
+   ],
+   "audit_files": [
+    "browser.py",
+    "form.py",
+    "utils.py",
+    "test_browser.py",
+    "test_stateful_browser.py"
+   ],
+   "n_alerts": 0,
+   "cwe_of_alerts": []
+  },
+  {
+   "vuln_id": "CVE-2023-36830",
+   "cwes": [
+    "CWE-74"
+   ],
+   "audit_files": [
+    "04_config_overrides.py",
+    "click_deprecated_option.py",
+    "commands.py",
+    "jinja.py",
+    "commands_test.py"
+   ],
+   "n_alerts": 0,
+   "cwe_of_alerts": []
+  },
+  {
+   "vuln_id": "CVE-2023-37271",
+   "cwes": [
+    "CWE-913"
+   ],
+   "audit_files": [
+    "transformer.py",
+    "test_inspect.py"
+   ],
+   "n_alerts": 0,
+   "cwe_of_alerts": []
+  },
+  {
+   "vuln_id": "CVE-2023-41039",
+   "cwes": [
+    "CWE-74"
+   ],
+   "audit_files": [
+    "Guards.py",
+    "Utilities.py",
+    "test_utilities.py",
+    "test_Guards.py",
+    "test_Utilities.py"
+   ],
+   "n_alerts": 1,
+   "cwe_of_alerts": [
+    "CWE-95"
+   ]
+  },
+  {
+   "vuln_id": "CVE-2023-41040",
+   "cwes": [
+    "CWE-22"
+   ],
+   "audit_files": [
+    "symbolic.py",
+    "test_refs.py"
+   ],
+   "n_alerts": 0,
+   "cwe_of_alerts": []
+  },
+  {
+   "vuln_id": "CVE-2023-46446",
+   "cwes": [],
+   "audit_files": [
+    "connection.py",
+    "test_connection.py"
+   ],
+   "n_alerts": 1,
+   "cwe_of_alerts": [
+    "CWE-200"
+   ]
+  },
+  {
+   "vuln_id": "CVE-2023-47163",
+   "cwes": [],
+   "audit_files": [
+    "remarshal.py",
+    "test_remarshal.py"
+   ],
+   "n_alerts": 0,
+   "cwe_of_alerts": []
+  },
+  {
+   "vuln_id": "CVE-2023-6681",
+   "cwes": [
+    "CWE-400"
+   ],
+   "audit_files": [
+    "jwa.py",
+    "tests.py"
+   ],
+   "n_alerts": 6,
+   "cwe_of_alerts": [
+    "CWE-321",
+    "CWE-326",
+    "CWE-327",
+    "CWE-798"
+   ]
+  },
+  {
+   "vuln_id": "CVE-2024-22190",
+   "cwes": [
+    "CWE-426"
+   ],
+   "audit_files": [
+    "cmd.py",
+    "fun.py",
+    "util.py",
+    "helper.py",
+    "test_git.py",
+    "test_index.py",
+    "test_installation.py"
+   ],
+   "n_alerts": 4,
+   "cwe_of_alerts": [
+    "CWE-276"
+   ]
+  },
+  {
+   "vuln_id": "CVE-2024-22195",
+   "cwes": [
+    "CWE-79"
+   ],
+   "audit_files": [
+    "filters.py",
+    "test_filters.py"
+   ],
+   "n_alerts": 27,
+   "cwe_of_alerts": [
+    "CWE-79"
+   ]
+  },
+  {
+   "vuln_id": "CVE-2024-27454",
+   "cwes": [],
+   "audit_files": [
+    "test_api.py"
+   ],
+   "n_alerts": 0,
+   "cwe_of_alerts": []
+  },
+  {
+   "vuln_id": "CVE-2024-28102",
+   "cwes": [
+    "CWE-770"
+   ],
+   "audit_files": [
+    "jwe.py",
+    "tests.py"
+   ],
+   "n_alerts": 4,
+   "cwe_of_alerts": [
+    "CWE-321",
+    "CWE-326",
+    "CWE-798"
+   ]
+  },
+  {
+   "vuln_id": "CVE-2024-29033",
+   "cwes": [
+    "CWE-285"
+   ],
+   "audit_files": [
+    "google.py",
+    "test_google.py"
+   ],
+   "n_alerts": 0,
+   "cwe_of_alerts": []
+  },
+  {
+   "vuln_id": "CVE-2024-32977",
+   "cwes": [
+    "CWE-290"
+   ],
+   "audit_files": [
+    "__init__.py",
+    "access_control.py",
+    "server.py",
+    "__init__.py",
+    "__init__.py",
+    "settings.py",
+    "system.py",
+    "flask.py",
+    "sockjs.py",
+    "tornado.py",
+    "views.py",
+    "net.py",
+    "test_net.py"
+   ],
+   "n_alerts": 17,
+   "cwe_of_alerts": [
+    "CWE-327",
+    "CWE-502",
+    "CWE-601",
+    "CWE-614",
+    "CWE-673",
+    "CWE-79",
+    "CWE-798"
+   ]
+  },
+  {
+   "vuln_id": "CVE-2024-34061",
+   "cwes": [
+    "CWE-79"
+   ],
+   "audit_files": [
+    "test_security.py"
+   ],
+   "n_alerts": 0,
+   "cwe_of_alerts": []
+  },
+  {
+   "vuln_id": "CVE-2024-34064",
+   "cwes": [
+    "CWE-79"
+   ],
+   "audit_files": [
+    "filters.py",
+    "test_filters.py"
+   ],
+   "n_alerts": 27,
+   "cwe_of_alerts": [
+    "CWE-79"
+   ]
+  },
+  {
+   "vuln_id": "CVE-2024-34078",
+   "cwes": [
+    "CWE-79"
+   ],
+   "audit_files": [
+    "sanitizer.py",
+    "tests.py"
+   ],
+   "n_alerts": 0,
+   "cwe_of_alerts": []
+  },
+  {
+   "vuln_id": "CVE-2024-35195",
+   "cwes": [
+    "CWE-670"
+   ],
+   "audit_files": [
+    "adapters.py",
+    "test_requests.py"
+   ],
+   "n_alerts": 39,
+   "cwe_of_alerts": [
+    "CWE-319",
+    "CWE-502"
+   ]
+  },
+  {
+   "vuln_id": "CVE-2024-37891",
+   "cwes": [
+    "CWE-669"
+   ],
+   "audit_files": [
+    "retry.py",
+    "test_retry.py",
+    "test_retry_deprecated.py",
+    "test_poolmanager.py"
+   ],
+   "n_alerts": 0,
+   "cwe_of_alerts": []
+  },
+  {
+   "vuln_id": "CVE-2024-42353",
+   "cwes": [
+    "CWE-601"
+   ],
+   "audit_files": [
+    "response.py",
+    "test_response.py"
+   ],
+   "n_alerts": 0,
+   "cwe_of_alerts": []
+  },
+  {
+   "vuln_id": "CVE-2024-4340",
+   "cwes": [
+    "CWE-674"
+   ],
+   "audit_files": [
+    "sql.py",
+    "test_regressions.py"
+   ],
+   "n_alerts": 0,
+   "cwe_of_alerts": []
+  },
+  {
+   "vuln_id": "CVE-2024-47164",
+   "cwes": [
+    "CWE-22"
+   ],
+   "audit_files": [
+    "blocks.py",
+    "base.py",
+    "file_explorer.py",
+    "data_classes.py",
+    "exceptions.py",
+    "route_utils.py",
+    "routes.py",
+    "utils.py",
+    "test_file_explorer.py",
+    "test_routes.py",
+    "test_utils.py"
+   ],
+   "n_alerts": 6,
+   "cwe_of_alerts": [
+    "CWE-327",
+    "CWE-706",
+    "CWE-79",
+    "CWE-95"
+   ]
+  },
+  {
+   "vuln_id": "CVE-2024-47532",
+   "cwes": [
+    "CWE-200"
+   ],
+   "audit_files": [
+    "Utilities.py",
+    "test_utilities.py"
+   ],
+   "n_alerts": 0,
+   "cwe_of_alerts": []
+  },
+  {
+   "vuln_id": "CVE-2024-47874",
+   "cwes": [
+    "CWE-770"
+   ],
+   "audit_files": [
+    "formparsers.py",
+    "test_formparsers.py"
+   ],
+   "n_alerts": 0,
+   "cwe_of_alerts": []
+  },
+  {
+   "vuln_id": "CVE-2024-4941",
+   "cwes": [
+    "CWE-22"
+   ],
+   "audit_files": [
+    "base.py",
+    "json_component.py",
+    "data_classes.py",
+    "helpers.py",
+    "processing_utils.py",
+    "test_json.py",
+    "test_helpers.py",
+    "test_processing_utils.py"
+   ],
+   "n_alerts": 4,
+   "cwe_of_alerts": [
+    "CWE-327"
+   ]
+  },
+  {
+   "vuln_id": "CVE-2024-49768",
+   "cwes": [
+    "CWE-367",
+    "CWE-444"
+   ],
+   "audit_files": [
+    "channel.py",
+    "test_channel.py"
+   ],
+   "n_alerts": 0,
+   "cwe_of_alerts": []
+  },
+  {
+   "vuln_id": "CVE-2024-51998",
+   "cwes": [
+    "CWE-22"
+   ],
+   "audit_files": [
+    "__init__.py",
+    "test_security.py"
+   ],
+   "n_alerts": 3,
+   "cwe_of_alerts": [
+    "CWE-706"
+   ]
+  },
+  {
+   "vuln_id": "CVE-2024-52303",
+   "cwes": [
+    "CWE-772"
+   ],
+   "audit_files": [
+    "web_app.py",
+    "test_web_middleware.py"
+   ],
+   "n_alerts": 0,
+   "cwe_of_alerts": []
+  },
+  {
+   "vuln_id": "CVE-2024-52804",
+   "cwes": [
+    "CWE-400",
+    "CWE-770"
+   ],
+   "audit_files": [
+    "httputil.py",
+    "httputil_test.py"
+   ],
+   "n_alerts": 2,
+   "cwe_of_alerts": [
+    "CWE-502"
+   ]
+  },
+  {
+   "vuln_id": "CVE-2024-53848",
+   "cwes": [
+    "CWE-349"
+   ],
+   "audit_files": [
+    "cachedownloader.py",
+    "main_command.py",
+    "main.py",
+    "readers.py",
+    "resolver.py",
+    "conftest.py",
+    "test_cachedownloader.py"
+   ],
+   "n_alerts": 0,
+   "cwe_of_alerts": []
+  },
+  {
+   "vuln_id": "CVE-2024-53861",
+   "cwes": [
+    "CWE-697"
+   ],
+   "audit_files": [
+    "api_jwt.py",
+    "test_api_jwt.py"
+   ],
+   "n_alerts": 85,
+   "cwe_of_alerts": [
+    "CWE-287",
+    "CWE-321",
+    "CWE-522"
+   ]
+  },
+  {
+   "vuln_id": "CVE-2024-53865",
+   "cwes": [
+    "CWE-312"
+   ],
+   "audit_files": [
+    "test_activation_profile.py",
+    "test_ldap_server_definition.py",
+    "test_logging.py",
+    "test_lpar.py",
+    "test_partition.py",
+    "test_user.py",
+    "_activation_profile.py",
+    "_constants.py",
+    "_ldap_server_definition.py",
+    "_logging.py",
+    "_lpar.py",
+    "_partition.py",
+    "_session.py",
+    "_user.py"
+   ],
+   "n_alerts": 0,
+   "cwe_of_alerts": []
+  },
+  {
+   "vuln_id": "CVE-2024-53981",
+   "cwes": [
+    "CWE-770"
+   ],
+   "audit_files": [
+    "__init__.py",
+    "multipart.py",
+    "test_multipart.py"
+   ],
+   "n_alerts": 0,
+   "cwe_of_alerts": []
+  },
+  {
+   "vuln_id": "CVE-2024-55655",
+   "cwes": [
+    "CWE-20",
+    "CWE-325"
+   ],
+   "audit_files": [
+    "models.py",
+    "verifier.py",
+    "conftest.py",
+    "test_models.py"
+   ],
+   "n_alerts": 1,
+   "cwe_of_alerts": [
+    "CWE-522"
+   ]
+  },
+  {
+   "vuln_id": "CVE-2024-56201",
+   "cwes": [
+    "CWE-150"
+   ],
+   "audit_files": [
+    "compiler.py",
+    "test_compile.py"
+   ],
+   "n_alerts": 0,
+   "cwe_of_alerts": []
+  },
+  {
+   "vuln_id": "CVE-2024-56326",
+   "cwes": [
+    "CWE-1336",
+    "CWE-693"
+   ],
+   "audit_files": [
+    "sandbox.py",
+    "test_security.py"
+   ],
+   "n_alerts": 1,
+   "cwe_of_alerts": [
+    "CWE-79"
+   ]
+  },
+  {
+   "vuln_id": "CVE-2024-6844",
+   "cwes": [
+    "CWE-346"
+   ],
+   "audit_files": [
+    "extension.py",
+    "test_app_extension.py"
+   ],
+   "n_alerts": 0,
+   "cwe_of_alerts": []
+  },
+  {
+   "vuln_id": "CVE-2024-6866",
+   "cwes": [
+    "CWE-178"
+   ],
+   "audit_files": [
+    "core.py",
+    "extension.py",
+    "helper_tests.py"
+   ],
+   "n_alerts": 0,
+   "cwe_of_alerts": []
+  },
+  {
+   "vuln_id": "CVE-2024-9701",
+   "cwes": [
+    "CWE-502"
+   ],
+   "audit_files": [
+    "test_settings.py",
+    "test_session.py",
+    "test_store.py"
+   ],
+   "n_alerts": 0,
+   "cwe_of_alerts": []
+  },
+  {
+   "vuln_id": "CVE-2025-10157",
+   "cwes": [
+    "CWE-693"
+   ],
+   "audit_files": [
+    "relaxed_zipfile.py",
+    "scanner.py",
+    "test_scanner.py"
+   ],
+   "n_alerts": 21,
+   "cwe_of_alerts": [
+    "CWE-295",
+    "CWE-502"
+   ]
+  },
+  {
+   "vuln_id": "CVE-2025-1716",
+   "cwes": [
+    "CWE-184"
+   ],
+   "audit_files": [
+    "scanner.py",
+    "test_scanner.py"
+   ],
+   "n_alerts": 17,
+   "cwe_of_alerts": [
+    "CWE-295",
+    "CWE-502"
+   ]
+  },
+  {
+   "vuln_id": "CVE-2025-1944",
+   "cwes": [
+    "CWE-345"
+   ],
+   "audit_files": [
+    "relaxed_zipfile.py",
+    "scanner.py",
+    "test_scanner.py"
+   ],
+   "n_alerts": 19,
+   "cwe_of_alerts": [
+    "CWE-295",
+    "CWE-502"
+   ]
+  },
+  {
+   "vuln_id": "CVE-2025-22153",
+   "cwes": [
+    "CWE-843"
+   ],
+   "audit_files": [
+    "setup.py",
+    "Guards.py",
+    "transformer.py",
+    "test_try.py"
+   ],
+   "n_alerts": 0,
+   "cwe_of_alerts": []
+  },
+  {
+   "vuln_id": "CVE-2025-24359",
+   "cwes": [
+    "CWE-134",
+    "CWE-749"
+   ],
+   "audit_files": [
+    "asteval.py",
+    "astutils.py",
+    "test_asteval.py"
+   ],
+   "n_alerts": 1,
+   "cwe_of_alerts": [
+    "CWE-95"
+   ]
+  },
+  {
+   "vuln_id": "CVE-2025-27516",
+   "cwes": [
+    "CWE-1336"
+   ],
+   "audit_files": [
+    "filters.py",
+    "test_security.py"
+   ],
+   "n_alerts": 7,
+   "cwe_of_alerts": [
+    "CWE-79"
+   ]
+  },
+  {
+   "vuln_id": "CVE-2025-43859",
+   "cwes": [
+    "CWE-444"
+   ],
+   "audit_files": [
+    "_readers.py",
+    "test_io.py"
+   ],
+   "n_alerts": 0,
+   "cwe_of_alerts": []
+  },
+  {
+   "vuln_id": "CVE-2025-46656",
+   "cwes": [
+    "CWE-1284"
+   ],
+   "audit_files": [
+    "__init__.py",
+    "test_conversions.py"
+   ],
+   "n_alerts": 0,
+   "cwe_of_alerts": []
+  },
+  {
+   "vuln_id": "CVE-2025-47287",
+   "cwes": [
+    "CWE-770"
+   ],
+   "audit_files": [
+    "httputil.py",
+    "httpserver_test.py",
+    "httputil_test.py",
+    "web.py"
+   ],
+   "n_alerts": 3,
+   "cwe_of_alerts": [
+    "CWE-327",
+    "CWE-502"
+   ]
+  },
+  {
+   "vuln_id": "CVE-2025-50181",
+   "cwes": [
+    "CWE-601"
+   ],
+   "audit_files": [
+    "app.py",
+    "poolmanager.py",
+    "test_emscripten.py",
+    "test_poolmanager.py",
+    "test_poolmanager.py"
+   ],
+   "n_alerts": 5,
+   "cwe_of_alerts": [
+    "CWE-319"
+   ]
+  },
+  {
+   "vuln_id": "CVE-2025-5120",
+   "cwes": [
+    "CWE-94"
+   ],
+   "audit_files": [
+    "local_python_executor.py",
+    "test_local_python_executor.py"
+   ],
+   "n_alerts": 1,
+   "cwe_of_alerts": [
+    "CWE-706"
+   ]
+  },
+  {
+   "vuln_id": "CVE-2025-53365",
+   "cwes": [
+    "CWE-248"
+   ],
+   "audit_files": [
+    "session.py",
+    "test_streamable_http.py"
+   ],
+   "n_alerts": 0,
+   "cwe_of_alerts": []
+  },
+  {
+   "vuln_id": "CVE-2025-53366",
+   "cwes": [
+    "CWE-248"
+   ],
+   "audit_files": [
+    "session.py",
+    "test_malformed_input.py"
+   ],
+   "n_alerts": 0,
+   "cwe_of_alerts": []
+  },
+  {
+   "vuln_id": "CVE-2025-54121",
+   "cwes": [
+    "CWE-770"
+   ],
+   "audit_files": [
+    "datastructures.py",
+    "test_formparsers.py"
+   ],
+   "n_alerts": 0,
+   "cwe_of_alerts": []
+  },
+  {
+   "vuln_id": "CVE-2025-57804",
+   "cwes": [
+    "CWE-93"
+   ],
+   "audit_files": [
+    "utilities.py",
+    "test_invalid_headers.py"
+   ],
+   "n_alerts": 0,
+   "cwe_of_alerts": []
+  },
+  {
+   "vuln_id": "CVE-2025-58180",
+   "cwes": [
+    "CWE-78"
+   ],
+   "audit_files": [
+    "events.py",
+    "test_events.py"
+   ],
+   "n_alerts": 0,
+   "cwe_of_alerts": []
+  },
+  {
+   "vuln_id": "CVE-2025-58438",
+   "cwes": [
+    "CWE-22"
+   ],
+   "audit_files": [
+    "__version__.py",
+    "files.py",
+    "utils.py",
+    "test_files.py",
+    "test_utils.py"
+   ],
+   "n_alerts": 0,
+   "cwe_of_alerts": []
+  },
+  {
+   "vuln_id": "CVE-2025-59420",
+   "cwes": [
+    "CWE-345",
+    "CWE-863"
+   ],
+   "audit_files": [
+    "errors.py",
+    "jws.py",
+    "test_jws.py"
+   ],
+   "n_alerts": 0,
+   "cwe_of_alerts": []
+  },
+  {
+   "vuln_id": "CVE-2025-59940",
+   "cwes": [
+    "CWE-20"
+   ],
+   "audit_files": [
+    "event.py",
+    "placeholders.py",
+    "test_include_markdown.py"
+   ],
+   "n_alerts": 2,
+   "cwe_of_alerts": [
+    "CWE-96"
+   ]
+  },
+  {
+   "vuln_id": "CVE-2025-6176",
+   "cwes": [],
+   "audit_files": [
+    "decompressor_test.py"
+   ],
+   "n_alerts": 0,
+   "cwe_of_alerts": []
+  },
+  {
+   "vuln_id": "CVE-2025-61765",
+   "cwes": [
+    "CWE-502"
+   ],
+   "audit_files": [
+    "async_aiopika_manager.py",
+    "async_pubsub_manager.py",
+    "async_redis_manager.py",
+    "kafka_manager.py",
+    "kombu_manager.py",
+    "pubsub_manager.py",
+    "redis_manager.py",
+    "zmq_manager.py",
+    "test_pubsub_manager.py",
+    "test_pubsub_manager.py"
+   ],
+   "n_alerts": 0,
+   "cwe_of_alerts": []
+  },
+  {
+   "vuln_id": "CVE-2025-61920",
+   "cwes": [
+    "CWE-20",
+    "CWE-400",
+    "CWE-770"
+   ],
+   "audit_files": [
+    "jws.py",
+    "util.py",
+    "test_jws.py"
+   ],
+   "n_alerts": 0,
+   "cwe_of_alerts": []
+  },
+  {
+   "vuln_id": "CVE-2025-62708",
+   "cwes": [
+    "CWE-409"
+   ],
+   "audit_files": [
+    "_codecs.py",
+    "filters.py",
+    "test_codecs.py"
+   ],
+   "n_alerts": 0,
+   "cwe_of_alerts": []
+  },
+  {
+   "vuln_id": "CVE-2025-62727",
+   "cwes": [
+    "CWE-407"
+   ],
+   "audit_files": [
+    "responses.py",
+    "test_responses.py"
+   ],
+   "n_alerts": 0,
+   "cwe_of_alerts": []
+  },
+  {
+   "vuln_id": "CVE-2025-62800",
+   "cwes": [
+    "CWE-79"
+   ],
+   "audit_files": [
+    "oauth_callback.py",
+    "ui.py",
+    "test_oauth_callback_xss.py"
+   ],
+   "n_alerts": 0,
+   "cwe_of_alerts": []
+  },
+  {
+   "vuln_id": "GHSA-3gf5-cxq9-w223",
+   "cwes": [
+    "CWE-502"
+   ],
+   "audit_files": [
+    "scanner.py",
+    "test_scanner.py"
+   ],
+   "n_alerts": 20,
+   "cwe_of_alerts": [
+    "CWE-295",
+    "CWE-502"
+   ]
+  },
+  {
+   "vuln_id": "GHSA-3vg9-h568-4w9m",
+   "cwes": [
+    "CWE-502"
+   ],
+   "audit_files": [
+    "scanner.py",
+    "test_scanner.py"
+   ],
+   "n_alerts": 20,
+   "cwe_of_alerts": [
+    "CWE-295",
+    "CWE-502"
+   ]
+  },
+  {
+   "vuln_id": "GHSA-4r9r-ch6f-vxmx",
+   "cwes": [
+    "CWE-345"
+   ],
+   "audit_files": [
+    "cli.py",
+    "scanner.py",
+    "test_scanner.py"
+   ],
+   "n_alerts": 20,
+   "cwe_of_alerts": [
+    "CWE-295",
+    "CWE-502"
+   ]
+  },
+  {
+   "vuln_id": "GHSA-753j-mpmx-qq6g",
+   "cwes": [
+    "CWE-444"
+   ],
+   "audit_files": [
+    "http1connection.py",
+    "httputil.py",
+    "httpserver_test.py",
+    "httputil_test.py",
+    "simple_httpclient_test.py"
+   ],
+   "n_alerts": 4,
+   "cwe_of_alerts": [
+    "CWE-326",
+    "CWE-502"
+   ]
+  },
+  {
+   "vuln_id": "GHSA-9gvj-pp9x-gcfr",
+   "cwes": [
+    "CWE-502"
+   ],
+   "audit_files": [
+    "scanner.py",
+    "test_scanner.py"
+   ],
+   "n_alerts": 19,
+   "cwe_of_alerts": [
+    "CWE-295",
+    "CWE-502"
+   ]
+  },
+  {
+   "vuln_id": "GHSA-hfmc-7525-mj55",
+   "cwes": [
+    "CWE-345"
+   ],
+   "audit_files": [
+    "connection.py",
+    "test_connection.py",
+    "test_connection_auth.py",
+    "util.py"
+   ],
+   "n_alerts": 2,
+   "cwe_of_alerts": [
+    "CWE-200",
+    "CWE-78"
+   ]
+  },
+  {
+   "vuln_id": "GHSA-vhmj-5q9r-mm9g",
+   "cwes": [
+    "CWE-924"
+   ],
+   "audit_files": [
+    "radiusserver.py",
+    "radiusserver.py",
+    "models.py",
+    "7d82d8b680a9_.py",
+    "radiusmock.py",
+    "test_api_radiusserver.py",
+    "test_lib_radiusserver.py"
+   ],
+   "n_alerts": 0,
+   "cwe_of_alerts": []
+  },
+  {
+   "vuln_id": "GHSA-w235-7p84-xx57",
+   "cwes": [
+    "CWE-93"
+   ],
+   "audit_files": [
+    "curl_httpclient.py",
+    "http1connection.py",
+    "httpclient_test.py"
+   ],
+   "n_alerts": 0,
+   "cwe_of_alerts": []
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+  "ok": true,
+  "language": "python",
+  "file": "D:\\university_learning\\4.1\\信息安全工程概论\\06-代码\\dataset_work\\vul4py\\GHSA-3vg9-h568-4w9m\\files\\test_scanner.py",
+  "sink_line": 311,
+  "sink_function": "request",
+  "module_constants": [],
+  "functions": [
+    {
+      "name": "request",
+      "start_line": 285,
+      "end_line": 314,
+      "is_sink": true
+    }
+  ],
+  "direct_calls": [
+    "HTTPResponse",
+    "Malicious2",
+    "Malicious1",
+    "ValueError"
+  ],
+  "unresolved_calls": [
+    "HTTPResponse",
+    "Malicious2",
+    "Malicious1",
+    "ValueError"
+  ],
+  "cross_file_missing": true,
+  "snippet_path": "D:/university_learning/4.1/信息安全工程概论/06-代码/records/batch_vul4py/run_v_GHSA-3vg9-h568-4w9m/A-007/snippet.py",
+  "snippet_file": "snippet.py",
+  "constants_note": null
+}

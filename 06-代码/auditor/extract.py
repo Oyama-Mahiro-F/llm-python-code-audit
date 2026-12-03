@@ -177,6 +177,53 @@ def collect_module_constants(root, fn_nodes) -> list[object]:
     return consts
 
 
+def _detect_entry_globals(text: str) -> list[str]:
+    """识别脚本中的外部输入入口,如 $_GET['userData'] / $_POST["q"]。"""
+    import re as _re
+    found = _re.findall(r"\$_(?:GET|POST|REQUEST|COOKIE)\s*\[\s*['\"][^'\"]+['\"]\s*\]",
+                        text)
+    out, seen = [], set()
+    for f in found:
+        if f not in seen:
+            seen.add(f); out.append(f)
+    return out
+
+
+def _extract_script_level(path, sink_line, out, src, language):
+    """脚本级单元:整文件为 snippet,记录输入入口,不要求函数。"""
+    body = src.decode("utf-8", errors="replace")
+    body_wo_tag = body
+    if body_lo := body.lstrip():
+        if body_lo.startswith("<?php"):
+            idx = body.index("<?php") + len("<?php")
+            body_wo_tag = body[idx:]
+    snippet_name = "snippet.php"
+    (out / snippet_name).write_text(body_wo_tag.lstrip("\r\n"), encoding="utf-8")
+    lines = body.splitlines()
+    sink_text = lines[sink_line - 1].strip() if 0 < sink_line <= len(lines) else ""
+    meta = {
+        "ok": True,
+        "language": language,
+        "unit_mode": "script",
+        "file": str(path),
+        "sink_line": sink_line,
+        "sink_function": "(脚本顶层)",
+        "entry_globals": _detect_entry_globals(body),
+        "sink_line_text": sink_text,
+        "module_constants": [],
+        "functions": [],
+        "direct_calls": [],
+        "unresolved_calls": [],
+        "cross_file_missing": False,
+        "snippet_path": str((out / snippet_name).as_posix()),
+        "snippet_file": snippet_name,
+        "constants_note": None,
+    }
+    (out / "extract_meta.json").write_text(
+        json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
+    return meta
+
+
 def extract(path: str | Path, sink_line: int, out_dir: str | Path) -> dict:
     """执行提取,落盘 snippet 与 extract_meta.json,返回元数据 dict。"""
     out = Path(out_dir)
@@ -203,6 +250,10 @@ def extract(path: str | Path, sink_line: int, out_dir: str | Path) -> dict:
     root = tree.root_node
     sink_fn = find_enclosing_function(root, sink_line, language)
     if sink_fn is None:
+        # 脚本级单元:部分数据集(如 SARD 的 PHP 用例)是顶层脚本、没有函数定义。
+        # 此时把整个文件作为单元,并识别外部输入入口($_GET/$_POST 的键名)。
+        if language == "php":
+            return _extract_script_level(path, sink_line, out, src, language)
         meta = {"ok": False, "error": "sink_line_not_in_any_function",
                 "file": str(path), "sink_line": sink_line,
                 "language": language}

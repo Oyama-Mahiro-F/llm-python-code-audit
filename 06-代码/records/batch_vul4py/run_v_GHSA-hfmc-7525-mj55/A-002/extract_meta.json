@@ -1,0 +1,22 @@
+{
+  "ok": true,
+  "language": "python",
+  "file": "D:\\university_learning\\4.1\\信息安全工程概论\\06-代码\\dataset_work\\vul4py\\GHSA-hfmc-7525-mj55\\files\\util.py",
+  "sink_line": 230,
+  "sink_function": "run",
+  "module_constants": [],
+  "functions": [
+    {
+      "name": "run",
+      "start_line": 226,
+      "end_line": 235,
+      "is_sink": true
+    }
+  ],
+  "direct_calls": [],
+  "unresolved_calls": [],
+  "cross_file_missing": false,
+  "snippet_path": "D:/university_learning/4.1/信息安全工程概论/06-代码/records/batch_vul4py/run_v_GHSA-hfmc-7525-mj55/A-002/snippet.py",
+  "snippet_file": "snippet.py",
+  "constants_note": null
+}

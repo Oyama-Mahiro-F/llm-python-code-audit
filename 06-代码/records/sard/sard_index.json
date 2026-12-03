@@ -1,0 +1,282 @@
+[
+ {
+  "case": "500714-v1.0.0",
+  "cwe": "CWE-89",
+  "files": [
+   "sample.php"
+  ],
+  "gt_locations": [
+   {
+    "file": "src/sample.php",
+    "line": 33
+   }
+  ],
+  "sast_alerts": 0
+ },
+ {
+  "case": "500708-v1.0.0",
+  "cwe": "CWE-89",
+  "files": [
+   "sample.php"
+  ],
+  "gt_locations": [
+   {
+    "file": "src/sample.php",
+    "line": 31
+   }
+  ],
+  "sast_alerts": 0
+ },
+ {
+  "case": "500712-v1.0.0",
+  "cwe": "CWE-89",
+  "files": [
+   "sample.php"
+  ],
+  "gt_locations": [
+   {
+    "file": "src/sample.php",
+    "line": 36
+   }
+  ],
+  "sast_alerts": 0
+ },
+ {
+  "case": "500705-v1.0.0",
+  "cwe": "CWE-89",
+  "files": [
+   "sample.php"
+  ],
+  "gt_locations": [
+   {
+    "file": "src/sample.php",
+    "line": 33
+   }
+  ],
+  "sast_alerts": 0
+ },
+ {
+  "case": "500707-v1.0.0",
+  "cwe": "CWE-89",
+  "files": [
+   "sample.php"
+  ],
+  "gt_locations": [
+   {
+    "file": "src/sample.php",
+    "line": 34
+   }
+  ],
+  "sast_alerts": 0
+ },
+ {
+  "case": "500713-v1.0.0",
+  "cwe": "CWE-89",
+  "files": [
+   "sample.php"
+  ],
+  "gt_locations": [
+   {
+    "file": "src/sample.php",
+    "line": 36
+   }
+  ],
+  "sast_alerts": 0
+ },
+ {
+  "case": "500716-v1.0.0",
+  "cwe": "CWE-89",
+  "files": [
+   "sample.php"
+  ],
+  "gt_locations": [
+   {
+    "file": "src/sample.php",
+    "line": 36
+   }
+  ],
+  "sast_alerts": 0
+ },
+ {
+  "case": "500715-v1.0.0",
+  "cwe": "CWE-89",
+  "files": [
+   "sample.php"
+  ],
+  "gt_locations": [
+   {
+    "file": "src/sample.php",
+    "line": 31
+   }
+  ],
+  "sast_alerts": 0
+ },
+ {
+  "case": "500710-v1.0.0",
+  "cwe": "CWE-89",
+  "files": [
+   "sample.php"
+  ],
+  "gt_locations": [
+   {
+    "file": "src/sample.php",
+    "line": 32
+   }
+  ],
+  "sast_alerts": 1
+ },
+ {
+  "case": "500699-v1.0.0",
+  "cwe": "CWE-89",
+  "files": [
+   "sample.php"
+  ],
+  "gt_locations": [
+   {
+    "file": "src/sample.php",
+    "line": 35
+   }
+  ],
+  "sast_alerts": 1
+ },
+ {
+  "case": "183664-v1.0.0",
+  "cwe": "CWE-78",
+  "files": [
+   "CWE_78__array-GET__no_sanitizing__find_size-sprintf_%s_simple_quote.php"
+  ],
+  "gt_locations": [
+   {
+    "file": "src/CWE_78__array-GET__no_sanitizing__find_size-sprintf_%s_simple_quote.php",
+    "line": 56
+   }
+  ],
+  "sast_alerts": 1
+ },
+ {
+  "case": "183660-v1.0.0",
+  "cwe": "CWE-78",
+  "files": [
+   "CWE_78__array-GET__no_sanitizing__ls-interpretation_simple_quote.php"
+  ],
+  "gt_locations": [
+   {
+    "file": "src/CWE_78__array-GET__no_sanitizing__ls-interpretation_simple_quote.php",
+    "line": 56
+   }
+  ],
+  "sast_alerts": 1
+ },
+ {
+  "case": "183665-v1.0.0",
+  "cwe": "CWE-78",
+  "files": [
+   "CWE_78__array-GET__no_sanitizing__cat-concatenation_simple_quote.php"
+  ],
+  "gt_locations": [
+   {
+    "file": "src/CWE_78__array-GET__no_sanitizing__cat-concatenation_simple_quote.php",
+    "line": 56
+   }
+  ],
+  "sast_alerts": 1
+ },
+ {
+  "case": "183659-v1.0.0",
+  "cwe": "CWE-78",
+  "files": [
+   "CWE_78__array-GET__no_sanitizing__ls-concatenation_simple_quote.php"
+  ],
+  "gt_locations": [
+   {
+    "file": "src/CWE_78__array-GET__no_sanitizing__ls-concatenation_simple_quote.php",
+    "line": 56
+   }
+  ],
+  "sast_alerts": 1
+ },
+ {
+  "case": "183662-v1.0.0",
+  "cwe": "CWE-78",
+  "files": [
+   "CWE_78__array-GET__no_sanitizing__find_size-concatenation_simple_quote.php"
+  ],
+  "gt_locations": [
+   {
+    "file": "src/CWE_78__array-GET__no_sanitizing__find_size-concatenation_simple_quote.php",
+    "line": 56
+   }
+  ],
+  "sast_alerts": 1
+ },
+ {
+  "case": "183661-v1.0.0",
+  "cwe": "CWE-78",
+  "files": [
+   "CWE_78__array-GET__no_sanitizing__ls-sprintf_%s_simple_quote.php"
+  ],
+  "gt_locations": [
+   {
+    "file": "src/CWE_78__array-GET__no_sanitizing__ls-sprintf_%s_simple_quote.php",
+    "line": 56
+   }
+  ],
+  "sast_alerts": 1
+ },
+ {
+  "case": "183133-v1.0.0",
+  "cwe": "CWE-78",
+  "files": [
+   "CWE_78__array-GET__func_FILTER-VALIDATION-email_filter__cat-sprintf_%s_simple_quote.php"
+  ],
+  "gt_locations": [
+   {
+    "file": "src/CWE_78__array-GET__func_FILTER-VALIDATION-email_filter__cat-sprintf_%s_simple_quote.php",
+    "line": 59
+   }
+  ],
+  "sast_alerts": 1
+ },
+ {
+  "case": "183667-v1.0.0",
+  "cwe": "CWE-78",
+  "files": [
+   "CWE_78__array-GET__no_sanitizing__cat-sprintf_%s_simple_quote.php"
+  ],
+  "gt_locations": [
+   {
+    "file": "src/CWE_78__array-GET__no_sanitizing__cat-sprintf_%s_simple_quote.php",
+    "line": 56
+   }
+  ],
+  "sast_alerts": 1
+ },
+ {
+  "case": "183666-v1.0.0",
+  "cwe": "CWE-78",
+  "files": [
+   "CWE_78__array-GET__no_sanitizing__cat-interpretation_simple_quote.php"
+  ],
+  "gt_locations": [
+   {
+    "file": "src/CWE_78__array-GET__no_sanitizing__cat-interpretation_simple_quote.php",
+    "line": 56
+   }
+  ],
+  "sast_alerts": 1
+ },
+ {
+  "case": "183663-v1.0.0",
+  "cwe": "CWE-78",
+  "files": [
+   "CWE_78__array-GET__no_sanitizing__find_size-interpretation_simple_quote.php"
+  ],
+  "gt_locations": [
+   {
+    "file": "src/CWE_78__array-GET__no_sanitizing__find_size-interpretation_simple_quote.php",
+    "line": 56
+   }
+  ],
+  "sast_alerts": 1
+ }
+]

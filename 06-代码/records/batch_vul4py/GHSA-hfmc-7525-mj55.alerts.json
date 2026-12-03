@@ -1,0 +1,33 @@
+{
+  "tool": "semgrep",
+  "version": "1.182.1",
+  "config": "p/default",
+  "backend": "docker(external)",
+  "ok": true,
+  "errors_from_tool": [],
+  "generated_at": "2026-12-03T02:37:13.836595+00:00",
+  "alerts": [
+    {
+      "alert_id": "A-001",
+      "check_id": "python.lang.security.audit.network.bind.avoid-bind-to-all-interfaces",
+      "path": "/src/test_connection.py",
+      "line": 1721,
+      "col": 9,
+      "end_line": 1722,
+      "cwe": "CWE-200",
+      "message": "Running `socket.bind` to 0.0.0.0, or empty string could unexpectedly expose the server publicly as it binds to all available interfaces. Consider instead getting correct address from an environment variable or configuration file.",
+      "metavars": null
+    },
+    {
+      "alert_id": "A-002",
+      "check_id": "python.lang.security.audit.subprocess-shell-true.subprocess-shell-true",
+      "path": "/src/util.py",
+      "line": 230,
+      "col": 51,
+      "end_line": 230,
+      "cwe": "CWE-78",
+      "message": "Found 'subprocess' function 'check_output' with 'shell=True'. This is dangerous because this call will spawn the command using a shell process. Doing so propagates current shell settings and variables, which makes it much easier for a malicious actor to execute commands. Use 'shell=False' instead.",
+      "metavars": null
+    }
+  ]
+}

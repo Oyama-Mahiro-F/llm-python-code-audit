@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "language": "php",
+  "unit_mode": "script",
+  "file": "D:\\university_learning\\4.1\\信息安全工程概论\\06-代码\\dataset_work\\sard\\500710-v1.0.0\\files\\sample.php",
+  "sink_line": 33,
+  "sink_function": "(脚本顶层)",
+  "entry_globals": [],
+  "sink_line_text": "if($stmt == false)",
+  "module_constants": [],
+  "functions": [],
+  "direct_calls": [],
+  "unresolved_calls": [],
+  "cross_file_missing": false,
+  "snippet_path": "D:/university_learning/4.1/信息安全工程概论/06-代码/records/sard/run_s_500710-v1.0.0/A-001/snippet.php",
+  "snippet_file": "snippet.php",
+  "constants_note": null
+}

@@ -129,6 +129,63 @@ def cmd_prepare(args) -> int:
     return 0
 
 
+def cmd_coverage(args) -> int:
+    """全量候选覆盖率统计:每个漏洞是否有候选、按 CWE 汇总。"""
+    rows = json.loads((RAW / "fetch_results.json").read_text(encoding="utf-8"))
+    ok = [r for r in rows if r.get("ok")]
+    detail, by_cwe = [], {}
+    n_with = 0
+    total_alerts = 0
+    for r in ok:
+        vid = r["vuln_id"]
+        ap = OUT / f"{vid}.alerts.json"
+        alerts = []
+        if ap.exists():
+            alerts = json.loads(ap.read_text(encoding="utf-8")).get("alerts", [])
+        n = len(alerts)
+        total_alerts += n
+        if n:
+            n_with += 1
+        for c in (r.get("cwes") or ["(未标注)"]):
+            d = by_cwe.setdefault(c, {"vulns": 0, "with_alert": 0, "alerts": 0})
+            d["vulns"] += 1
+            d["alerts"] += n
+            if n:
+                d["with_alert"] += 1
+        detail.append({"vuln_id": vid, "cwes": r.get("cwes"),
+                       "audit_files": r.get("audit_files"),
+                       "n_alerts": n,
+                       "cwe_of_alerts": sorted({a.get("cwe") for a in alerts if a.get("cwe")})})
+    cov = round(n_with / len(ok), 4) if ok else None
+    doc = {
+        "dataset": "Vul4Py v2 全量",
+        "n_attempted": len(rows),
+        "n_usable": len(ok),
+        "n_with_candidate": n_with,
+        "candidate_coverage": cov,
+        "total_alerts": total_alerts,
+        "by_cwe": by_cwe,
+        "definition": ("候选覆盖率 = 至少产出一条候选的漏洞数 / 可用漏洞数。"
+                       "分母是漏洞数,不是告警数,与分诊精确率无关。"),
+        "per_vuln": detail,
+    }
+    (OUT / "coverage_report.json").write_text(
+        json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")
+    lines = ["# Vul4Py 全量 · 候选覆盖率", "",
+             f"- 出发样本:**{len(rows)}** 条,可用(取得源码):**{len(ok)}** 条",
+             f"- 有候选的漏洞:**{n_with}** 条",
+             f"- 候选覆盖率:**{cov}**",
+             f"- 候选告警总数:{total_alerts}", "",
+             "| CWE | 漏洞数 | 有候选 | 告警数 |", "|---|---|---|---|"]
+    for c, d in sorted(by_cwe.items(), key=lambda kv: -kv[1]["vulns"]):
+        lines.append(f"| {c} | {d['vulns']} | {d['with_alert']} | {d['alerts']} |")
+    lines += ["", f"> {doc['definition']}"]
+    (OUT / "coverage_report.md").write_text(
+        "\n".join(lines) + "\n", encoding="utf-8")
+    print(f"[coverage] {n_with}/{len(ok)} = {cov}; 告警总数 {total_alerts}")
+    return 0
+
+
 def cmd_collect(args) -> int:
     index = json.loads((OUT / "batch_index.json").read_text(encoding="utf-8"))
     summary = []
@@ -193,12 +250,14 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--out-dir", default=None)
     pc = sub.add_parser("collect")
     pc.add_argument("--out-dir", default=None)
+    pv = sub.add_parser("coverage")
+    pv.add_argument("--out-dir", default=None)
     args = ap.parse_args(argv)
     global OUT
     if getattr(args, "out_dir", None):
         OUT = (ROOT / args.out_dir).resolve() if not Path(args.out_dir).is_absolute() else Path(args.out_dir)
     return {"scan": cmd_scan, "prepare": cmd_prepare,
-            "collect": cmd_collect}[args.cmd](args)
+            "collect": cmd_collect, "coverage": cmd_coverage}[args.cmd](args)
 
 
 if __name__ == "__main__":

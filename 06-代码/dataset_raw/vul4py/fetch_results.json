@@ -1,5 +1,375 @@
 [
  {
+  "vuln_id": "CVE-2017-16615",
+  "repo": "https://github.com/thanethomson/MLAlchemy",
+  "fix_commit": "bc795757febdcce430d89f9d08f75c32d6989d3c",
+  "cwes": [],
+  "ok": true,
+  "touched_files": [
+   "mlalchemy/parser.py",
+   "tests/test_yaml_security.py"
+  ],
+  "py_files": [
+   "mlalchemy/parser.py",
+   "tests/test_yaml_security.py"
+  ],
+  "audit_files": [
+   "parser.py",
+   "test_yaml_security.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2017-16615/files"
+ },
+ {
+  "vuln_id": "CVE-2017-16618",
+  "repo": "https://github.com/tadashi-aikawa/owlmixin",
+  "fix_commit": "5d0575303f6df869a515ced4285f24ba721e0d4e",
+  "cwes": [],
+  "ok": true,
+  "touched_files": [
+   "owlmixin/util.py",
+   "tests/test_util.py",
+   "tests/yaml/vulnerability.yaml"
+  ],
+  "py_files": [
+   "owlmixin/util.py",
+   "tests/test_util.py"
+  ],
+  "audit_files": [
+   "util.py",
+   "test_util.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2017-16618/files"
+ },
+ {
+  "vuln_id": "CVE-2018-7753",
+  "repo": "https://github.com/mozilla/bleach",
+  "fix_commit": "c5df5789ec3471a31311f42c2d19fc2cf21b35ef",
+  "cwes": [],
+  "ok": true,
+  "touched_files": [
+   "bleach/sanitizer.py",
+   "tests/test_clean.py"
+  ],
+  "py_files": [
+   "bleach/sanitizer.py",
+   "tests/test_clean.py"
+  ],
+  "audit_files": [
+   "sanitizer.py",
+   "test_clean.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2018-7753/files"
+ },
+ {
+  "vuln_id": "CVE-2019-1010017",
+  "repo": "https://github.com/savon-noir/python-libnmap",
+  "fix_commit": "71b707758851e4b622f87d9a73266e06f60aeab4",
+  "cwes": [],
+  "ok": false,
+  "error": "fetch_failed:fatal: unable to access 'https://github.com/savon-noir/python-libnmap/': Failed to connect to github.com port 443 after 21096 ms: Could not connect to server\n"
+ },
+ {
+  "vuln_id": "CVE-2019-10800",
+  "repo": "https://github.com/codecov/codecov-python",
+  "fix_commit": "2a80aa434f74feb31242b6f213b75ce63ae97902",
+  "cwes": [],
+  "ok": true,
+  "touched_files": [
+   "codecov/__init__.py",
+   "tests/test.py"
+  ],
+  "py_files": [
+   "codecov/__init__.py",
+   "tests/test.py"
+  ],
+  "audit_files": [
+   "__init__.py",
+   "test.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2019-10800/files"
+ },
+ {
+  "vuln_id": "CVE-2020-6802",
+  "repo": "https://github.com/mozilla/bleach",
+  "fix_commit": "f77e0f6392177a06e46a49abd61a4d9f035e57fd",
+  "cwes": [],
+  "ok": true,
+  "touched_files": [
+   "bleach/html5lib_shim.py",
+   "tests/test_clean.py"
+  ],
+  "py_files": [
+   "bleach/html5lib_shim.py",
+   "tests/test_clean.py"
+  ],
+  "audit_files": [
+   "html5lib_shim.py",
+   "test_clean.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2020-6802/files"
+ },
+ {
+  "vuln_id": "CVE-2021-23980",
+  "repo": "https://github.com/mozilla/bleach",
+  "fix_commit": "79b7a3c5e56a09d1d323a5006afa59b56162eb13",
+  "cwes": [],
+  "ok": true,
+  "touched_files": [
+   "CHANGES",
+   "SECURITY.md",
+   "bleach/__init__.py",
+   "bleach/html5lib_shim.py",
+   "bleach/sanitizer.py",
+   "tests/test_clean.py",
+   "tests_website/index.html"
+  ],
+  "py_files": [
+   "bleach/__init__.py",
+   "bleach/html5lib_shim.py",
+   "bleach/sanitizer.py",
+   "tests/test_clean.py"
+  ],
+  "audit_files": [
+   "__init__.py",
+   "html5lib_shim.py",
+   "sanitizer.py",
+   "test_clean.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2021-23980/files"
+ },
+ {
+  "vuln_id": "CVE-2021-28363",
+  "repo": "https://github.com/urllib3/urllib3",
+  "fix_commit": "8d65ea1ecf6e2cdc27d42124e587c1b83a3118b0",
+  "cwes": [],
+  "ok": true,
+  "touched_files": [
+   "src/urllib3/connection.py",
+   "test/conftest.py",
+   "test/with_dummyserver/test_proxy_poolmanager.py"
+  ],
+  "py_files": [
+   "src/urllib3/connection.py",
+   "test/conftest.py",
+   "test/with_dummyserver/test_proxy_poolmanager.py"
+  ],
+  "audit_files": [
+   "connection.py",
+   "conftest.py",
+   "test_proxy_poolmanager.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2021-28363/files"
+ },
+ {
+  "vuln_id": "CVE-2021-32839",
+  "repo": "https://github.com/andialbrecht/sqlparse",
+  "fix_commit": "8238a9e450ed1524e40cb3a8b0b3c00606903aeb",
+  "cwes": [],
+  "ok": true,
+  "touched_files": [
+   "sqlparse/filters/others.py",
+   "tests/test_format.py"
+  ],
+  "py_files": [
+   "sqlparse/filters/others.py",
+   "tests/test_format.py"
+  ],
+  "audit_files": [
+   "others.py",
+   "test_format.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2021-32839/files"
+ },
+ {
+  "vuln_id": "CVE-2022-24065",
+  "repo": "https://github.com/cookiecutter/cookiecutter",
+  "fix_commit": "fdffddb31fd2b46344dfa317531ff155e7999f77",
+  "cwes": [],
+  "ok": true,
+  "touched_files": [
+   "HISTORY.md",
+   "cookiecutter/vcs.py",
+   "tests/vcs/test_clone.py"
+  ],
+  "py_files": [
+   "cookiecutter/vcs.py",
+   "tests/vcs/test_clone.py"
+  ],
+  "audit_files": [
+   "vcs.py",
+   "test_clone.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2022-24065/files"
+ },
+ {
+  "vuln_id": "CVE-2022-24439",
+  "repo": "https://github.com/gitpython-developers/GitPython",
+  "fix_commit": "2625ed9fc074091c531c27ffcba7902771130261",
+  "cwes": [],
+  "ok": true,
+  "touched_files": [
+   "git/exc.py",
+   "git/repo/base.py",
+   "test/test_repo.py"
+  ],
+  "py_files": [
+   "git/exc.py",
+   "git/repo/base.py",
+   "test/test_repo.py"
+  ],
+  "audit_files": [
+   "exc.py",
+   "base.py",
+   "test_repo.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2022-24439/files"
+ },
+ {
+  "vuln_id": "CVE-2022-2888",
+  "repo": "https://github.com/octoprint/octoprint",
+  "fix_commit": "40e6217ac1a85cc5ed592873ae49db01d3005da4",
+  "cwes": [
+   "CWE-613"
+  ],
+  "ok": true,
+  "touched_files": [
+   "src/octoprint/access/users.py",
+   "src/octoprint/server/__init__.py",
+   "src/octoprint/server/api/__init__.py",
+   "src/octoprint/server/util/flask.py",
+   "src/octoprint/server/util/sockjs.py",
+   "src/octoprint/static/js/app/viewmodels/usersettings.js",
+   "src/octoprint/templates/dialogs/usersettings/access.jinja2",
+   "tests/server/util/test_flask.py"
+  ],
+  "py_files": [
+   "src/octoprint/access/users.py",
+   "src/octoprint/server/__init__.py",
+   "src/octoprint/server/api/__init__.py",
+   "src/octoprint/server/util/flask.py",
+   "src/octoprint/server/util/sockjs.py",
+   "tests/server/util/test_flask.py"
+  ],
+  "audit_files": [
+   "users.py",
+   "__init__.py",
+   "__init__.py",
+   "flask.py",
+   "sockjs.py",
+   "test_flask.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2022-2888/files"
+ },
+ {
+  "vuln_id": "CVE-2022-29217",
+  "repo": "https://github.com/jpadilla/pyjwt",
+  "fix_commit": "9c528670c455b8d948aff95ed50e22940d1ad3fc",
+  "cwes": [
+   "CWE-327"
+  ],
+  "ok": true,
+  "touched_files": [
+   ".gitignore",
+   "jwt/__init__.py",
+   "jwt/algorithms.py",
+   "jwt/utils.py",
+   "tests/test_advisory.py",
+   "tests/test_algorithms.py"
+  ],
+  "py_files": [
+   "jwt/__init__.py",
+   "jwt/algorithms.py",
+   "jwt/utils.py",
+   "tests/test_advisory.py",
+   "tests/test_algorithms.py"
+  ],
+  "audit_files": [
+   "__init__.py",
+   "algorithms.py",
+   "utils.py",
+   "test_advisory.py",
+   "test_algorithms.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2022-29217/files"
+ },
+ {
+  "vuln_id": "CVE-2022-3102",
+  "repo": "https://github.com/latchset/jwcrypto",
+  "fix_commit": "f4e912f83cb578e2cd47f8a9398bf15f680bf558",
+  "cwes": [],
+  "ok": true,
+  "touched_files": [
+   "docs/source/jwt.rst",
+   "jwcrypto/jwt.py",
+   "jwcrypto/tests.py"
+  ],
+  "py_files": [
+   "jwcrypto/jwt.py",
+   "jwcrypto/tests.py"
+  ],
+  "audit_files": [
+   "jwt.py",
+   "tests.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2022-3102/files"
+ },
+ {
+  "vuln_id": "CVE-2023-23934",
+  "repo": "https://github.com/pallets/werkzeug",
+  "fix_commit": "cf275f42acad1b5950c50ffe8ef58fe62cdce028",
+  "cwes": [
+   "CWE-20"
+  ],
+  "ok": true,
+  "touched_files": [
+   "CHANGES.rst",
+   "src/werkzeug/_internal.py",
+   "src/werkzeug/sansio/http.py",
+   "tests/test_http.py"
+  ],
+  "py_files": [
+   "src/werkzeug/_internal.py",
+   "src/werkzeug/sansio/http.py",
+   "tests/test_http.py"
+  ],
+  "audit_files": [
+   "_internal.py",
+   "http.py",
+   "test_http.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2023-23934/files"
+ },
+ {
+  "vuln_id": "CVE-2023-25577",
+  "repo": "https://github.com/pallets/werkzeug",
+  "fix_commit": "517cac5a804e8c4dc4ed038bb20dacd038e7a9f1",
+  "cwes": [
+   "CWE-770"
+  ],
+  "ok": true,
+  "touched_files": [
+   "CHANGES.rst",
+   "docs/request_data.rst",
+   "src/werkzeug/formparser.py",
+   "src/werkzeug/sansio/multipart.py",
+   "src/werkzeug/wrappers/request.py",
+   "tests/test_formparser.py"
+  ],
+  "py_files": [
+   "src/werkzeug/formparser.py",
+   "src/werkzeug/sansio/multipart.py",
+   "src/werkzeug/wrappers/request.py",
+   "tests/test_formparser.py"
+  ],
+  "audit_files": [
+   "formparser.py",
+   "multipart.py",
+   "request.py",
+   "test_formparser.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2023-25577/files"
+ },
+ {
   "vuln_id": "CVE-2023-26145",
   "repo": "https://github.com/dgilland/pydash",
   "fix_commit": "6ff0831ad285fff937cafd2a853f20cc9ae92021",
@@ -20,6 +390,99 @@
    "test_objects.py"
   ],
   "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2023-26145/files"
+ },
+ {
+  "vuln_id": "CVE-2023-26302",
+  "repo": "https://github.com/executablebooks/markdown-it-py",
+  "fix_commit": "53ca3e9c2b9e9b295f6abf7f4ad2730a9b70f68c",
+  "cwes": [
+   "CWE-173"
+  ],
+  "ok": true,
+  "touched_files": [
+   "markdown_it/cli/parse.py",
+   "tests/test_cli.py"
+  ],
+  "py_files": [
+   "markdown_it/cli/parse.py",
+   "tests/test_cli.py"
+  ],
+  "audit_files": [
+   "parse.py",
+   "test_cli.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2023-26302/files"
+ },
+ {
+  "vuln_id": "CVE-2023-29483",
+  "repo": "https://github.com/rthalley/dnspython",
+  "fix_commit": "0ea5ad0a4583e1f519b9bcc67cfac381230d9cf2",
+  "cwes": [],
+  "ok": true,
+  "touched_files": [
+   "dns/asyncquery.py",
+   "dns/query.py",
+   "tests/test_async.py",
+   "tests/test_query.py"
+  ],
+  "py_files": [
+   "dns/asyncquery.py",
+   "dns/query.py",
+   "tests/test_async.py",
+   "tests/test_query.py"
+  ],
+  "audit_files": [
+   "asyncquery.py",
+   "query.py",
+   "test_async.py",
+   "test_query.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2023-29483/files"
+ },
+ {
+  "vuln_id": "CVE-2023-30608",
+  "repo": "https://github.com/andialbrecht/sqlparse",
+  "fix_commit": "c457abd5f097dd13fb21543381e7cfafe7d31cfb",
+  "cwes": [
+   "CWE-1333"
+  ],
+  "ok": true,
+  "touched_files": [
+   "CHANGELOG",
+   "sqlparse/keywords.py",
+   "tests/test_split.py"
+  ],
+  "py_files": [
+   "sqlparse/keywords.py",
+   "tests/test_split.py"
+  ],
+  "audit_files": [
+   "keywords.py",
+   "test_split.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2023-30608/files"
+ },
+ {
+  "vuln_id": "CVE-2023-32303",
+  "repo": "https://github.com/planetlabs/planet-client-python",
+  "fix_commit": "d71415a83119c5e89d7b80d5f940d162376ee3b7",
+  "cwes": [
+   "CWE-732"
+  ],
+  "ok": true,
+  "touched_files": [
+   "planet/auth.py",
+   "tests/unit/test_auth.py"
+  ],
+  "py_files": [
+   "planet/auth.py",
+   "tests/unit/test_auth.py"
+  ],
+  "audit_files": [
+   "auth.py",
+   "test_auth.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2023-32303/files"
  },
  {
   "vuln_id": "CVE-2023-32309",
@@ -50,6 +513,149 @@
   "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2023-32309/files"
  },
  {
+  "vuln_id": "CVE-2023-32681",
+  "repo": "https://github.com/psf/requests",
+  "fix_commit": "74ea7cf7a6a27a4eeb2ae24e162bcc942a6706d5",
+  "cwes": [
+   "CWE-200"
+  ],
+  "ok": true,
+  "touched_files": [
+   "requests/sessions.py",
+   "tests/test_requests.py"
+  ],
+  "py_files": [
+   "requests/sessions.py",
+   "tests/test_requests.py"
+  ],
+  "audit_files": [
+   "sessions.py",
+   "test_requests.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2023-32681/files"
+ },
+ {
+  "vuln_id": "CVE-2023-34457",
+  "repo": "https://github.com/MechanicalSoup/MechanicalSoup",
+  "fix_commit": "d57c4a269bba3b9a0c5bfa20292955b849006d9e",
+  "cwes": [
+   "CWE-20"
+  ],
+  "ok": true,
+  "touched_files": [
+   "mechanicalsoup/browser.py",
+   "mechanicalsoup/form.py",
+   "mechanicalsoup/utils.py",
+   "tests/test_browser.py",
+   "tests/test_stateful_browser.py"
+  ],
+  "py_files": [
+   "mechanicalsoup/browser.py",
+   "mechanicalsoup/form.py",
+   "mechanicalsoup/utils.py",
+   "tests/test_browser.py",
+   "tests/test_stateful_browser.py"
+  ],
+  "audit_files": [
+   "browser.py",
+   "form.py",
+   "utils.py",
+   "test_browser.py",
+   "test_stateful_browser.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2023-34457/files"
+ },
+ {
+  "vuln_id": "CVE-2023-36830",
+  "repo": "https://github.com/sqlfluff/sqlfluff",
+  "fix_commit": "6cdc38d76bedab4801b035c04d3c2b3aea17de86",
+  "cwes": [
+   "CWE-74"
+  ],
+  "ok": true,
+  "touched_files": [
+   "docs/source/configuration.rst",
+   "docs/source/production.rst",
+   "examples/04_config_overrides.py",
+   "src/sqlfluff/cli/click_deprecated_option.py",
+   "src/sqlfluff/cli/commands.py",
+   "src/sqlfluff/core/templaters/jinja.py",
+   "test/cli/commands_test.py",
+   "test/fixtures/templater/jinja_m_libraries_module/.sqlfluff"
+  ],
+  "py_files": [
+   "examples/04_config_overrides.py",
+   "src/sqlfluff/cli/click_deprecated_option.py",
+   "src/sqlfluff/cli/commands.py",
+   "src/sqlfluff/core/templaters/jinja.py",
+   "test/cli/commands_test.py"
+  ],
+  "audit_files": [
+   "04_config_overrides.py",
+   "click_deprecated_option.py",
+   "commands.py",
+   "jinja.py",
+   "commands_test.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2023-36830/files"
+ },
+ {
+  "vuln_id": "CVE-2023-37271",
+  "repo": "https://github.com/zopefoundation/RestrictedPython",
+  "fix_commit": "c8eca66ae49081f0016d2e1f094c3d72095ef531",
+  "cwes": [
+   "CWE-913"
+  ],
+  "ok": true,
+  "touched_files": [
+   "CHANGES.rst",
+   "docs/contributing/index.rst",
+   "src/RestrictedPython/transformer.py",
+   "tests/transformer/test_inspect.py"
+  ],
+  "py_files": [
+   "src/RestrictedPython/transformer.py",
+   "tests/transformer/test_inspect.py"
+  ],
+  "audit_files": [
+   "transformer.py",
+   "test_inspect.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2023-37271/files"
+ },
+ {
+  "vuln_id": "CVE-2023-41039",
+  "repo": "https://github.com/zopefoundation/RestrictedPython",
+  "fix_commit": "4134aedcff17c977da7717693ed89ce56d54c120",
+  "cwes": [
+   "CWE-74"
+  ],
+  "ok": true,
+  "touched_files": [
+   "CHANGES.rst",
+   "src/RestrictedPython/Guards.py",
+   "src/RestrictedPython/Utilities.py",
+   "tests/builtins/test_utilities.py",
+   "tests/test_Guards.py",
+   "tests/test_Utilities.py"
+  ],
+  "py_files": [
+   "src/RestrictedPython/Guards.py",
+   "src/RestrictedPython/Utilities.py",
+   "tests/builtins/test_utilities.py",
+   "tests/test_Guards.py",
+   "tests/test_Utilities.py"
+  ],
+  "audit_files": [
+   "Guards.py",
+   "Utilities.py",
+   "test_utilities.py",
+   "test_Guards.py",
+   "test_Utilities.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2023-41039/files"
+ },
+ {
   "vuln_id": "CVE-2023-41040",
   "repo": "https://github.com/gitpython-developers/GitPython",
   "fix_commit": "74e55ee4544867e1bd976b7df5a45869ee397b0b",
@@ -70,6 +676,431 @@
    "test_refs.py"
   ],
   "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2023-41040/files"
+ },
+ {
+  "vuln_id": "CVE-2023-46446",
+  "repo": "https://github.com/ronf/asyncssh",
+  "fix_commit": "83e43f5ea3470a8617fc388c72b062c7136efd7e",
+  "cwes": [],
+  "ok": true,
+  "touched_files": [
+   "asyncssh/connection.py",
+   "tests/test_connection.py"
+  ],
+  "py_files": [
+   "asyncssh/connection.py",
+   "tests/test_connection.py"
+  ],
+  "audit_files": [
+   "connection.py",
+   "test_connection.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2023-46446/files"
+ },
+ {
+  "vuln_id": "CVE-2023-47163",
+  "repo": "https://github.com/remarshal-project/remarshal",
+  "fix_commit": "fd6ac799a02f533c3fc243b49cdd6d21aa7ee494",
+  "cwes": [],
+  "ok": true,
+  "touched_files": [
+   "pyproject.toml",
+   "remarshal.py",
+   "tests/lol.yml",
+   "tests/test_remarshal.py"
+  ],
+  "py_files": [
+   "remarshal.py",
+   "tests/test_remarshal.py"
+  ],
+  "audit_files": [
+   "remarshal.py",
+   "test_remarshal.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2023-47163/files"
+ },
+ {
+  "vuln_id": "CVE-2023-6681",
+  "repo": "https://github.com/latchset/jwcrypto",
+  "fix_commit": "d2655d370586cb830e49acfb450f87598da60be8",
+  "cwes": [
+   "CWE-400"
+  ],
+  "ok": true,
+  "touched_files": [
+   "jwcrypto/jwa.py",
+   "jwcrypto/tests.py"
+  ],
+  "py_files": [
+   "jwcrypto/jwa.py",
+   "jwcrypto/tests.py"
+  ],
+  "audit_files": [
+   "jwa.py",
+   "tests.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2023-6681/files"
+ },
+ {
+  "vuln_id": "CVE-2024-22190",
+  "repo": "https://github.com/gitpython-developers/GitPython",
+  "fix_commit": "ef3192cc414f2fd9978908454f6fd95243784c7f",
+  "cwes": [
+   "CWE-426"
+  ],
+  "ok": true,
+  "touched_files": [
+   ".pre-commit-config.yaml",
+   "git/cmd.py",
+   "git/index/fun.py",
+   "git/util.py",
+   "test/fixtures/polyglot",
+   "test/lib/helper.py",
+   "test/test_git.py",
+   "test/test_index.py",
+   "test/test_installation.py"
+  ],
+  "py_files": [
+   "git/cmd.py",
+   "git/index/fun.py",
+   "git/util.py",
+   "test/lib/helper.py",
+   "test/test_git.py",
+   "test/test_index.py",
+   "test/test_installation.py"
+  ],
+  "audit_files": [
+   "cmd.py",
+   "fun.py",
+   "util.py",
+   "helper.py",
+   "test_git.py",
+   "test_index.py",
+   "test_installation.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2024-22190/files"
+ },
+ {
+  "vuln_id": "CVE-2024-22195",
+  "repo": "https://github.com/pallets/jinja",
+  "fix_commit": "716795349a41d4983a9a4771f7d883c96ea17be7",
+  "cwes": [
+   "CWE-79"
+  ],
+  "ok": true,
+  "touched_files": [
+   "CHANGES.rst",
+   "src/jinja2/filters.py",
+   "tests/test_filters.py"
+  ],
+  "py_files": [
+   "src/jinja2/filters.py",
+   "tests/test_filters.py"
+  ],
+  "audit_files": [
+   "filters.py",
+   "test_filters.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2024-22195/files"
+ },
+ {
+  "vuln_id": "CVE-2024-27454",
+  "repo": "https://github.com/ijl/orjson",
+  "fix_commit": "b0e4d2c06ce06c6e63981bf0276e4b7c74e5845e",
+  "cwes": [],
+  "ok": true,
+  "touched_files": [
+   "README.md",
+   "include/yyjson-recursion-limit.patch",
+   "include/yyjson/yyjson.c",
+   "include/yyjson/yyjson.h",
+   "script/vendor-yyjson",
+   "test/test_api.py"
+  ],
+  "py_files": [
+   "test/test_api.py"
+  ],
+  "audit_files": [
+   "test_api.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2024-27454/files"
+ },
+ {
+  "vuln_id": "CVE-2024-28102",
+  "repo": "https://github.com/latchset/jwcrypto",
+  "fix_commit": "90477a3b6e73da69740e00b8161f53fea19b831f",
+  "cwes": [
+   "CWE-770"
+  ],
+  "ok": true,
+  "touched_files": [
+   "jwcrypto/jwe.py",
+   "jwcrypto/tests.py"
+  ],
+  "py_files": [
+   "jwcrypto/jwe.py",
+   "jwcrypto/tests.py"
+  ],
+  "audit_files": [
+   "jwe.py",
+   "tests.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2024-28102/files"
+ },
+ {
+  "vuln_id": "CVE-2024-29033",
+  "repo": "https://github.com/jupyterhub/oauthenticator",
+  "fix_commit": "5246b09675501b09fb6ed64022099b7644812f60",
+  "cwes": [
+   "CWE-285"
+  ],
+  "ok": true,
+  "touched_files": [
+   "oauthenticator/google.py",
+   "oauthenticator/tests/test_google.py"
+  ],
+  "py_files": [
+   "oauthenticator/google.py",
+   "oauthenticator/tests/test_google.py"
+  ],
+  "audit_files": [
+   "google.py",
+   "test_google.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2024-29033/files"
+ },
+ {
+  "vuln_id": "CVE-2024-32977",
+  "repo": "https://github.com/OctoPrint/OctoPrint",
+  "fix_commit": "5afbec8d23508edc25b0f1bdef1620580136add4",
+  "cwes": [
+   "CWE-290"
+  ],
+  "ok": true,
+  "touched_files": [
+   "docs/configuration/config_yaml.rst",
+   "src/octoprint/plugins/appkeys/__init__.py",
+   "src/octoprint/schema/config/access_control.py",
+   "src/octoprint/schema/config/server.py",
+   "src/octoprint/server/__init__.py",
+   "src/octoprint/server/api/__init__.py",
+   "src/octoprint/server/api/settings.py",
+   "src/octoprint/server/api/system.py",
+   "src/octoprint/server/util/flask.py",
+   "src/octoprint/server/util/sockjs.py",
+   "src/octoprint/server/util/tornado.py",
+   "src/octoprint/server/views.py",
+   "src/octoprint/static/css/octoprint.css",
+   "src/octoprint/static/js/app/viewmodels/settings.js",
+   "src/octoprint/static/less/octoprint.less",
+   "src/octoprint/templates/dialogs/settings.jinja2",
+   "src/octoprint/templates/reverse_proxy_test.jinja2",
+   "src/octoprint/util/net.py",
+   "tests/util/test_net.py"
+  ],
+  "py_files": [
+   "src/octoprint/plugins/appkeys/__init__.py",
+   "src/octoprint/schema/config/access_control.py",
+   "src/octoprint/schema/config/server.py",
+   "src/octoprint/server/__init__.py",
+   "src/octoprint/server/api/__init__.py",
+   "src/octoprint/server/api/settings.py",
+   "src/octoprint/server/api/system.py",
+   "src/octoprint/server/util/flask.py",
+   "src/octoprint/server/util/sockjs.py",
+   "src/octoprint/server/util/tornado.py",
+   "src/octoprint/server/views.py",
+   "src/octoprint/util/net.py",
+   "tests/util/test_net.py"
+  ],
+  "audit_files": [
+   "__init__.py",
+   "access_control.py",
+   "server.py",
+   "__init__.py",
+   "__init__.py",
+   "settings.py",
+   "system.py",
+   "flask.py",
+   "sockjs.py",
+   "tornado.py",
+   "views.py",
+   "net.py",
+   "test_net.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2024-32977/files"
+ },
+ {
+  "vuln_id": "CVE-2024-34061",
+  "repo": "https://github.com/dgtlmoon/changedetection.io",
+  "fix_commit": "c0f000b1d1ce03733460805dbbedde445fe2c762",
+  "cwes": [
+   "CWE-79"
+  ],
+  "ok": true,
+  "touched_files": [
+   "changedetectionio/blueprint/tags/templates/edit-tag.html",
+   "changedetectionio/blueprint/tags/templates/groups-overview.html",
+   "changedetectionio/templates/IMPORTANT.md",
+   "changedetectionio/templates/_common_fields.html",
+   "changedetectionio/templates/_helpers.html",
+   "changedetectionio/templates/diff.html",
+   "changedetectionio/templates/edit.html",
+   "changedetectionio/templates/import.html",
+   "changedetectionio/templates/settings.html",
+   "changedetectionio/templates/watch-overview.html",
+   "changedetectionio/tests/test_security.py"
+  ],
+  "py_files": [
+   "changedetectionio/tests/test_security.py"
+  ],
+  "audit_files": [
+   "test_security.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2024-34061/files"
+ },
+ {
+  "vuln_id": "CVE-2024-34064",
+  "repo": "https://github.com/pallets/jinja",
+  "fix_commit": "0668239dc6b44ef38e7a6c9f91f312fd4ca581cb",
+  "cwes": [
+   "CWE-79"
+  ],
+  "ok": true,
+  "touched_files": [
+   "CHANGES.rst",
+   "src/jinja2/filters.py",
+   "tests/test_filters.py"
+  ],
+  "py_files": [
+   "src/jinja2/filters.py",
+   "tests/test_filters.py"
+  ],
+  "audit_files": [
+   "filters.py",
+   "test_filters.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2024-34064/files"
+ },
+ {
+  "vuln_id": "CVE-2024-34078",
+  "repo": "https://github.com/matthiask/html-sanitizer",
+  "fix_commit": "48db42fc5143d0140c32d929c46b802f96913550",
+  "cwes": [
+   "CWE-79"
+  ],
+  "ok": true,
+  "touched_files": [
+   "CHANGELOG.rst",
+   "html_sanitizer/sanitizer.py",
+   "html_sanitizer/tests.py"
+  ],
+  "py_files": [
+   "html_sanitizer/sanitizer.py",
+   "html_sanitizer/tests.py"
+  ],
+  "audit_files": [
+   "sanitizer.py",
+   "tests.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2024-34078/files"
+ },
+ {
+  "vuln_id": "CVE-2024-35195",
+  "repo": "https://github.com/psf/requests",
+  "fix_commit": "a58d7f2ffb4d00b46dca2d70a3932a0b37e22fac",
+  "cwes": [
+   "CWE-670"
+  ],
+  "ok": true,
+  "touched_files": [
+   "src/requests/adapters.py",
+   "tests/test_requests.py",
+   "tox.ini"
+  ],
+  "py_files": [
+   "src/requests/adapters.py",
+   "tests/test_requests.py"
+  ],
+  "audit_files": [
+   "adapters.py",
+   "test_requests.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2024-35195/files"
+ },
+ {
+  "vuln_id": "CVE-2024-37891",
+  "repo": "https://github.com/urllib3/urllib3",
+  "fix_commit": "40b6d1605814dd1db0a46e202d6e56f2e4c9a468",
+  "cwes": [
+   "CWE-669"
+  ],
+  "ok": true,
+  "touched_files": [
+   "CHANGES.rst",
+   "src/urllib3/util/retry.py",
+   "test/test_retry.py",
+   "test/test_retry_deprecated.py",
+   "test/with_dummyserver/test_poolmanager.py"
+  ],
+  "py_files": [
+   "src/urllib3/util/retry.py",
+   "test/test_retry.py",
+   "test/test_retry_deprecated.py",
+   "test/with_dummyserver/test_poolmanager.py"
+  ],
+  "audit_files": [
+   "retry.py",
+   "test_retry.py",
+   "test_retry_deprecated.py",
+   "test_poolmanager.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2024-37891/files"
+ },
+ {
+  "vuln_id": "CVE-2024-42353",
+  "repo": "https://github.com/Pylons/webob",
+  "fix_commit": "f689bcf4f0a1f64f1735b1d5069aef5be6974b5b",
+  "cwes": [
+   "CWE-601"
+  ],
+  "ok": true,
+  "touched_files": [
+   "src/webob/response.py",
+   "tests/test_response.py"
+  ],
+  "py_files": [
+   "src/webob/response.py",
+   "tests/test_response.py"
+  ],
+  "audit_files": [
+   "response.py",
+   "test_response.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2024-42353/files"
+ },
+ {
+  "vuln_id": "CVE-2024-4340",
+  "repo": "https://github.com/andialbrecht/sqlparse",
+  "fix_commit": "b4a39d9850969b4e1d6940d32094ee0b42a2cf03",
+  "cwes": [
+   "CWE-674"
+  ],
+  "ok": true,
+  "touched_files": [
+   "CHANGELOG",
+   "sqlparse/sql.py",
+   "tests/test_regressions.py"
+  ],
+  "py_files": [
+   "sqlparse/sql.py",
+   "tests/test_regressions.py"
+  ],
+  "audit_files": [
+   "sql.py",
+   "test_regressions.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2024-4340/files"
  },
  {
   "vuln_id": "CVE-2024-47164",
@@ -123,6 +1154,51 @@
   "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2024-47164/files"
  },
  {
+  "vuln_id": "CVE-2024-47532",
+  "repo": "https://github.com/zopefoundation/RestrictedPython",
+  "fix_commit": "d701cc36cccac36b21fa200f1f2d1945a9a215e6",
+  "cwes": [
+   "CWE-200"
+  ],
+  "ok": true,
+  "touched_files": [
+   "CHANGES.rst",
+   "src/RestrictedPython/Utilities.py",
+   "tests/builtins/test_utilities.py"
+  ],
+  "py_files": [
+   "src/RestrictedPython/Utilities.py",
+   "tests/builtins/test_utilities.py"
+  ],
+  "audit_files": [
+   "Utilities.py",
+   "test_utilities.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2024-47532/files"
+ },
+ {
+  "vuln_id": "CVE-2024-47874",
+  "repo": "https://github.com/encode/starlette",
+  "fix_commit": "fd038f3070c302bff17ef7d173dbb0b007617733",
+  "cwes": [
+   "CWE-770"
+  ],
+  "ok": true,
+  "touched_files": [
+   "starlette/formparsers.py",
+   "tests/test_formparsers.py"
+  ],
+  "py_files": [
+   "starlette/formparsers.py",
+   "tests/test_formparsers.py"
+  ],
+  "audit_files": [
+   "formparsers.py",
+   "test_formparsers.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2024-47874/files"
+ },
+ {
   "vuln_id": "CVE-2024-4941",
   "repo": "https://github.com/gradio-app/gradio",
   "fix_commit": "ee1e2942e0a1ae84a08a05464e41c8108a03fa9c",
@@ -164,6 +1240,30 @@
   "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2024-4941/files"
  },
  {
+  "vuln_id": "CVE-2024-49768",
+  "repo": "https://github.com/Pylons/waitress",
+  "fix_commit": "e4359018537af376cf24bd13616d861e2fb76f65",
+  "cwes": [
+   "CWE-367",
+   "CWE-444"
+  ],
+  "ok": true,
+  "touched_files": [
+   "docs/arguments.rst",
+   "src/waitress/channel.py",
+   "tests/test_channel.py"
+  ],
+  "py_files": [
+   "src/waitress/channel.py",
+   "tests/test_channel.py"
+  ],
+  "audit_files": [
+   "channel.py",
+   "test_channel.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2024-49768/files"
+ },
+ {
   "vuln_id": "CVE-2024-51998",
   "repo": "https://github.com/dgtlmoon/changedetection.io",
   "fix_commit": "49bc982c697169c98b79698889fb9d26f6b3317f",
@@ -186,6 +1286,769 @@
   "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2024-51998/files"
  },
  {
+  "vuln_id": "CVE-2024-52303",
+  "repo": "https://github.com/aio-libs/aiohttp",
+  "fix_commit": "bc15db61615079d1b6327ba42c682f758fa96936",
+  "cwes": [
+   "CWE-772"
+  ],
+  "ok": true,
+  "touched_files": [
+   "CHANGES/9852.bugfix.rst",
+   "aiohttp/web_app.py",
+   "tests/test_web_middleware.py"
+  ],
+  "py_files": [
+   "aiohttp/web_app.py",
+   "tests/test_web_middleware.py"
+  ],
+  "audit_files": [
+   "web_app.py",
+   "test_web_middleware.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2024-52303/files"
+ },
+ {
+  "vuln_id": "CVE-2024-52804",
+  "repo": "https://github.com/tornadoweb/tornado",
+  "fix_commit": "d5ba4a1695fbf7c6a3e54313262639b198291533",
+  "cwes": [
+   "CWE-400",
+   "CWE-770"
+  ],
+  "ok": true,
+  "touched_files": [
+   "tornado/httputil.py",
+   "tornado/test/httputil_test.py"
+  ],
+  "py_files": [
+   "tornado/httputil.py",
+   "tornado/test/httputil_test.py"
+  ],
+  "audit_files": [
+   "httputil.py",
+   "httputil_test.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2024-52804/files"
+ },
+ {
+  "vuln_id": "CVE-2024-53848",
+  "repo": "https://github.com/python-jsonschema/check-jsonschema",
+  "fix_commit": "c52714b85e6725b1b24516fbdedacb333b939152",
+  "cwes": [
+   "CWE-349"
+  ],
+  "ok": true,
+  "touched_files": [
+   "docs/usage.rst",
+   "src/check_jsonschema/cachedownloader.py",
+   "src/check_jsonschema/cli/main_command.py",
+   "src/check_jsonschema/schema_loader/main.py",
+   "src/check_jsonschema/schema_loader/readers.py",
+   "src/check_jsonschema/schema_loader/resolver.py",
+   "tests/conftest.py",
+   "tests/unit/test_cachedownloader.py"
+  ],
+  "py_files": [
+   "src/check_jsonschema/cachedownloader.py",
+   "src/check_jsonschema/cli/main_command.py",
+   "src/check_jsonschema/schema_loader/main.py",
+   "src/check_jsonschema/schema_loader/readers.py",
+   "src/check_jsonschema/schema_loader/resolver.py",
+   "tests/conftest.py",
+   "tests/unit/test_cachedownloader.py"
+  ],
+  "audit_files": [
+   "cachedownloader.py",
+   "main_command.py",
+   "main.py",
+   "readers.py",
+   "resolver.py",
+   "conftest.py",
+   "test_cachedownloader.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2024-53848/files"
+ },
+ {
+  "vuln_id": "CVE-2024-53861",
+  "repo": "https://github.com/jpadilla/pyjwt",
+  "fix_commit": "33022c25525c1020869c71ce2a4109e44ae4ced1",
+  "cwes": [
+   "CWE-697"
+  ],
+  "ok": true,
+  "touched_files": [
+   "jwt/api_jwt.py",
+   "tests/test_api_jwt.py"
+  ],
+  "py_files": [
+   "jwt/api_jwt.py",
+   "tests/test_api_jwt.py"
+  ],
+  "audit_files": [
+   "api_jwt.py",
+   "test_api_jwt.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2024-53861/files"
+ },
+ {
+  "vuln_id": "CVE-2024-53865",
+  "repo": "https://github.com/zhmcclient/python-zhmcclient",
+  "fix_commit": "ad32781e782d0f604c6da4680fce48e4cc1f4433",
+  "cwes": [
+   "CWE-312"
+  ],
+  "ok": true,
+  "touched_files": [
+   "changes/noissue.1.feature.rst",
+   "changes/noissue.4.fix.rst",
+   "tests/unit/zhmcclient/test_activation_profile.py",
+   "tests/unit/zhmcclient/test_ldap_server_definition.py",
+   "tests/unit/zhmcclient/test_logging.py",
+   "tests/unit/zhmcclient/test_lpar.py",
+   "tests/unit/zhmcclient/test_partition.py",
+   "tests/unit/zhmcclient/test_user.py",
+   "zhmcclient/_activation_profile.py",
+   "zhmcclient/_constants.py",
+   "zhmcclient/_ldap_server_definition.py",
+   "zhmcclient/_logging.py",
+   "zhmcclient/_lpar.py",
+   "zhmcclient/_partition.py",
+   "zhmcclient/_session.py",
+   "zhmcclient/_user.py"
+  ],
+  "py_files": [
+   "tests/unit/zhmcclient/test_activation_profile.py",
+   "tests/unit/zhmcclient/test_ldap_server_definition.py",
+   "tests/unit/zhmcclient/test_logging.py",
+   "tests/unit/zhmcclient/test_lpar.py",
+   "tests/unit/zhmcclient/test_partition.py",
+   "tests/unit/zhmcclient/test_user.py",
+   "zhmcclient/_activation_profile.py",
+   "zhmcclient/_constants.py",
+   "zhmcclient/_ldap_server_definition.py",
+   "zhmcclient/_logging.py",
+   "zhmcclient/_lpar.py",
+   "zhmcclient/_partition.py",
+   "zhmcclient/_session.py",
+   "zhmcclient/_user.py"
+  ],
+  "audit_files": [
+   "test_activation_profile.py",
+   "test_ldap_server_definition.py",
+   "test_logging.py",
+   "test_lpar.py",
+   "test_partition.py",
+   "test_user.py",
+   "_activation_profile.py",
+   "_constants.py",
+   "_ldap_server_definition.py",
+   "_logging.py",
+   "_lpar.py",
+   "_partition.py",
+   "_session.py",
+   "_user.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2024-53865/files"
+ },
+ {
+  "vuln_id": "CVE-2024-53981",
+  "repo": "https://github.com/Kludex/python-multipart",
+  "fix_commit": "c4fe4d3cebc08c660e57dd709af1ffa7059b3177",
+  "cwes": [
+   "CWE-770"
+  ],
+  "ok": true,
+  "touched_files": [
+   "CHANGELOG.md",
+   "python_multipart/__init__.py",
+   "python_multipart/multipart.py",
+   "scripts/check",
+   "tests/test_multipart.py"
+  ],
+  "py_files": [
+   "python_multipart/__init__.py",
+   "python_multipart/multipart.py",
+   "tests/test_multipart.py"
+  ],
+  "audit_files": [
+   "__init__.py",
+   "multipart.py",
+   "test_multipart.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2024-53981/files"
+ },
+ {
+  "vuln_id": "CVE-2024-55655",
+  "repo": "https://github.com/sigstore/sigstore-python",
+  "fix_commit": "300b502ae99ebfaace124f1f4e422a6a669369cf",
+  "cwes": [
+   "CWE-20",
+   "CWE-325"
+  ],
+  "ok": true,
+  "touched_files": [
+   "CHANGELOG.md",
+   "sigstore/models.py",
+   "sigstore/verify/verifier.py",
+   "test/assets/bundle_v3_github.whl.sigstore",
+   "test/assets/bundle_v3_no_signed_time.txt",
+   "test/assets/bundle_v3_no_signed_time.txt.sigstore.json",
+   "test/unit/conftest.py",
+   "test/unit/test_models.py"
+  ],
+  "py_files": [
+   "sigstore/models.py",
+   "sigstore/verify/verifier.py",
+   "test/unit/conftest.py",
+   "test/unit/test_models.py"
+  ],
+  "audit_files": [
+   "models.py",
+   "verifier.py",
+   "conftest.py",
+   "test_models.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2024-55655/files"
+ },
+ {
+  "vuln_id": "CVE-2024-56201",
+  "repo": "https://github.com/pallets/jinja",
+  "fix_commit": "767b23617628419ae3709ccfb02f9602ae9fe51f",
+  "cwes": [
+   "CWE-150"
+  ],
+  "ok": true,
+  "touched_files": [
+   "CHANGES.rst",
+   "src/jinja2/compiler.py",
+   "tests/test_compile.py"
+  ],
+  "py_files": [
+   "src/jinja2/compiler.py",
+   "tests/test_compile.py"
+  ],
+  "audit_files": [
+   "compiler.py",
+   "test_compile.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2024-56201/files"
+ },
+ {
+  "vuln_id": "CVE-2024-56326",
+  "repo": "https://github.com/pallets/jinja",
+  "fix_commit": "48b0687e05a5466a91cd5812d604fa37ad0943b4",
+  "cwes": [
+   "CWE-1336",
+   "CWE-693"
+  ],
+  "ok": true,
+  "touched_files": [
+   "CHANGES.rst",
+   "src/jinja2/sandbox.py",
+   "tests/test_security.py"
+  ],
+  "py_files": [
+   "src/jinja2/sandbox.py",
+   "tests/test_security.py"
+  ],
+  "audit_files": [
+   "sandbox.py",
+   "test_security.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2024-56326/files"
+ },
+ {
+  "vuln_id": "CVE-2024-6844",
+  "repo": "https://github.com/corydolphin/flask-cors",
+  "fix_commit": "35d875319621bd129a38b2b823abf4a2f6cda536",
+  "cwes": [
+   "CWE-346"
+  ],
+  "ok": true,
+  "touched_files": [
+   "flask_cors/extension.py",
+   "tests/extension/test_app_extension.py"
+  ],
+  "py_files": [
+   "flask_cors/extension.py",
+   "tests/extension/test_app_extension.py"
+  ],
+  "audit_files": [
+   "extension.py",
+   "test_app_extension.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2024-6844/files"
+ },
+ {
+  "vuln_id": "CVE-2024-6866",
+  "repo": "https://github.com/corydolphin/flask-cors",
+  "fix_commit": "eb39516a3c96b90d0ae5f51293972395ec3ef358",
+  "cwes": [
+   "CWE-178"
+  ],
+  "ok": true,
+  "touched_files": [
+   "flask_cors/core.py",
+   "flask_cors/extension.py",
+   "tests/core/helper_tests.py"
+  ],
+  "py_files": [
+   "flask_cors/core.py",
+   "flask_cors/extension.py",
+   "tests/core/helper_tests.py"
+  ],
+  "audit_files": [
+   "core.py",
+   "extension.py",
+   "helper_tests.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2024-6866/files"
+ },
+ {
+  "vuln_id": "CVE-2024-9701",
+  "repo": "https://github.com/kedro-org/kedro",
+  "fix_commit": "66e5e074b2789469550370f370c8b486f638d975",
+  "cwes": [
+   "CWE-502"
+  ],
+  "ok": true,
+  "touched_files": [
+   "RELEASE.md",
+   "docs/source/api/kedro.framework.session.shelvestore.ShelveStore.rst",
+   "kedro/framework/session/shelvestore.py",
+   "tests/framework/project/test_settings.py",
+   "tests/framework/session/test_session.py",
+   "tests/framework/session/test_store.py"
+  ],
+  "py_files": [
+   "kedro/framework/session/shelvestore.py",
+   "tests/framework/project/test_settings.py",
+   "tests/framework/session/test_session.py",
+   "tests/framework/session/test_store.py"
+  ],
+  "audit_files": [
+   "test_settings.py",
+   "test_session.py",
+   "test_store.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2024-9701/files"
+ },
+ {
+  "vuln_id": "CVE-2025-10157",
+  "repo": "https://github.com/mmaitre314/picklescan",
+  "fix_commit": "28a7b4ef753466572bda3313737116eeb9b4e5c5",
+  "cwes": [
+   "CWE-693"
+  ],
+  "ok": true,
+  "touched_files": [
+   "setup.cfg",
+   "src/picklescan/relaxed_zipfile.py",
+   "src/picklescan/scanner.py",
+   "tests/data2/GHSA-jgw4-cr84-mqxg.bin",
+   "tests/data2/malicious1_crc.zip",
+   "tests/test_scanner.py"
+  ],
+  "py_files": [
+   "src/picklescan/relaxed_zipfile.py",
+   "src/picklescan/scanner.py",
+   "tests/test_scanner.py"
+  ],
+  "audit_files": [
+   "relaxed_zipfile.py",
+   "scanner.py",
+   "test_scanner.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2025-10157/files"
+ },
+ {
+  "vuln_id": "CVE-2025-1716",
+  "repo": "https://github.com/mmaitre314/picklescan",
+  "fix_commit": "78ce704227c51f070c0c5fb4b466d92c62a7aa3d",
+  "cwes": [
+   "CWE-184"
+  ],
+  "ok": true,
+  "touched_files": [
+   "src/picklescan/scanner.py",
+   "tests/data/malicious16.pkl",
+   "tests/test_scanner.py"
+  ],
+  "py_files": [
+   "src/picklescan/scanner.py",
+   "tests/test_scanner.py"
+  ],
+  "audit_files": [
+   "scanner.py",
+   "test_scanner.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2025-1716/files"
+ },
+ {
+  "vuln_id": "CVE-2025-1944",
+  "repo": "https://github.com/mmaitre314/picklescan",
+  "fix_commit": "e58e45e0d9e091159c1554f9b04828bbb40b9781",
+  "cwes": [
+   "CWE-345"
+  ],
+  "ok": true,
+  "touched_files": [
+   "src/picklescan/relaxed_zipfile.py",
+   "src/picklescan/scanner.py",
+   "tests/data/malicious1_0x1.zip",
+   "tests/data/malicious1_0x20.zip",
+   "tests/data/malicious1_0x40.zip",
+   "tests/data/malicious1_central_directory.zip",
+   "tests/test_scanner.py"
+  ],
+  "py_files": [
+   "src/picklescan/relaxed_zipfile.py",
+   "src/picklescan/scanner.py",
+   "tests/test_scanner.py"
+  ],
+  "audit_files": [
+   "relaxed_zipfile.py",
+   "scanner.py",
+   "test_scanner.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2025-1944/files"
+ },
+ {
+  "vuln_id": "CVE-2025-22153",
+  "repo": "https://github.com/zopefoundation/RestrictedPython",
+  "fix_commit": "48a92c5bb617a647cffd0dadd4d5cfe626bcdb2f",
+  "cwes": [
+   "CWE-843"
+  ],
+  "ok": true,
+  "touched_files": [
+   "CHANGES.rst",
+   "setup.py",
+   "src/RestrictedPython/Guards.py",
+   "src/RestrictedPython/transformer.py",
+   "tests/transformer/test_try.py"
+  ],
+  "py_files": [
+   "setup.py",
+   "src/RestrictedPython/Guards.py",
+   "src/RestrictedPython/transformer.py",
+   "tests/transformer/test_try.py"
+  ],
+  "audit_files": [
+   "setup.py",
+   "Guards.py",
+   "transformer.py",
+   "test_try.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2025-22153/files"
+ },
+ {
+  "vuln_id": "CVE-2025-24359",
+  "repo": "https://github.com/lmfit/asteval",
+  "fix_commit": "45bb47533f7abb5479618ae7f6a809215700dcb2",
+  "cwes": [
+   "CWE-134",
+   "CWE-749"
+  ],
+  "ok": true,
+  "touched_files": [
+   "asteval/asteval.py",
+   "asteval/astutils.py",
+   "tests/test_asteval.py"
+  ],
+  "py_files": [
+   "asteval/asteval.py",
+   "asteval/astutils.py",
+   "tests/test_asteval.py"
+  ],
+  "audit_files": [
+   "asteval.py",
+   "astutils.py",
+   "test_asteval.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2025-24359/files"
+ },
+ {
+  "vuln_id": "CVE-2025-27516",
+  "repo": "https://github.com/pallets/jinja",
+  "fix_commit": "90457bbf33b8662926ae65cdde4c4c32e756e403",
+  "cwes": [
+   "CWE-1336"
+  ],
+  "ok": true,
+  "touched_files": [
+   "CHANGES.rst",
+   "src/jinja2/filters.py",
+   "tests/test_security.py"
+  ],
+  "py_files": [
+   "src/jinja2/filters.py",
+   "tests/test_security.py"
+  ],
+  "audit_files": [
+   "filters.py",
+   "test_security.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2025-27516/files"
+ },
+ {
+  "vuln_id": "CVE-2025-43859",
+  "repo": "https://github.com/python-hyper/h11",
+  "fix_commit": "114803a29ce50116dc47951c690ad4892b1a36ed",
+  "cwes": [
+   "CWE-444"
+  ],
+  "ok": true,
+  "touched_files": [
+   "h11/_readers.py",
+   "h11/tests/test_io.py"
+  ],
+  "py_files": [
+   "h11/_readers.py",
+   "h11/tests/test_io.py"
+  ],
+  "audit_files": [
+   "_readers.py",
+   "test_io.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2025-43859/files"
+ },
+ {
+  "vuln_id": "CVE-2025-46656",
+  "repo": "https://github.com/matthewwithanm/python-markdownify",
+  "fix_commit": "959561879693bf4a576f99c6733b50b01186aa08",
+  "cwes": [
+   "CWE-1284"
+  ],
+  "ok": true,
+  "touched_files": [
+   "markdownify/__init__.py",
+   "tests/test_conversions.py"
+  ],
+  "py_files": [
+   "markdownify/__init__.py",
+   "tests/test_conversions.py"
+  ],
+  "audit_files": [
+   "__init__.py",
+   "test_conversions.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2025-46656/files"
+ },
+ {
+  "vuln_id": "CVE-2025-47287",
+  "repo": "https://github.com/tornadoweb/tornado",
+  "fix_commit": "b39b892bf78fe8fea01dd45199aa88307e7162f3",
+  "cwes": [
+   "CWE-770"
+  ],
+  "ok": true,
+  "touched_files": [
+   "tornado/httputil.py",
+   "tornado/test/httpserver_test.py",
+   "tornado/test/httputil_test.py",
+   "tornado/web.py"
+  ],
+  "py_files": [
+   "tornado/httputil.py",
+   "tornado/test/httpserver_test.py",
+   "tornado/test/httputil_test.py",
+   "tornado/web.py"
+  ],
+  "audit_files": [
+   "httputil.py",
+   "httpserver_test.py",
+   "httputil_test.py",
+   "web.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2025-47287/files"
+ },
+ {
+  "vuln_id": "CVE-2025-48383",
+  "repo": "https://github.com/codingjoe/django-select2",
+  "fix_commit": "e5f41e6edba004d35f94915ff5e2559f44853412",
+  "cwes": [
+   "CWE-402",
+   "CWE-918"
+  ],
+  "ok": false,
+  "error": "fetch_failed:fatal: unable to access 'https://github.com/codingjoe/django-select2/': Failed to connect to github.com port 443 after 21063 ms: Could not connect to server\n"
+ },
+ {
+  "vuln_id": "CVE-2025-48994",
+  "repo": "https://github.com/XML-Security/signxml",
+  "fix_commit": "e3c0c2b82a3329a65d917830657649c98b8c7600",
+  "cwes": [
+   "CWE-303"
+  ],
+  "ok": false,
+  "error": "fetch_failed:fatal: unable to access 'https://github.com/XML-Security/signxml/': Failed to connect to github.com port 443 after 21086 ms: Could not connect to server\n"
+ },
+ {
+  "vuln_id": "CVE-2025-50181",
+  "repo": "https://github.com/urllib3/urllib3",
+  "fix_commit": "f05b1329126d5be6de501f9d1e3e36738bc08857",
+  "cwes": [
+   "CWE-601"
+  ],
+  "ok": true,
+  "touched_files": [
+   "CHANGES.rst",
+   "docs/reference/contrib/emscripten.rst",
+   "dummyserver/app.py",
+   "src/urllib3/poolmanager.py",
+   "test/contrib/emscripten/test_emscripten.py",
+   "test/test_poolmanager.py",
+   "test/with_dummyserver/test_poolmanager.py"
+  ],
+  "py_files": [
+   "dummyserver/app.py",
+   "src/urllib3/poolmanager.py",
+   "test/contrib/emscripten/test_emscripten.py",
+   "test/test_poolmanager.py",
+   "test/with_dummyserver/test_poolmanager.py"
+  ],
+  "audit_files": [
+   "app.py",
+   "poolmanager.py",
+   "test_emscripten.py",
+   "test_poolmanager.py",
+   "test_poolmanager.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2025-50181/files"
+ },
+ {
+  "vuln_id": "CVE-2025-5120",
+  "repo": "https://github.com/huggingface/smolagents",
+  "fix_commit": "33a942e62b6fbf6a35d41f1c735bda2d64c163d0",
+  "cwes": [
+   "CWE-94"
+  ],
+  "ok": true,
+  "touched_files": [
+   "src/smolagents/local_python_executor.py",
+   "tests/test_local_python_executor.py"
+  ],
+  "py_files": [
+   "src/smolagents/local_python_executor.py",
+   "tests/test_local_python_executor.py"
+  ],
+  "audit_files": [
+   "local_python_executor.py",
+   "test_local_python_executor.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2025-5120/files"
+ },
+ {
+  "vuln_id": "CVE-2025-53365",
+  "repo": "https://github.com/modelcontextprotocol/python-sdk",
+  "fix_commit": "7b420656de48cfdb90b39eb582e60b6d55c2f891",
+  "cwes": [
+   "CWE-248"
+  ],
+  "ok": true,
+  "touched_files": [
+   "src/mcp/shared/session.py",
+   "tests/shared/test_streamable_http.py"
+  ],
+  "py_files": [
+   "src/mcp/shared/session.py",
+   "tests/shared/test_streamable_http.py"
+  ],
+  "audit_files": [
+   "session.py",
+   "test_streamable_http.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2025-53365/files"
+ },
+ {
+  "vuln_id": "CVE-2025-53366",
+  "repo": "https://github.com/modelcontextprotocol/python-sdk",
+  "fix_commit": "29c69e6a47d0104d0afcea6ac35e7ab02fde809a",
+  "cwes": [
+   "CWE-248"
+  ],
+  "ok": true,
+  "touched_files": [
+   "src/mcp/shared/session.py",
+   "tests/issues/test_malformed_input.py"
+  ],
+  "py_files": [
+   "src/mcp/shared/session.py",
+   "tests/issues/test_malformed_input.py"
+  ],
+  "audit_files": [
+   "session.py",
+   "test_malformed_input.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2025-53366/files"
+ },
+ {
+  "vuln_id": "CVE-2025-54121",
+  "repo": "https://github.com/encode/starlette",
+  "fix_commit": "9f7ec2eb512fcc3fe90b43cb9dd9e1d08696bec1",
+  "cwes": [
+   "CWE-770"
+  ],
+  "ok": true,
+  "touched_files": [
+   "starlette/datastructures.py",
+   "tests/test_formparsers.py"
+  ],
+  "py_files": [
+   "starlette/datastructures.py",
+   "tests/test_formparsers.py"
+  ],
+  "audit_files": [
+   "datastructures.py",
+   "test_formparsers.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2025-54121/files"
+ },
+ {
+  "vuln_id": "CVE-2025-54413",
+  "repo": "https://github.com/skops-dev/skops",
+  "fix_commit": "0aeca055509dfb48c1506870aabdd9e247adf603",
+  "cwes": [
+   "CWE-351"
+  ],
+  "ok": false,
+  "error": "fetch_failed:fatal: unable to access 'https://github.com/skops-dev/skops/': Failed to connect to github.com port 443 after 21074 ms: Could not connect to server\n"
+ },
+ {
+  "vuln_id": "CVE-2025-54886",
+  "repo": "https://github.com/skops-dev/skops",
+  "fix_commit": "29d61ea8a92f2bde6830e8f32cc72a1a87211cda",
+  "cwes": [
+   "CWE-502"
+  ],
+  "ok": false,
+  "error": "fetch_failed:fatal: unable to access 'https://github.com/skops-dev/skops/': Failed to connect to github.com port 443 after 21033 ms: Could not connect to server\n"
+ },
+ {
+  "vuln_id": "CVE-2025-57804",
+  "repo": "https://github.com/python-hyper/h2",
+  "fix_commit": "035e9899f95e3709af098f578bfc3cd302298e3a",
+  "cwes": [
+   "CWE-93"
+  ],
+  "ok": true,
+  "touched_files": [
+   "src/h2/utilities.py",
+   "tests/test_invalid_headers.py"
+  ],
+  "py_files": [
+   "src/h2/utilities.py",
+   "tests/test_invalid_headers.py"
+  ],
+  "audit_files": [
+   "utilities.py",
+   "test_invalid_headers.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2025-57804/files"
+ },
+ {
   "vuln_id": "CVE-2025-58180",
   "repo": "https://github.com/OctoPrint/OctoPrint",
   "fix_commit": "be4201ef58d9a7c03593252398c16eada90a258b",
@@ -206,6 +2069,16 @@
    "test_events.py"
   ],
   "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2025-58180/files"
+ },
+ {
+  "vuln_id": "CVE-2025-58367",
+  "repo": "https://github.com/dgilland/pydash",
+  "fix_commit": "2015f0a4bcdbc3a5b27652e38fe97b3ee13ac15f",
+  "cwes": [
+   "CWE-915"
+  ],
+  "ok": false,
+  "error": "fetch_failed:fatal: unable to access 'https://github.com/dgilland/pydash/': Failed to connect to github.com port 443 after 21062 ms: Could not connect to server\n"
  },
  {
   "vuln_id": "CVE-2025-58438",
@@ -239,5 +2112,499 @@
    "test_utils.py"
   ],
   "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2025-58438/files"
+ },
+ {
+  "vuln_id": "CVE-2025-59420",
+  "repo": "https://github.com/authlib/authlib",
+  "fix_commit": "6b1813e4392eb7c168c276099ff7783b176479df",
+  "cwes": [
+   "CWE-345",
+   "CWE-863"
+  ],
+  "ok": true,
+  "touched_files": [
+   "authlib/jose/errors.py",
+   "authlib/jose/rfc7515/jws.py",
+   "tests/jose/test_jws.py"
+  ],
+  "py_files": [
+   "authlib/jose/errors.py",
+   "authlib/jose/rfc7515/jws.py",
+   "tests/jose/test_jws.py"
+  ],
+  "audit_files": [
+   "errors.py",
+   "jws.py",
+   "test_jws.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2025-59420/files"
+ },
+ {
+  "vuln_id": "CVE-2025-59940",
+  "repo": "https://github.com/mondeja/mkdocs-include-markdown-plugin",
+  "fix_commit": "7466d67aa0de8ffbc427204ad2475fed07678915",
+  "cwes": [
+   "CWE-20"
+  ],
+  "ok": true,
+  "touched_files": [
+   "pyproject.toml",
+   "src/mkdocs_include_markdown_plugin/event.py",
+   "src/mkdocs_include_markdown_plugin/placeholders.py",
+   "tests/test_unit/test_include_markdown.py"
+  ],
+  "py_files": [
+   "src/mkdocs_include_markdown_plugin/event.py",
+   "src/mkdocs_include_markdown_plugin/placeholders.py",
+   "tests/test_unit/test_include_markdown.py"
+  ],
+  "audit_files": [
+   "event.py",
+   "placeholders.py",
+   "test_include_markdown.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2025-59940/files"
+ },
+ {
+  "vuln_id": "CVE-2025-6176",
+  "repo": "https://github.com/google/brotli",
+  "fix_commit": "67d78bc41db1a0d03f2e763497748f2f69946627",
+  "cwes": [],
+  "ok": true,
+  "touched_files": [
+   "python/_brotli.c",
+   "python/tests/decompressor_test.py",
+   "tests/testdata/zerosukkanooa",
+   "tests/testdata/zerosukkanooa.compressed"
+  ],
+  "py_files": [
+   "python/tests/decompressor_test.py"
+  ],
+  "audit_files": [
+   "decompressor_test.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2025-6176/files"
+ },
+ {
+  "vuln_id": "CVE-2025-61765",
+  "repo": "https://github.com/miguelgrinberg/python-socketio",
+  "fix_commit": "53f6be094257ed81476b0e212c8cddd6d06ca39a",
+  "cwes": [
+   "CWE-502"
+  ],
+  "ok": true,
+  "touched_files": [
+   "docs/server.rst",
+   "src/socketio/async_aiopika_manager.py",
+   "src/socketio/async_pubsub_manager.py",
+   "src/socketio/async_redis_manager.py",
+   "src/socketio/kafka_manager.py",
+   "src/socketio/kombu_manager.py",
+   "src/socketio/pubsub_manager.py",
+   "src/socketio/redis_manager.py",
+   "src/socketio/zmq_manager.py",
+   "tests/async/test_pubsub_manager.py",
+   "tests/common/test_pubsub_manager.py"
+  ],
+  "py_files": [
+   "src/socketio/async_aiopika_manager.py",
+   "src/socketio/async_pubsub_manager.py",
+   "src/socketio/async_redis_manager.py",
+   "src/socketio/kafka_manager.py",
+   "src/socketio/kombu_manager.py",
+   "src/socketio/pubsub_manager.py",
+   "src/socketio/redis_manager.py",
+   "src/socketio/zmq_manager.py",
+   "tests/async/test_pubsub_manager.py",
+   "tests/common/test_pubsub_manager.py"
+  ],
+  "audit_files": [
+   "async_aiopika_manager.py",
+   "async_pubsub_manager.py",
+   "async_redis_manager.py",
+   "kafka_manager.py",
+   "kombu_manager.py",
+   "pubsub_manager.py",
+   "redis_manager.py",
+   "zmq_manager.py",
+   "test_pubsub_manager.py",
+   "test_pubsub_manager.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2025-61765/files"
+ },
+ {
+  "vuln_id": "CVE-2025-61920",
+  "repo": "https://github.com/authlib/authlib",
+  "fix_commit": "867e3f87b072347a1ae9cf6983cc8bbf88447e5e",
+  "cwes": [
+   "CWE-20",
+   "CWE-400",
+   "CWE-770"
+  ],
+  "ok": true,
+  "touched_files": [
+   "authlib/jose/rfc7515/jws.py",
+   "authlib/jose/util.py",
+   "tests/jose/test_jws.py"
+  ],
+  "py_files": [
+   "authlib/jose/rfc7515/jws.py",
+   "authlib/jose/util.py",
+   "tests/jose/test_jws.py"
+  ],
+  "audit_files": [
+   "jws.py",
+   "util.py",
+   "test_jws.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2025-61920/files"
+ },
+ {
+  "vuln_id": "CVE-2025-62708",
+  "repo": "https://github.com/py-pdf/pypdf",
+  "fix_commit": "e51d07807ffcdaf18077b9486dadb3dc05b368da",
+  "cwes": [
+   "CWE-409"
+  ],
+  "ok": true,
+  "touched_files": [
+   "pypdf/_codecs/_codecs.py",
+   "pypdf/filters.py",
+   "tests/test_codecs.py"
+  ],
+  "py_files": [
+   "pypdf/_codecs/_codecs.py",
+   "pypdf/filters.py",
+   "tests/test_codecs.py"
+  ],
+  "audit_files": [
+   "_codecs.py",
+   "filters.py",
+   "test_codecs.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2025-62708/files"
+ },
+ {
+  "vuln_id": "CVE-2025-62727",
+  "repo": "https://github.com/Kludex/starlette",
+  "fix_commit": "4ea6e22b489ec388d6004cfbca52dd5b147127c5",
+  "cwes": [
+   "CWE-407"
+  ],
+  "ok": true,
+  "touched_files": [
+   "starlette/responses.py",
+   "tests/test_responses.py"
+  ],
+  "py_files": [
+   "starlette/responses.py",
+   "tests/test_responses.py"
+  ],
+  "audit_files": [
+   "responses.py",
+   "test_responses.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2025-62727/files"
+ },
+ {
+  "vuln_id": "CVE-2025-62800",
+  "repo": "https://github.com/jlowin/fastmcp",
+  "fix_commit": "2a20f54617a37213ed83894a8c2f0ac38a2e83a3",
+  "cwes": [
+   "CWE-79"
+  ],
+  "ok": true,
+  "touched_files": [
+   "src/fastmcp/client/oauth_callback.py",
+   "src/fastmcp/utilities/ui.py",
+   "tests/client/test_oauth_callback_xss.py"
+  ],
+  "py_files": [
+   "src/fastmcp/client/oauth_callback.py",
+   "src/fastmcp/utilities/ui.py",
+   "tests/client/test_oauth_callback_xss.py"
+  ],
+  "audit_files": [
+   "oauth_callback.py",
+   "ui.py",
+   "test_oauth_callback_xss.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/CVE-2025-62800/files"
+ },
+ {
+  "vuln_id": "GHSA-3gf5-cxq9-w223",
+  "repo": "https://github.com/mmaitre314/picklescan",
+  "fix_commit": "1931c2d04eaca8d20597705ff39cab78ba364e4b",
+  "cwes": [
+   "CWE-502"
+  ],
+  "ok": true,
+  "touched_files": [
+   "README.md",
+   "setup.cfg",
+   "src/picklescan/scanner.py",
+   "tests/data2/GHSA-3gf5-cxq9-w223.pkl",
+   "tests/data2/GHSA-49gj-c84q-6qm9.pkl",
+   "tests/data2/GHSA-4whj-rm5r-c2v8.pkl",
+   "tests/data2/GHSA-9w88-8rmg-7g2p.pkl",
+   "tests/data2/GHSA-fqq6-7vqf-w3fg.pkl",
+   "tests/data2/GHSA-j343-8v2j-ff7w.pkl",
+   "tests/data2/GHSA-m869-42cg-3xwr.pkl",
+   "tests/data2/GHSA-p9w7-82w4-7q8m.pkl",
+   "tests/data2/GHSA-q77w-mwjj-7mqx.pkl",
+   "tests/data2/GHSA-xp4f-hrf8-rxw7.pkl",
+   "tests/test_scanner.py"
+  ],
+  "py_files": [
+   "src/picklescan/scanner.py",
+   "tests/test_scanner.py"
+  ],
+  "audit_files": [
+   "scanner.py",
+   "test_scanner.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/GHSA-3gf5-cxq9-w223/files"
+ },
+ {
+  "vuln_id": "GHSA-3vg9-h568-4w9m",
+  "repo": "https://github.com/mmaitre314/picklescan",
+  "fix_commit": "aecd11be98702caa9ba9b12189d91ad596a36114",
+  "cwes": [
+   "CWE-502"
+  ],
+  "ok": true,
+  "touched_files": [
+   "setup.cfg",
+   "src/picklescan/scanner.py",
+   "tests/data2/GHSA-3vg9-h568-4w9m.pkl",
+   "tests/data2/GHSA-5qwp-399c-mjwf.pkl",
+   "tests/data2/GHSA-6vqj-c2q5-j97w.pkl",
+   "tests/data2/GHSA-6w4w-5w54-rjvr.pkl",
+   "tests/data2/GHSA-7cq8-mj8x-j263.pkl",
+   "tests/data2/GHSA-8r4j-24qv-fmq9.pkl",
+   "tests/data2/GHSA-9xph-j2h6-g47v.pkl",
+   "tests/data2/GHSA-cj3c-v495-4xqh.pkl",
+   "tests/data2/GHSA-f54q-57x4-jg88.pkl",
+   "tests/data2/GHSA-g344-hcph-8vgg.pkl",
+   "tests/data2/GHSA-x696-vm39-cp64.pkl",
+   "tests/test_scanner.py"
+  ],
+  "py_files": [
+   "src/picklescan/scanner.py",
+   "tests/test_scanner.py"
+  ],
+  "audit_files": [
+   "scanner.py",
+   "test_scanner.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/GHSA-3vg9-h568-4w9m/files"
+ },
+ {
+  "vuln_id": "GHSA-4r9r-ch6f-vxmx",
+  "repo": "https://github.com/mmaitre314/picklescan",
+  "fix_commit": "7f994d62084fe43f1cffdef2f9bae6923344ef53",
+  "cwes": [
+   "CWE-345"
+  ],
+  "ok": true,
+  "touched_files": [
+   ".devcontainer/Dockerfile",
+   ".devcontainer/devcontainer.json",
+   ".github/workflows/test.yml",
+   "README.md",
+   "conda.extras.yaml",
+   "requirements.txt",
+   "requirements_extras.txt",
+   "setup.cfg",
+   "src/picklescan/cli.py",
+   "src/picklescan/scanner.py",
+   "tests/data2/GHSA-4r9r-ch6f-vxmx.pkl",
+   "tests/data2/GHSA-86cj-95qr-2p4f.pkl",
+   "tests/data2/GHSA-f4x7-rfwp-v3xw.pkl",
+   "tests/data2/GHSA-f745-w6jp-hpxx.pkl",
+   "tests/data2/GHSA-h3qp-7fh3-f8h4.pkl",
+   "tests/data2/GHSA-jhph-76pp-mggw.pkl",
+   "tests/data2/GHSA-vr7h-p6mm-wpmh.pkl",
+   "tests/data2/GHSA-vv6j-3g6g-2pvj.pkl",
+   "tests/test_scanner.py"
+  ],
+  "py_files": [
+   "src/picklescan/cli.py",
+   "src/picklescan/scanner.py",
+   "tests/test_scanner.py"
+  ],
+  "audit_files": [
+   "cli.py",
+   "scanner.py",
+   "test_scanner.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/GHSA-4r9r-ch6f-vxmx/files"
+ },
+ {
+  "vuln_id": "GHSA-753j-mpmx-qq6g",
+  "repo": "https://github.com/tornadoweb/tornado",
+  "fix_commit": "d65f6e71a77f53a1ff0a0dc55704be13f04eb572",
+  "cwes": [
+   "CWE-444"
+  ],
+  "ok": true,
+  "touched_files": [
+   "tornado/http1connection.py",
+   "tornado/httputil.py",
+   "tornado/test/httpserver_test.py",
+   "tornado/test/httputil_test.py",
+   "tornado/test/simple_httpclient_test.py"
+  ],
+  "py_files": [
+   "tornado/http1connection.py",
+   "tornado/httputil.py",
+   "tornado/test/httpserver_test.py",
+   "tornado/test/httputil_test.py",
+   "tornado/test/simple_httpclient_test.py"
+  ],
+  "audit_files": [
+   "http1connection.py",
+   "httputil.py",
+   "httpserver_test.py",
+   "httputil_test.py",
+   "simple_httpclient_test.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/GHSA-753j-mpmx-qq6g/files"
+ },
+ {
+  "vuln_id": "GHSA-9gvj-pp9x-gcfr",
+  "repo": "https://github.com/mmaitre314/picklescan",
+  "fix_commit": "58983e1c20973ac42f2df7ff15d7c8cd32f9b688",
+  "cwes": [
+   "CWE-502"
+  ],
+  "ok": true,
+  "touched_files": [
+   "setup.cfg",
+   "src/picklescan/scanner.py",
+   "tests/data2/malicious23.pkl",
+   "tests/test_scanner.py"
+  ],
+  "py_files": [
+   "src/picklescan/scanner.py",
+   "tests/test_scanner.py"
+  ],
+  "audit_files": [
+   "scanner.py",
+   "test_scanner.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/GHSA-9gvj-pp9x-gcfr/files"
+ },
+ {
+  "vuln_id": "GHSA-hfmc-7525-mj55",
+  "repo": "https://github.com/ronf/asyncssh",
+  "fix_commit": "0bc73254f41acb140187e0c89606311f88de5b7b",
+  "cwes": [
+   "CWE-345"
+  ],
+  "ok": true,
+  "touched_files": [
+   "asyncssh/connection.py",
+   "tests/test_connection.py",
+   "tests/test_connection_auth.py",
+   "tests/util.py"
+  ],
+  "py_files": [
+   "asyncssh/connection.py",
+   "tests/test_connection.py",
+   "tests/test_connection_auth.py",
+   "tests/util.py"
+  ],
+  "audit_files": [
+   "connection.py",
+   "test_connection.py",
+   "test_connection_auth.py",
+   "util.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/GHSA-hfmc-7525-mj55/files"
+ },
+ {
+  "vuln_id": "GHSA-vhmj-5q9r-mm9g",
+  "repo": "https://github.com/eduMFA/eduMFA",
+  "fix_commit": "ad9d18be31e8a6f536c646dc037d945de33fac60",
+  "cwes": [
+   "CWE-924"
+  ],
+  "ok": true,
+  "touched_files": [
+   "deploy/edumfa/dictionary",
+   "edumfa/api/radiusserver.py",
+   "edumfa/lib/radiusserver.py",
+   "edumfa/models.py",
+   "edumfa/static/components/config/views/config.radius.edit.html",
+   "migrations/versions/7d82d8b680a9_.py",
+   "po/cs.po",
+   "po/de.po",
+   "po/es.po",
+   "po/fr.po",
+   "po/hu.po",
+   "po/it.po",
+   "po/mn.po",
+   "po/nb_NO.po",
+   "po/nl.po",
+   "po/pl.po",
+   "po/pt_BR.po",
+   "po/ro.po",
+   "po/ru.po",
+   "po/si.po",
+   "po/template.pot",
+   "po/tr.po",
+   "po/uk.po",
+   "po/zh_Hans.po",
+   "po/zh_Hant.po",
+   "tests/radiusmock.py",
+   "tests/test_api_radiusserver.py",
+   "tests/test_lib_radiusserver.py",
+   "tests/testdata/dictionary"
+  ],
+  "py_files": [
+   "edumfa/api/radiusserver.py",
+   "edumfa/lib/radiusserver.py",
+   "edumfa/models.py",
+   "migrations/versions/7d82d8b680a9_.py",
+   "tests/radiusmock.py",
+   "tests/test_api_radiusserver.py",
+   "tests/test_lib_radiusserver.py"
+  ],
+  "audit_files": [
+   "radiusserver.py",
+   "radiusserver.py",
+   "models.py",
+   "7d82d8b680a9_.py",
+   "radiusmock.py",
+   "test_api_radiusserver.py",
+   "test_lib_radiusserver.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/GHSA-vhmj-5q9r-mm9g/files"
+ },
+ {
+  "vuln_id": "GHSA-w235-7p84-xx57",
+  "repo": "https://github.com/tornadoweb/tornado",
+  "fix_commit": "7786f09f84c9f3f2012c4cf3878417cb9f053669",
+  "cwes": [
+   "CWE-93"
+  ],
+  "ok": true,
+  "touched_files": [
+   "tornado/curl_httpclient.py",
+   "tornado/http1connection.py",
+   "tornado/test/httpclient_test.py"
+  ],
+  "py_files": [
+   "tornado/curl_httpclient.py",
+   "tornado/http1connection.py",
+   "tornado/test/httpclient_test.py"
+  ],
+  "audit_files": [
+   "curl_httpclient.py",
+   "http1connection.py",
+   "httpclient_test.py"
+  ],
+  "audit_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/dataset_work/vul4py/GHSA-w235-7p84-xx57/files"
  }
 ]

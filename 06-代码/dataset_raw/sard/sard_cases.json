@@ -1,0 +1,302 @@
+[
+ {
+  "case": "500714-v1.0.0",
+  "cwe": "CWE-89",
+  "files": [
+   "sample.php"
+  ],
+  "gt_locations": [
+   {
+    "file": "src/sample.php",
+    "line": 33
+   }
+  ],
+  "download": "https://samate.nist.gov/SARD/downloads/versions/500714-v1.0.0.zip",
+  "link": "https://samate.nist.gov/SARD/test-cases/500714/versions/1.0.0"
+ },
+ {
+  "case": "500708-v1.0.0",
+  "cwe": "CWE-89",
+  "files": [
+   "sample.php"
+  ],
+  "gt_locations": [
+   {
+    "file": "src/sample.php",
+    "line": 31
+   }
+  ],
+  "download": "https://samate.nist.gov/SARD/downloads/versions/500708-v1.0.0.zip",
+  "link": "https://samate.nist.gov/SARD/test-cases/500708/versions/1.0.0"
+ },
+ {
+  "case": "500712-v1.0.0",
+  "cwe": "CWE-89",
+  "files": [
+   "sample.php"
+  ],
+  "gt_locations": [
+   {
+    "file": "src/sample.php",
+    "line": 36
+   }
+  ],
+  "download": "https://samate.nist.gov/SARD/downloads/versions/500712-v1.0.0.zip",
+  "link": "https://samate.nist.gov/SARD/test-cases/500712/versions/1.0.0"
+ },
+ {
+  "case": "500705-v1.0.0",
+  "cwe": "CWE-89",
+  "files": [
+   "sample.php"
+  ],
+  "gt_locations": [
+   {
+    "file": "src/sample.php",
+    "line": 33
+   }
+  ],
+  "download": "https://samate.nist.gov/SARD/downloads/versions/500705-v1.0.0.zip",
+  "link": "https://samate.nist.gov/SARD/test-cases/500705/versions/1.0.0"
+ },
+ {
+  "case": "500707-v1.0.0",
+  "cwe": "CWE-89",
+  "files": [
+   "sample.php"
+  ],
+  "gt_locations": [
+   {
+    "file": "src/sample.php",
+    "line": 34
+   }
+  ],
+  "download": "https://samate.nist.gov/SARD/downloads/versions/500707-v1.0.0.zip",
+  "link": "https://samate.nist.gov/SARD/test-cases/500707/versions/1.0.0"
+ },
+ {
+  "case": "500713-v1.0.0",
+  "cwe": "CWE-89",
+  "files": [
+   "sample.php"
+  ],
+  "gt_locations": [
+   {
+    "file": "src/sample.php",
+    "line": 36
+   }
+  ],
+  "download": "https://samate.nist.gov/SARD/downloads/versions/500713-v1.0.0.zip",
+  "link": "https://samate.nist.gov/SARD/test-cases/500713/versions/1.0.0"
+ },
+ {
+  "case": "500716-v1.0.0",
+  "cwe": "CWE-89",
+  "files": [
+   "sample.php"
+  ],
+  "gt_locations": [
+   {
+    "file": "src/sample.php",
+    "line": 36
+   }
+  ],
+  "download": "https://samate.nist.gov/SARD/downloads/versions/500716-v1.0.0.zip",
+  "link": "https://samate.nist.gov/SARD/test-cases/500716/versions/1.0.0"
+ },
+ {
+  "case": "500715-v1.0.0",
+  "cwe": "CWE-89",
+  "files": [
+   "sample.php"
+  ],
+  "gt_locations": [
+   {
+    "file": "src/sample.php",
+    "line": 31
+   }
+  ],
+  "download": "https://samate.nist.gov/SARD/downloads/versions/500715-v1.0.0.zip",
+  "link": "https://samate.nist.gov/SARD/test-cases/500715/versions/1.0.0"
+ },
+ {
+  "case": "500710-v1.0.0",
+  "cwe": "CWE-89",
+  "files": [
+   "sample.php"
+  ],
+  "gt_locations": [
+   {
+    "file": "src/sample.php",
+    "line": 32
+   }
+  ],
+  "download": "https://samate.nist.gov/SARD/downloads/versions/500710-v1.0.0.zip",
+  "link": "https://samate.nist.gov/SARD/test-cases/500710/versions/1.0.0"
+ },
+ {
+  "case": "500699-v1.0.0",
+  "cwe": "CWE-89",
+  "files": [
+   "sample.php"
+  ],
+  "gt_locations": [
+   {
+    "file": "src/sample.php",
+    "line": 35
+   }
+  ],
+  "download": "https://samate.nist.gov/SARD/downloads/versions/500699-v1.0.0.zip",
+  "link": "https://samate.nist.gov/SARD/test-cases/500699/versions/1.0.0"
+ },
+ {
+  "case": "183664-v1.0.0",
+  "cwe": "CWE-78",
+  "files": [
+   "CWE_78__array-GET__no_sanitizing__find_size-sprintf_%s_simple_quote.php"
+  ],
+  "gt_locations": [
+   {
+    "file": "src/CWE_78__array-GET__no_sanitizing__find_size-sprintf_%s_simple_quote.php",
+    "line": 56
+   }
+  ],
+  "download": "https://samate.nist.gov/SARD/downloads/versions/183664-v1.0.0.zip",
+  "link": "https://samate.nist.gov/SARD/test-cases/183664/versions/1.0.0"
+ },
+ {
+  "case": "183660-v1.0.0",
+  "cwe": "CWE-78",
+  "files": [
+   "CWE_78__array-GET__no_sanitizing__ls-interpretation_simple_quote.php"
+  ],
+  "gt_locations": [
+   {
+    "file": "src/CWE_78__array-GET__no_sanitizing__ls-interpretation_simple_quote.php",
+    "line": 56
+   }
+  ],
+  "download": "https://samate.nist.gov/SARD/downloads/versions/183660-v1.0.0.zip",
+  "link": "https://samate.nist.gov/SARD/test-cases/183660/versions/1.0.0"
+ },
+ {
+  "case": "183665-v1.0.0",
+  "cwe": "CWE-78",
+  "files": [
+   "CWE_78__array-GET__no_sanitizing__cat-concatenation_simple_quote.php"
+  ],
+  "gt_locations": [
+   {
+    "file": "src/CWE_78__array-GET__no_sanitizing__cat-concatenation_simple_quote.php",
+    "line": 56
+   }
+  ],
+  "download": "https://samate.nist.gov/SARD/downloads/versions/183665-v1.0.0.zip",
+  "link": "https://samate.nist.gov/SARD/test-cases/183665/versions/1.0.0"
+ },
+ {
+  "case": "183659-v1.0.0",
+  "cwe": "CWE-78",
+  "files": [
+   "CWE_78__array-GET__no_sanitizing__ls-concatenation_simple_quote.php"
+  ],
+  "gt_locations": [
+   {
+    "file": "src/CWE_78__array-GET__no_sanitizing__ls-concatenation_simple_quote.php",
+    "line": 56
+   }
+  ],
+  "download": "https://samate.nist.gov/SARD/downloads/versions/183659-v1.0.0.zip",
+  "link": "https://samate.nist.gov/SARD/test-cases/183659/versions/1.0.0"
+ },
+ {
+  "case": "183662-v1.0.0",
+  "cwe": "CWE-78",
+  "files": [
+   "CWE_78__array-GET__no_sanitizing__find_size-concatenation_simple_quote.php"
+  ],
+  "gt_locations": [
+   {
+    "file": "src/CWE_78__array-GET__no_sanitizing__find_size-concatenation_simple_quote.php",
+    "line": 56
+   }
+  ],
+  "download": "https://samate.nist.gov/SARD/downloads/versions/183662-v1.0.0.zip",
+  "link": "https://samate.nist.gov/SARD/test-cases/183662/versions/1.0.0"
+ },
+ {
+  "case": "183661-v1.0.0",
+  "cwe": "CWE-78",
+  "files": [
+   "CWE_78__array-GET__no_sanitizing__ls-sprintf_%s_simple_quote.php"
+  ],
+  "gt_locations": [
+   {
+    "file": "src/CWE_78__array-GET__no_sanitizing__ls-sprintf_%s_simple_quote.php",
+    "line": 56
+   }
+  ],
+  "download": "https://samate.nist.gov/SARD/downloads/versions/183661-v1.0.0.zip",
+  "link": "https://samate.nist.gov/SARD/test-cases/183661/versions/1.0.0"
+ },
+ {
+  "case": "183133-v1.0.0",
+  "cwe": "CWE-78",
+  "files": [
+   "CWE_78__array-GET__func_FILTER-VALIDATION-email_filter__cat-sprintf_%s_simple_quote.php"
+  ],
+  "gt_locations": [
+   {
+    "file": "src/CWE_78__array-GET__func_FILTER-VALIDATION-email_filter__cat-sprintf_%s_simple_quote.php",
+    "line": 59
+   }
+  ],
+  "download": "https://samate.nist.gov/SARD/downloads/versions/183133-v1.0.0.zip",
+  "link": "https://samate.nist.gov/SARD/test-cases/183133/versions/1.0.0"
+ },
+ {
+  "case": "183667-v1.0.0",
+  "cwe": "CWE-78",
+  "files": [
+   "CWE_78__array-GET__no_sanitizing__cat-sprintf_%s_simple_quote.php"
+  ],
+  "gt_locations": [
+   {
+    "file": "src/CWE_78__array-GET__no_sanitizing__cat-sprintf_%s_simple_quote.php",
+    "line": 56
+   }
+  ],
+  "download": "https://samate.nist.gov/SARD/downloads/versions/183667-v1.0.0.zip",
+  "link": "https://samate.nist.gov/SARD/test-cases/183667/versions/1.0.0"
+ },
+ {
+  "case": "183666-v1.0.0",
+  "cwe": "CWE-78",
+  "files": [
+   "CWE_78__array-GET__no_sanitizing__cat-interpretation_simple_quote.php"
+  ],
+  "gt_locations": [
+   {
+    "file": "src/CWE_78__array-GET__no_sanitizing__cat-interpretation_simple_quote.php",
+    "line": 56
+   }
+  ],
+  "download": "https://samate.nist.gov/SARD/downloads/versions/183666-v1.0.0.zip",
+  "link": "https://samate.nist.gov/SARD/test-cases/183666/versions/1.0.0"
+ },
+ {
+  "case": "183663-v1.0.0",
+  "cwe": "CWE-78",
+  "files": [
+   "CWE_78__array-GET__no_sanitizing__find_size-interpretation_simple_quote.php"
+  ],
+  "gt_locations": [
+   {
+    "file": "src/CWE_78__array-GET__no_sanitizing__find_size-interpretation_simple_quote.php",
+    "line": 56
+   }
+  ],
+  "download": "https://samate.nist.gov/SARD/downloads/versions/183663-v1.0.0.zip",
+  "link": "https://samate.nist.gov/SARD/test-cases/183663/versions/1.0.0"
+ }
+]

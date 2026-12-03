@@ -1,0 +1,16 @@
+{
+  "summary": {
+    "run_id": "s_500713-v1.0.0",
+    "generated_at": "2026-12-03T02:35:46.441879+00:00",
+    "total": 0,
+    "counts": {
+      "TP": 0,
+      "FP": 0,
+      "Unconfirmed": 0
+    },
+    "unconfirmed_rate": null,
+    "llm_calls": 0,
+    "note": "mock 生成后端见各 finding 的 mock.generated_by;判定均为模式 A(确定性)"
+  },
+  "findings": []
+}

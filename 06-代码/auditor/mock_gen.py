@@ -261,6 +261,67 @@ TEMPLATE_SELECTION = {
 }
 
 
+_SCRIPT_SINK_HINTS = ("db2_exec", "mysqli_query", "mysql_query", "pg_query",
+                      "sqlite_query", "shell_exec", "exec", "system", "passthru",
+                      "popen", "proc_open", "file_get_contents", "fopen", "readfile")
+
+_SCRIPT_PAYLOAD = {
+    "CWE-89": MARKER + "' OR '1'='1",
+    "CWE-78": "127.0.0.1; echo " + MARKER,
+    "CWE-22": "../../etc/" + MARKER,
+}
+
+
+def _generic_php_mock(sink: str) -> str:
+    """为任意 PHP 危险函数生成通用记录桩(记录最后一个字符串实参)。"""
+    tpl = """$GLOBALS['CAPTURED'] = ['sink_api' => '%SINK%', 'calls' => []];
+
+function __mock_%SINK%(...$args)
+{
+    $s = '';
+    foreach ($args as $a) {
+        if (is_string($a)) { $s = $a; }
+    }
+    if ($s === '') { $s = var_export($args, true); }
+    $GLOBALS['CAPTURED']['calls'][] = ['args' => $s];
+    return null;
+}
+"""
+    return tpl.replace('%SINK%', sink)
+
+
+def _script_level_info(alert: dict, extract_meta: dict, run_dir: Path) -> dict:
+    """脚本级单元(顶层脚本,无函数):选 sink、生成通用桩、确定注入入口。"""
+    text = str(extract_meta.get("sink_line_text") or "")
+    sink = None
+    for cand in _SCRIPT_SINK_HINTS:
+        if cand + "(" in text.replace(" ", ""):
+            sink = cand; break
+    if sink is None:
+        body = (run_dir / (extract_meta.get("snippet_file") or "snippet.php"))
+        snippet = body.read_text(encoding="utf-8") if body.exists() else ""
+        for cand in _SCRIPT_SINK_HINTS:
+            if cand + "(" in snippet.replace(" ", ""):
+                sink = cand; break
+    if sink is None:
+        return _fail(run_dir, f"script_mode_sink_not_found:{alert.get('cwe')}")
+    payload = _SCRIPT_PAYLOAD.get(alert.get("cwe") or "", MARKER)
+    inject = (extract_meta.get("entry_globals") or ["$_GET['userData']"])[0]
+    info = {
+        "ok": True, "template": f"php:script:{sink}",
+        "generated_by": "template(script-mode)",
+        "language": "php", "unit_mode": "script",
+        "llm_backend": None, "llm_calls": 0,
+        "payload": payload, "imports": [],
+        "sink_function": "(脚本顶层)",
+        "sink_api": sink,
+        "redirect": [sink],
+        "script_inject": inject,
+        "mock_code": _generic_php_mock(sink),
+    }
+    return _write(run_dir, info, "php")
+
+
 def pick_template(alert: dict, language: str = "python") -> str | None:
     """按 (语言, CWE) 选模板;无匹配返回 None(交 LLM 路径或按失败处理)。"""
     return TEMPLATE_SELECTION.get((language, (alert.get("cwe") or "")))
@@ -445,6 +506,10 @@ def generate(alert: dict, extract_meta: dict, run_dir: str | Path, *,
     snippet_path = run_dir / snippet_file
     snippet = (snippet_path.read_text(encoding="utf-8")
                if snippet_path.exists() else "")
+
+    if extract_meta.get("unit_mode") == "script":
+        # 脚本级单元不走模板表与 LLM 路径:结构已知,直接生成通用桩
+        return _script_level_info(alert, extract_meta, run_dir)
 
     tpl_name = pick_template(alert, language)
 

@@ -1,0 +1,4 @@
+{
+  "assemble_ok": false,
+  "assemble_error": "mock_failed:script_mode_sink_not_found:CWE-89"
+}

@@ -107,6 +107,8 @@ def cmd_fetch(args) -> int:
     if args.ids:
         wanted = {s.strip() for s in args.ids.split(",") if s.strip()}
         chosen = [r for r in meta if r["vuln_id"] in wanted]
+    elif args.all:
+        chosen = list(meta)
     else:
         chosen = [r for r in meta if set(r.get("cwes", [])) & TARGET_CWES]
     print(f"待抓取 {len(chosen)} 条(子集口径:CWE {sorted(TARGET_CWES)})")
@@ -165,6 +167,7 @@ def main(argv: list[str] | None = None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     p1 = sub.add_parser("fetch")
     p1.add_argument("--ids", help="逗号分隔的 vuln_id;省略则按 CWE 子集自动选")
+    p1.add_argument("--all", action="store_true", help="全量 100 条(覆盖率统计用)")
     p1.add_argument("--timeout", type=int, default=600, help="单仓库抓取超时(秒)")
     sub.add_parser("manifest")
     args = ap.parse_args(argv)

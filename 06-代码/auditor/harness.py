@@ -76,6 +76,24 @@ echo "@@RESULT@@" . json_encode(
 '''
 
 
+
+_PHP_SCRIPT_TEMPLATE = """<?php
+// 由 auditor.harness 自动生成(alert_id={alert_id};脚本级单元);勿手工编辑。
+// === 1. mock 桩(危险调用被重定向到这里)================================
+{mock_code}
+
+// === 2. 注入外部输入(脚本从超全局变量读取)=============================
+{inject_expr} = {payload_literal};
+
+// === 3. 业务脚本(整文件;sink 调用已重定向)=============================
+{snippet}
+{reopen}
+// === 4. 输出捕获结果 ====================================================
+$__r = ['captured' => isset($GLOBALS['CAPTURED']) ? $GLOBALS['CAPTURED'] : null,
+        'payload' => {payload_literal}, 'error' => null];
+echo "@@RESULT@@" . json_encode($__r, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . PHP_EOL;
+"""
+
 def _php_str(s: str) -> str:
     """PHP 单引号字符串字面量(仅需转义 \\ 与 ' )。"""
     return "'" + s.replace("\\", "\\\\").replace("'", "\\'") + "'"
@@ -117,7 +135,20 @@ def assemble(alert: dict, extract_meta: dict, mock_meta: dict,
     payload = mock_meta["payload"]
     sink_fn = mock_meta.get("sink_function")
 
-    if language == "php":
+    if language == "php" and extract_meta.get("unit_mode") == "script":
+        snippet, applied = apply_redirects(snippet, mock_meta.get("redirect") or [])
+        harness_name = "harness.php"
+        # 脚本若以 ?> 结尾,PHP 会退出代码模式,后续输出代码需重新打开标签
+        reopen = "<?php" if "?>" in snippet else ""
+        code = _PHP_SCRIPT_TEMPLATE.format(
+            alert_id=alert["alert_id"],
+            mock_code=mock_code,
+            inject_expr=(mock_meta.get("script_inject") or "$_GET['userData']"),
+            payload_literal=_php_str(payload),
+            snippet=snippet,
+            reopen=reopen,
+        )
+    elif language == "php":
         snippet, applied = apply_redirects(snippet, mock_meta.get("redirect") or [])
         harness_name = "harness.php"
         code = _PHP_TEMPLATE.format(

@@ -1,0 +1,153 @@
+[
+  {
+    "alert_id": "A-001",
+    "cwe": "CWE-78",
+    "source_alert": {
+      "alert_id": "A-001",
+      "check_id": "php.lang.security.exec-use.exec-use",
+      "path": "/src/CWE_78__array-GET__no_sanitizing__cat-concatenation_simple_quote.php",
+      "line": 56,
+      "end_line": 56,
+      "message": "Executing non-constant commands. This can lead to command injection."
+    },
+    "static_understanding": {
+      "status": "llm_pending",
+      "note": "逐告警静态理解未接入;候选发现已由 llm_discover 覆盖"
+    },
+    "extract": {
+      "ok": true,
+      "language": "php",
+      "unit_mode": "script",
+      "file": "D:\\university_learning\\4.1\\信息安全工程概论\\06-代码\\dataset_work\\sard\\183665-v1.0.0\\files\\CWE_78__array-GET__no_sanitizing__cat-concatenation_simple_quote.php",
+      "sink_line": 56,
+      "sink_function": "(脚本顶层)",
+      "entry_globals": [
+        "$_GET['userData']"
+      ],
+      "sink_line_text": "$ret = system($query);",
+      "module_constants": [],
+      "functions": [],
+      "direct_calls": [],
+      "unresolved_calls": [],
+      "cross_file_missing": false,
+      "snippet_path": "D:/university_learning/4.1/信息安全工程概论/06-代码/records/sard/run_s_183665-v1.0.0/A-001/snippet.php",
+      "snippet_file": "snippet.php",
+      "constants_note": null
+    },
+    "harness": {
+      "assemble_ok": true,
+      "assemble_error": null,
+      "language": "php",
+      "harness_file": "harness.php",
+      "harness_path": "D:/university_learning/4.1/信息安全工程概论/06-代码/records/sard/run_s_183665-v1.0.0/A-001/harness.php",
+      "harness_sha": "5ab50a6a5e889b7b",
+      "payload_sha": "3c9d2a1b9d77d41e",
+      "redirects_applied": [
+        {
+          "name": "system",
+          "count": 1
+        }
+      ],
+      "param_convention": "被测函数第一个形参接收外部输入;harness 以 payload 作为第一个实参调用"
+    },
+    "run": {
+      "env_ok": true,
+      "exit_code": 0,
+      "elapsed_s": null,
+      "replay_command": "docker run --rm -v D:/university_learning/4.1/信息安全工程概论/06-代码/records/sard/run_s_183665-v1.0.0/A-001:/work -w /work php:8.2-cli php harness.php",
+      "env_snapshot": {
+        "image": "php:8.2-cli",
+        "image_id": "sha256:080193293786a2d9442806eca60635516120a30309b694c4292a56a4f8e2d353",
+        "image_available": true,
+        "requirements": [],
+        "deps_install_required": false,
+        "deps_install_done": true,
+        "env_ok": true,
+        "image_id_source": "shell_probe"
+      },
+      "stdout_tail": "@@RESULT@@{\"captured\":{\"sink_api\":\"system\",\"calls\":[{\"args\":\"cat '127.0.0.1; echo zxq-demo-marker'\"}]},\"payload\":\"127.0.0.1; echo zxq-demo-marker\",\"error\":null}\n",
+      "stderr_tail": ""
+    },
+    "verdict": {
+      "verdict": "TP",
+      "reason": "payload 已到达危险操作点(共 1 次调用被拦截),且未净化——污点数据未处理即进入危险操作,漏洞成立",
+      "mode": "A",
+      "fix_suggestion": null,
+      "confirmed_by": "execution",
+      "sink_calls": 1
+    },
+    "retries": [],
+    "pending_attempt": null,
+    "overhead": {
+      "llm_calls": 0,
+      "sandbox_runs": 1,
+      "wall_time_s": null
+    },
+    "evidence": {
+      "run_dir": "D:/university_learning/4.1/信息安全工程概论/06-代码/records/sard/run_s_183665-v1.0.0/A-001",
+      "harness_path": "D:/university_learning/4.1/信息安全工程概论/06-代码/records/sard/run_s_183665-v1.0.0/A-001/harness.php",
+      "payload": "127.0.0.1; echo zxq-demo-marker",
+      "env_snapshot": {
+        "image": "php:8.2-cli",
+        "image_id": "sha256:080193293786a2d9442806eca60635516120a30309b694c4292a56a4f8e2d353",
+        "image_available": true,
+        "requirements": [],
+        "deps_install_required": false,
+        "deps_install_done": true,
+        "env_ok": true,
+        "image_id_source": "shell_probe"
+      },
+      "replay_command": "docker run --rm -v D:/university_learning/4.1/信息安全工程概论/06-代码/records/sard/run_s_183665-v1.0.0/A-001:/work -w /work php:8.2-cli php harness.php",
+      "stdout_tail": "@@RESULT@@{\"captured\":{\"sink_api\":\"system\",\"calls\":[{\"args\":\"cat '127.0.0.1; echo zxq-demo-marker'\"}]},\"payload\":\"127.0.0.1; echo zxq-demo-marker\",\"error\":null}\n"
+    },
+    "mock": {
+      "generated_by": "template(script-mode)",
+      "template": "php:script:system",
+      "mock_file": "mock_patch.php",
+      "sink_api": "system",
+      "language": "php"
+    },
+    "payload": "127.0.0.1; echo zxq-demo-marker",
+    "narrative": {
+      "title": "PHP OS 命令注入 / CWE-78",
+      "language": "php",
+      "cwe": "CWE-78",
+      "cwe_name": "OS 命令注入",
+      "location": {
+        "file": "/src/CWE_78__array-GET__no_sanitizing__cat-concatenation_simple_quote.php",
+        "line": 56,
+        "sink_call_line": null,
+        "function": "(脚本顶层)"
+      },
+      "source": {
+        "desc": "外部输入",
+        "param": null,
+        "origin": "SAST 规则扫描"
+      },
+      "propagation": {
+        "line": null,
+        "code": ""
+      },
+      "sink": {
+        "api": "system",
+        "line": null,
+        "code": ""
+      },
+      "captured_arg": "cat '127.0.0.1; echo zxq-demo-marker'",
+      "payload": "127.0.0.1; echo zxq-demo-marker",
+      "basis": "payload 原样出现在 system 的实参中且未见净化处理(无 sanitized 标记、无参数绑定),污点路径被执行证实 → 已确认(TP)",
+      "cve_ref": {
+        "cwe": "CWE-78",
+        "cve_id": "CVE-2019-9194",
+        "language": "php",
+        "published": "2019-02-26",
+        "cvss": null,
+        "nvd_cwe": "CWE-78",
+        "summary_zh": "elFinder < 2.1.48 的 PHP connector 存在命令注入",
+        "pattern": "用户输入进入 PHP 侧 shell 执行路径,未过滤 shell 元字符",
+        "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2019-9194"
+      },
+      "text": "PHP OS 命令注入(CWE-78):CWE_78__array-GET__no_sanitizing__cat-concatenation_simple_quote.php:56,所属函数 (脚本顶层)()。污点源:外部输入(候选来自SAST 规则扫描)。沙箱截获的实际实参:`cat '127.0.0.1; echo zxq-demo-marker'`,payload `127.0.0.1; echo zxq-demo-marker` 已到达危险操作点。payload 原样出现在 system 的实参中且未见净化处理(无 sanitized 标记、无参数绑定),污点路径被执行证实 → 已确认(TP)。CVE 参照:CVE-2019-9194(elFinder < 2.1.48 的 PHP connector 存在命令注入;CWE-78;NVD 链接见下方)"
+    }
+  }
+]

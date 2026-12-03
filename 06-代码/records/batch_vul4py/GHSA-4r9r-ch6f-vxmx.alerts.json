@@ -1,0 +1,231 @@
+{
+  "tool": "semgrep",
+  "version": "1.182.1",
+  "config": "p/default",
+  "backend": "docker(external)",
+  "ok": true,
+  "errors_from_tool": [],
+  "generated_at": "2026-12-03T02:37:11.858564+00:00",
+  "alerts": [
+    {
+      "alert_id": "A-001",
+      "check_id": "python.lang.security.audit.httpsconnection-detected.httpsconnection-detected",
+      "path": "/src/scanner.py",
+      "line": 216,
+      "col": 12,
+      "end_line": 216,
+      "cwe": "CWE-295",
+      "message": "The HTTPSConnection API has changed frequently with minor releases of Python. Ensure you are using the API for your version of Python securely. For example, Python 3 versions prior to 3.4.3 will not verify SSL certificates by default. See https://docs.python.org/3/library/http.client.html#http.client.HTTPSConnection for more information.",
+      "metavars": null
+    },
+    {
+      "alert_id": "A-002",
+      "check_id": "python.lang.security.deserialization.pickle.avoid-pickle",
+      "path": "/src/test_scanner.py",
+      "line": 60,
+      "col": 27,
+      "end_line": 60,
+      "cwe": "CWE-502",
+      "message": "Avoid using `pickle`, which is known to lead to code execution vulnerabilities. When unpickling, the serialized data could be manipulated to run arbitrary code. Instead, consider serializing the relevant data as JSON or a similar text-based serialization format.",
+      "metavars": null
+    },
+    {
+      "alert_id": "A-003",
+      "check_id": "python.lang.security.deserialization.pickle.avoid-pickle",
+      "path": "/src/test_scanner.py",
+      "line": 252,
+      "col": 47,
+      "end_line": 252,
+      "cwe": "CWE-502",
+      "message": "Avoid using `pickle`, which is known to lead to code execution vulnerabilities. When unpickling, the serialized data could be manipulated to run arbitrary code. Instead, consider serializing the relevant data as JSON or a similar text-based serialization format.",
+      "metavars": null
+    },
+    {
+      "alert_id": "A-004",
+      "check_id": "python.lang.security.deserialization.pickle.avoid-pickle",
+      "path": "/src/test_scanner.py",
+      "line": 254,
+      "col": 47,
+      "end_line": 254,
+      "cwe": "CWE-502",
+      "message": "Avoid using `pickle`, which is known to lead to code execution vulnerabilities. When unpickling, the serialized data could be manipulated to run arbitrary code. Instead, consider serializing the relevant data as JSON or a similar text-based serialization format.",
+      "metavars": null
+    },
+    {
+      "alert_id": "A-005",
+      "check_id": "python.lang.security.deserialization.pickle.avoid-pickle",
+      "path": "/src/test_scanner.py",
+      "line": 258,
+      "col": 42,
+      "end_line": 258,
+      "cwe": "CWE-502",
+      "message": "Avoid using `pickle`, which is known to lead to code execution vulnerabilities. When unpickling, the serialized data could be manipulated to run arbitrary code. Instead, consider serializing the relevant data as JSON or a similar text-based serialization format.",
+      "metavars": null
+    },
+    {
+      "alert_id": "A-006",
+      "check_id": "python.lang.security.deserialization.pickle.avoid-pickle",
+      "path": "/src/test_scanner.py",
+      "line": 263,
+      "col": 42,
+      "end_line": 263,
+      "cwe": "CWE-502",
+      "message": "Avoid using `pickle`, which is known to lead to code execution vulnerabilities. When unpickling, the serialized data could be manipulated to run arbitrary code. Instead, consider serializing the relevant data as JSON or a similar text-based serialization format.",
+      "metavars": null
+    },
+    {
+      "alert_id": "A-007",
+      "check_id": "python.lang.security.deserialization.pickle.avoid-pickle",
+      "path": "/src/test_scanner.py",
+      "line": 270,
+      "col": 50,
+      "end_line": 270,
+      "cwe": "CWE-502",
+      "message": "Avoid using `pickle`, which is known to lead to code execution vulnerabilities. When unpickling, the serialized data could be manipulated to run arbitrary code. Instead, consider serializing the relevant data as JSON or a similar text-based serialization format.",
+      "metavars": null
+    },
+    {
+      "alert_id": "A-008",
+      "check_id": "python.lang.security.deserialization.pickle.avoid-pickle",
+      "path": "/src/test_scanner.py",
+      "line": 290,
+      "col": 13,
+      "end_line": 290,
+      "cwe": "CWE-502",
+      "message": "Avoid using `pickle`, which is known to lead to code execution vulnerabilities. When unpickling, the serialized data could be manipulated to run arbitrary code. Instead, consider serializing the relevant data as JSON or a similar text-based serialization format.",
+      "metavars": null
+    },
+    {
+      "alert_id": "A-009",
+      "check_id": "python.lang.security.deserialization.pickle.avoid-pickle",
+      "path": "/src/test_scanner.py",
+      "line": 303,
+      "col": 9,
+      "end_line": 303,
+      "cwe": "CWE-502",
+      "message": "Avoid using `pickle`, which is known to lead to code execution vulnerabilities. When unpickling, the serialized data could be manipulated to run arbitrary code. Instead, consider serializing the relevant data as JSON or a similar text-based serialization format.",
+      "metavars": null
+    },
+    {
+      "alert_id": "A-010",
+      "check_id": "python.lang.security.deserialization.pickle.avoid-pickle",
+      "path": "/src/test_scanner.py",
+      "line": 315,
+      "col": 9,
+      "end_line": 315,
+      "cwe": "CWE-502",
+      "message": "Avoid using `pickle`, which is known to lead to code execution vulnerabilities. When unpickling, the serialized data could be manipulated to run arbitrary code. Instead, consider serializing the relevant data as JSON or a similar text-based serialization format.",
+      "metavars": null
+    },
+    {
+      "alert_id": "A-011",
+      "check_id": "python.lang.security.deserialization.pickle.avoid-pickle",
+      "path": "/src/test_scanner.py",
+      "line": 555,
+      "col": 9,
+      "end_line": 555,
+      "cwe": "CWE-502",
+      "message": "Avoid using `pickle`, which is known to lead to code execution vulnerabilities. When unpickling, the serialized data could be manipulated to run arbitrary code. Instead, consider serializing the relevant data as JSON or a similar text-based serialization format.",
+      "metavars": null
+    },
+    {
+      "alert_id": "A-012",
+      "check_id": "python.lang.security.deserialization.pickle.avoid-pickle",
+      "path": "/src/test_scanner.py",
+      "line": 555,
+      "col": 41,
+      "end_line": 555,
+      "cwe": "CWE-502",
+      "message": "Avoid using `pickle`, which is known to lead to code execution vulnerabilities. When unpickling, the serialized data could be manipulated to run arbitrary code. Instead, consider serializing the relevant data as JSON or a similar text-based serialization format.",
+      "metavars": null
+    },
+    {
+      "alert_id": "A-013",
+      "check_id": "python.lang.security.deserialization.pickle.avoid-pickle",
+      "path": "/src/test_scanner.py",
+      "line": 586,
+      "col": 9,
+      "end_line": 586,
+      "cwe": "CWE-502",
+      "message": "Avoid using `pickle`, which is known to lead to code execution vulnerabilities. When unpickling, the serialized data could be manipulated to run arbitrary code. Instead, consider serializing the relevant data as JSON or a similar text-based serialization format.",
+      "metavars": null
+    },
+    {
+      "alert_id": "A-014",
+      "check_id": "python.lang.security.deserialization.pickle.avoid-pickle",
+      "path": "/src/test_scanner.py",
+      "line": 592,
+      "col": 9,
+      "end_line": 592,
+      "cwe": "CWE-502",
+      "message": "Avoid using `pickle`, which is known to lead to code execution vulnerabilities. When unpickling, the serialized data could be manipulated to run arbitrary code. Instead, consider serializing the relevant data as JSON or a similar text-based serialization format.",
+      "metavars": null
+    },
+    {
+      "alert_id": "A-015",
+      "check_id": "python.lang.security.deserialization.pickle.avoid-pickle",
+      "path": "/src/test_scanner.py",
+      "line": 598,
+      "col": 9,
+      "end_line": 598,
+      "cwe": "CWE-502",
+      "message": "Avoid using `pickle`, which is known to lead to code execution vulnerabilities. When unpickling, the serialized data could be manipulated to run arbitrary code. Instead, consider serializing the relevant data as JSON or a similar text-based serialization format.",
+      "metavars": null
+    },
+    {
+      "alert_id": "A-016",
+      "check_id": "python.lang.security.deserialization.pickle.avoid-pickle",
+      "path": "/src/test_scanner.py",
+      "line": 670,
+      "col": 37,
+      "end_line": 670,
+      "cwe": "CWE-502",
+      "message": "Avoid using `pickle`, which is known to lead to code execution vulnerabilities. When unpickling, the serialized data could be manipulated to run arbitrary code. Instead, consider serializing the relevant data as JSON or a similar text-based serialization format.",
+      "metavars": null
+    },
+    {
+      "alert_id": "A-017",
+      "check_id": "python.lang.security.deserialization.pickle.avoid-pickle",
+      "path": "/src/test_scanner.py",
+      "line": 674,
+      "col": 41,
+      "end_line": 674,
+      "cwe": "CWE-502",
+      "message": "Avoid using `pickle`, which is known to lead to code execution vulnerabilities. When unpickling, the serialized data could be manipulated to run arbitrary code. Instead, consider serializing the relevant data as JSON or a similar text-based serialization format.",
+      "metavars": null
+    },
+    {
+      "alert_id": "A-018",
+      "check_id": "python.lang.security.deserialization.pickle.avoid-pickle",
+      "path": "/src/test_scanner.py",
+      "line": 682,
+      "col": 34,
+      "end_line": 682,
+      "cwe": "CWE-502",
+      "message": "Avoid using `pickle`, which is known to lead to code execution vulnerabilities. When unpickling, the serialized data could be manipulated to run arbitrary code. Instead, consider serializing the relevant data as JSON or a similar text-based serialization format.",
+      "metavars": null
+    },
+    {
+      "alert_id": "A-019",
+      "check_id": "python.lang.security.deserialization.pickle.avoid-pickle",
+      "path": "/src/test_scanner.py",
+      "line": 1037,
+      "col": 16,
+      "end_line": 1037,
+      "cwe": "CWE-502",
+      "message": "Avoid using `pickle`, which is known to lead to code execution vulnerabilities. When unpickling, the serialized data could be manipulated to run arbitrary code. Instead, consider serializing the relevant data as JSON or a similar text-based serialization format.",
+      "metavars": null
+    },
+    {
+      "alert_id": "A-020",
+      "check_id": "python.lang.security.deserialization.pickle.avoid-pickle",
+      "path": "/src/test_scanner.py",
+      "line": 1039,
+      "col": 16,
+      "end_line": 1039,
+      "cwe": "CWE-502",
+      "message": "Avoid using `pickle`, which is known to lead to code execution vulnerabilities. When unpickling, the serialized data could be manipulated to run arbitrary code. Instead, consider serializing the relevant data as JSON or a similar text-based serialization format.",
+      "metavars": null
+    }
+  ]
+}

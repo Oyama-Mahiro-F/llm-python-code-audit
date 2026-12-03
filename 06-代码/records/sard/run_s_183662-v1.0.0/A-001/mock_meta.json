@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "template": "php:script:system",
+  "generated_by": "template(script-mode)",
+  "language": "php",
+  "unit_mode": "script",
+  "llm_backend": null,
+  "llm_calls": 0,
+  "payload": "127.0.0.1; echo zxq-demo-marker",
+  "imports": [],
+  "sink_function": "(脚本顶层)",
+  "sink_api": "system",
+  "redirect": [
+    "system"
+  ],
+  "script_inject": "$_GET['userData']",
+  "mock_code": "$GLOBALS['CAPTURED'] = ['sink_api' => 'system', 'calls' => []];\n\nfunction __mock_system(...$args)\n{\n    $s = '';\n    foreach ($args as $a) {\n        if (is_string($a)) { $s = $a; }\n    }\n    if ($s === '') { $s = var_export($args, true); }\n    $GLOBALS['CAPTURED']['calls'][] = ['args' => $s];\n    return null;\n}\n",
+  "mock_path": "D:/university_learning/4.1/信息安全工程概论/06-代码/records/sard/run_s_183662-v1.0.0/A-001/mock_patch.php",
+  "mock_file": "mock_patch.php",
+  "payload_path": "D:/university_learning/4.1/信息安全工程概论/06-代码/records/sard/run_s_183662-v1.0.0/A-001/payload.txt"
+}

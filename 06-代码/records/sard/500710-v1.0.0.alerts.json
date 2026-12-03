@@ -1,0 +1,22 @@
+{
+  "tool": "semgrep",
+  "version": "1.182.1",
+  "config": "p/python",
+  "backend": "docker(external)",
+  "ok": true,
+  "errors_from_tool": [],
+  "generated_at": "2026-12-03T02:35:28.881935+00:00",
+  "alerts": [
+    {
+      "alert_id": "A-001",
+      "check_id": "php.lang.security.md5-loose-equality.md5-loose-equality",
+      "path": "/src/sample.php",
+      "line": 33,
+      "col": 4,
+      "end_line": 33,
+      "cwe": "CWE-697",
+      "message": "Make sure comparisons involving md5 values are strict (use `===` not `==`) to avoid type juggling issues",
+      "metavars": null
+    }
+  ]
+}

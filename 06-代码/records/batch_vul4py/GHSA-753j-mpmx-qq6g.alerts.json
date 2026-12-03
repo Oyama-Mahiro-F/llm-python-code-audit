@@ -1,0 +1,55 @@
+{
+  "tool": "semgrep",
+  "version": "1.182.1",
+  "config": "p/default",
+  "backend": "docker(external)",
+  "ok": true,
+  "errors_from_tool": [],
+  "generated_at": "2026-12-03T02:37:12.687588+00:00",
+  "alerts": [
+    {
+      "alert_id": "A-001",
+      "check_id": "python.lang.security.audit.weak-ssl-version.weak-ssl-version",
+      "path": "/src/httpserver_test.py",
+      "line": 174,
+      "col": 16,
+      "end_line": 174,
+      "cwe": "CWE-326",
+      "message": "An insecure SSL version was detected. TLS versions 1.0, 1.1, and all SSL versions are considered weak encryption and are deprecated. Use 'ssl.PROTOCOL_TLSv1_2' or higher.",
+      "metavars": null
+    },
+    {
+      "alert_id": "A-002",
+      "check_id": "python.lang.security.audit.weak-ssl-version.weak-ssl-version",
+      "path": "/src/httpserver_test.py",
+      "line": 180,
+      "col": 16,
+      "end_line": 180,
+      "cwe": "CWE-326",
+      "message": "An insecure SSL version was detected. TLS versions 1.0, 1.1, and all SSL versions are considered weak encryption and are deprecated. Use 'ssl.PROTOCOL_TLSv1_2' or higher.",
+      "metavars": null
+    },
+    {
+      "alert_id": "A-003",
+      "check_id": "python.lang.security.deserialization.pickle.avoid-pickle",
+      "path": "/src/httputil_test.py",
+      "line": 388,
+      "col": 19,
+      "end_line": 388,
+      "cwe": "CWE-502",
+      "message": "Avoid using `pickle`, which is known to lead to code execution vulnerabilities. When unpickling, the serialized data could be manipulated to run arbitrary code. Instead, consider serializing the relevant data as JSON or a similar text-based serialization format.",
+      "metavars": null
+    },
+    {
+      "alert_id": "A-004",
+      "check_id": "python.lang.security.deserialization.pickle.avoid-pickle",
+      "path": "/src/httputil_test.py",
+      "line": 389,
+      "col": 21,
+      "end_line": 389,
+      "cwe": "CWE-502",
+      "message": "Avoid using `pickle`, which is known to lead to code execution vulnerabilities. When unpickling, the serialized data could be manipulated to run arbitrary code. Instead, consider serializing the relevant data as JSON or a similar text-based serialization format.",
+      "metavars": null
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+@@RESULT@@{"captured":{"sink_api":"system","calls":[{"args":"cat '127.0.0.1; echo zxq-demo-marker'"}]},"payload":"127.0.0.1; echo zxq-demo-marker","error":null}

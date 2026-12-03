@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "language": "php",
+  "unit_mode": "script",
+  "file": "D:\\university_learning\\4.1\\信息安全工程概论\\06-代码\\dataset_work\\sard\\183661-v1.0.0\\files\\CWE_78__array-GET__no_sanitizing__ls-sprintf_%s_simple_quote.php",
+  "sink_line": 56,
+  "sink_function": "(脚本顶层)",
+  "entry_globals": [
+    "$_GET['userData']"
+  ],
+  "sink_line_text": "$ret = system($query);",
+  "module_constants": [],
+  "functions": [],
+  "direct_calls": [],
+  "unresolved_calls": [],
+  "cross_file_missing": false,
+  "snippet_path": "D:/university_learning/4.1/信息安全工程概论/06-代码/records/sard/run_s_183661-v1.0.0/A-001/snippet.php",
+  "snippet_file": "snippet.php",
+  "constants_note": null
+}
