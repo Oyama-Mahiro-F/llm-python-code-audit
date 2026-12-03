@@ -1,0 +1,86 @@
+name: demo-e2e
+
+on:
+  push:
+    branches:
+      - part4-eval
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  demos:
+    name: Four demos (Docker, template mock)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        working-directory: 06-代码
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install tree-sitter tree-sitter-python tree-sitter-php requests
+
+      - name: Docker info
+        run: docker version
+
+      - name: Pull runtime images
+        run: |
+          docker pull python:3.12-slim
+          docker pull php:8.2-cli
+
+      - name: Unit tests
+        working-directory: 06-代码
+        run: python -m unittest discover -s auditor/tests -v
+
+      - name: Run four demos and compute metrics
+        working-directory: 06-代码
+        run: |
+          python -m auditor.benchmark run \
+            --cases metrics/cases.example.json \
+            --out metrics/ci \
+            --mock-backend template
+
+      - name: Verify four TP
+        working-directory: 06-代码
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          m = json.loads(Path("metrics/ci/metrics.json").read_text(encoding="utf-8"))
+          print("total:", m["total"])
+          print("confusion:", m["confusion"])
+          print("precision:", m["precision"], "recall:", m["recall"])
+          if m["total"] != 4:
+              raise SystemExit(f"expected 4 findings, got {m['total']}")
+          if m["confusion"]["tp"] != 4:
+              raise SystemExit(f"expected 4 TP, got {m['confusion']}")
+          PY
+
+      - name: Show metrics summary
+        if: always()
+        working-directory: 06-代码
+        run: |
+          if [ -f metrics/ci/metrics.md ]; then
+            sed -n '1,80p' metrics/ci/metrics.md
+          fi
+
+      - name: Upload artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: demo-e2e-artifacts
+          if-no-files-found: warn
+          path: |
+            06-代码/metrics/ci
+            06-代码/records/demos
