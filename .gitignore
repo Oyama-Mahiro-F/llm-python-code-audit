@@ -52,3 +52,7 @@ desktop.ini
 
 # Vul4Py 子集:被审计仓库的浅克隆(315MB,可重现,不入库)
 06-代码/dataset_raw/vul4py/repos/
+
+# 验收材料:第三方标准原文与设计模板(体积大,不入库)
+07-期末验收/*.pdf
+07-期末验收/ppt模板.pptx
