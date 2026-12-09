@@ -236,22 +236,23 @@ def render_finding(f: dict) -> None:
 
 
 # ---------------------------------------------------------------- 页面
-st.set_page_config(page_title="可验证的大模型代码审计系统",
+st.set_page_config(page_title="基于大语言模型的 Python 代码审计系统",
                    page_icon="🛡️", layout="wide")
 
-st.title("🛡️ 可验证的大模型代码审计系统")
-st.caption("判定依据不是模型的自述,而是代码在隔离沙箱里**真的跑出来的执行结果** ｜ "
-           "每组结论附可执行 harness、payload、环境快照与运行日志")
+st.title("🛡️ 基于大语言模型的 Python 代码审计系统")
+st.caption("静态规则与大模型双通道候选发现 · Docker 容器隔离执行验证 ｜ "
+           "每条结果附可执行脚本、触发参数、环境记录与运行日志")
 
 DOCKER_OK = docker_available()
 if not DOCKER_OK:
-    st.info("ℹ️ **当前会话无法从界面访问 Docker**(宿主策略限制),因此「运行审计」的容器"
-            "步骤会被跳过——下方展示的是**已落盘的历史运行结果**,证据完整、可复现。"
-            "需要完整跑一遍时,请在标准终端(WSL2 / PowerShell)启动本界面。")
+    st.info("ℹ️ 当前终端会话未连接 Docker 守护进程，下方展示本地保存的历史运行结果。")
 
 with st.sidebar:
     st.header("运行设置")
-    demo_key = st.selectbox("选择案例", list(DEMOS.keys()))
+    _demo_keys = list(DEMOS.keys())
+    _q_idx = int(st.query_params.get("demo", "0")) if str(st.query_params.get("demo", "0")).isdigit() else 0
+    _q_idx = max(0, min(_q_idx, len(_demo_keys) - 1))
+    demo_key = st.selectbox("选择案例", _demo_keys, index=_q_idx)
     demo = DEMOS[demo_key]
     mock_backend = st.radio("mock 生成方式",
                             ["template", "deepseek"],
@@ -281,7 +282,7 @@ if go:
     with st.spinner("正在运行:候选 → 提取 → mock → 沙箱执行 → 判定 …"):
         ok, log = run_pipeline(demo, mock_backend, api_key)
     if ok:
-        st.success("审计完成:全部产物已落盘 records/")
+        st.success("审计完成：全部验证文件已保存至 records/")
         st.session_state["last_run_id"] = ui_run_id
     else:
         if missing_key_error(log):

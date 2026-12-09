@@ -116,6 +116,309 @@ def _install_mock():
     builtins.open = _fake_open
 '''
 
+# ---------------------------------------------------------------- Python 命令注入模板 (CWE-78)
+_PY_CMD_MOCK = '''\
+# --- mock 桩(模板生成,拦截 os/subprocess 命令执行,不真实执行命令)---
+import json as _json
+
+CAPTURED = {"sink_api": "os.system/subprocess", "calls": []}
+
+
+class _FakeCompleted:
+    def __init__(self, args):
+        self.args = args
+        self.returncode = 0
+        self.stdout = b""
+        self.stderr = b""
+
+
+class _FakePopen:
+    def __init__(self, args, *a, **k):
+        self.args = args
+        self.returncode = 0
+        self.stdout = None
+        self.stderr = None
+
+    def communicate(self, input=None, timeout=None):
+        return (b"", b"")
+
+    def wait(self, timeout=None):
+        return 0
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+
+def _fake_os_cmd(cmd, *args, **kwargs):
+    CAPTURED["calls"].append({"args": str(cmd)})
+    return 0
+
+
+def _fake_subproc_run(cmd, *args, **kwargs):
+    shell = bool(kwargs.get("shell", False))
+    safe = isinstance(cmd, (list, tuple)) and not shell
+    arg_str = " ".join(str(x) for x in cmd) if isinstance(cmd, (list, tuple)) else str(cmd)
+    CAPTURED["calls"].append({"args": arg_str, "shell": shell, "sanitized": safe})
+    return _FakeCompleted(cmd)
+
+
+def _fake_subproc_popen(cmd, *args, **kwargs):
+    shell = bool(kwargs.get("shell", False))
+    safe = isinstance(cmd, (list, tuple)) and not shell
+    arg_str = " ".join(str(x) for x in cmd) if isinstance(cmd, (list, tuple)) else str(cmd)
+    CAPTURED["calls"].append({"args": arg_str, "shell": shell, "sanitized": safe})
+    return _FakePopen(cmd)
+
+
+def _install_mock():
+    import os
+    import subprocess
+    os.system = _fake_os_cmd
+    os.popen = _fake_os_cmd
+    subprocess.run = _fake_subproc_run
+    subprocess.call = _fake_subproc_run
+    subprocess.check_call = _fake_subproc_run
+    subprocess.check_output = lambda cmd, *a, **k: (_fake_subproc_run(cmd, *a, **k), b"")[1]
+    subprocess.Popen = _fake_subproc_popen
+'''
+
+# ---------------------------------------------------------------- Python 动态代码执行模板 (CWE-95)
+_PY_EVAL_MOCK = '''\
+# --- mock 桩(模板生成,拦截内置动态求值与执行,不真实求值)---
+import json as _json
+
+CAPTURED = {"sink_api": "builtins.eval/exec", "calls": []}
+
+
+def _fake_code_exec(source, *args, **kwargs):
+    CAPTURED["calls"].append({"args": str(source)})
+    return None
+
+
+def _install_mock():
+    import builtins
+    builtins.eval = _fake_code_exec
+    builtins.exec = _fake_code_exec
+'''
+
+# ---------------------------------------------------------------- Python 动态模块导入模板 (CWE-706)
+_PY_IMPORT_MOCK = '''\
+# --- mock 桩(模板生成,拦截 importlib.import_module 动态导入)---
+import json as _json
+
+CAPTURED = {"sink_api": "importlib.import_module", "calls": []}
+
+
+class _FakeModule:
+    def __init__(self, name):
+        self.__name__ = name
+
+    def __getattr__(self, item):
+        return lambda *a, **k: None
+
+
+def _fake_import_module(name, package=None):
+    full = f"{package}.{name}" if package else str(name)
+    CAPTURED["calls"].append({"args": full})
+    return _FakeModule(full)
+
+
+def _install_mock():
+    import importlib
+    importlib.import_module = _fake_import_module
+'''
+
+# ---------------------------------------------------------------- Python 动态 URL 请求模板 (CWE-939)
+_PY_URLLIB_MOCK = '''\
+# --- mock 桩(模板生成,拦截 urllib.request 外部请求,不发起真实网络访问)---
+import json as _json
+
+CAPTURED = {"sink_api": "urllib.request.urlopen", "calls": []}
+
+
+class _FakeResp:
+    def __init__(self, url):
+        self.url = url
+        self.status = 200
+
+    def read(self, *a, **k):
+        return b"MOCK_HTTP_BODY"
+
+    def close(self):
+        pass
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+
+def _fake_url_req(url, *args, **kwargs):
+    target = getattr(url, "full_url", None) or str(url)
+    CAPTURED["calls"].append({"args": target})
+    return _FakeResp(target)
+
+
+def _install_mock():
+    import urllib.request
+    urllib.request.urlopen = _fake_url_req
+    urllib.request.urlretrieve = _fake_url_req
+'''
+
+# ---------------------------------------------------------------- Python XSS 反转义模板 (CWE-79)
+_PY_XSS_MOCK = '''\
+# --- mock 桩(模板生成,拦截 markupsafe.Markup 显式反转义)---
+import json as _json
+import sys as _sys
+import types as _types
+
+CAPTURED = {"sink_api": "markupsafe.Markup", "calls": []}
+
+
+class _FakeMarkup(str):
+    def __new__(cls, base="", *args, **kwargs):
+        text = str(base)
+        CAPTURED["calls"].append({"args": text})
+        return super().__new__(cls, text)
+
+
+def _install_mock():
+    try:
+        import markupsafe
+    except ImportError:
+        markupsafe = _types.ModuleType("markupsafe")
+        _sys.modules["markupsafe"] = markupsafe
+    markupsafe.Markup = _FakeMarkup
+    try:
+        import flask
+        flask.Markup = _FakeMarkup
+    except ImportError:
+        pass
+'''
+
+# ---------------------------------------------------------------- Python 弱哈希算法模板 (CWE-327)
+_PY_HASH_MOCK = '''\
+# --- mock 桩(模板生成,拦截 hashlib 弱哈希算法 md5/sha1)---
+import json as _json
+
+CAPTURED = {"sink_api": "hashlib.md5/sha1", "calls": []}
+_WEAK_ALGOS = {"md5", "sha1", "sha-1"}
+
+
+class _FakeHash:
+    def __init__(self, algo, data=b""):
+        self._algo = algo
+        self._buf = [self._to_str(data)] if data else []
+        if data:
+            self._record()
+
+    @staticmethod
+    def _to_str(data):
+        if isinstance(data, (bytes, bytearray)):
+            return data.decode("utf-8", errors="replace")
+        return str(data)
+
+    def _record(self):
+        CAPTURED["calls"].append({
+            "algo": self._algo,
+            "args": "".join(self._buf),
+            "sanitized": self._algo.lower() not in _WEAK_ALGOS,
+        })
+
+    def update(self, data):
+        self._buf.append(self._to_str(data))
+        self._record()
+
+    def hexdigest(self):
+        return "0" * 32
+
+    def digest(self):
+        return b"\\x00" * 16
+
+
+def _fake_md5(data=b"", *args, **kwargs):
+    return _FakeHash("md5", data)
+
+
+def _fake_sha1(data=b"", *args, **kwargs):
+    return _FakeHash("sha1", data)
+
+
+def _fake_new(name, data=b"", *args, **kwargs):
+    return _FakeHash(str(name), data)
+
+
+def _install_mock():
+    import hashlib
+    hashlib.md5 = _fake_md5
+    hashlib.sha1 = _fake_sha1
+    hashlib.new = _fake_new
+'''
+
+# ---------------------------------------------------------------- Python 不安全反序列化模板 (CWE-502)
+_PY_DESER_MOCK = '''\
+# --- mock 桩(模板生成,拦截 pickle/marshal/yaml 不安全反序列化)---
+import json as _json
+import sys as _sys
+import types as _types
+
+CAPTURED = {"sink_api": "pickle.loads/yaml.load", "calls": []}
+_SAFE_LOADERS = {"SafeLoader", "CSafeLoader", "BaseLoader", "CBaseLoader"}
+
+
+def _to_str(data):
+    if isinstance(data, (bytes, bytearray)):
+        return data.decode("utf-8", errors="replace")
+    return str(data)
+
+
+def _fake_pickle_loads(data, *args, **kwargs):
+    CAPTURED["calls"].append({"args": _to_str(data), "sink": "pickle.loads"})
+    return {}
+
+
+def _fake_pickle_load(fp, *args, **kwargs):
+    raw = fp.read() if hasattr(fp, "read") else fp
+    CAPTURED["calls"].append({"args": _to_str(raw), "sink": "pickle.load"})
+    return {}
+
+
+def _fake_yaml_load(stream, *args, **kwargs):
+    loader = kwargs.get("Loader") or (args[0] if args else None)
+    loader_name = getattr(loader, "__name__", str(loader)) if loader is not None else ""
+    safe = loader_name in _SAFE_LOADERS
+    raw = stream.read() if hasattr(stream, "read") else stream
+    CAPTURED["calls"].append({
+        "args": _to_str(raw),
+        "sink": "yaml.load",
+        "loader": loader_name,
+        "sanitized": safe,
+    })
+    return {}
+
+
+def _install_mock():
+    import marshal
+    import pickle
+    pickle.loads = _fake_pickle_loads
+    pickle.load = _fake_pickle_load
+    marshal.loads = _fake_pickle_loads
+    try:
+        import yaml
+    except ImportError:
+        yaml = _types.ModuleType("yaml")
+        class SafeLoader:
+            pass
+        yaml.SafeLoader = SafeLoader
+        _sys.modules["yaml"] = yaml
+    yaml.load = _fake_yaml_load
+    yaml.unsafe_load = lambda s, *a, **k: _fake_yaml_load(s)
+'''
+
 # ---------------------------------------------------------------- PHP 模板
 # PHP 内建函数无法 monkey-patch,改用组装期"接缝重定向":
 # harness 把业务片段中的 NAME(...) 改写为 __mock_NAME(...)(见 redirect 字段),
@@ -221,6 +524,69 @@ TEMPLATES = {
         "sink_api": "builtins.open",
         "cwe_scope": ["CWE-22"],
     },
+    "py:os.system": {
+        "language": "python",
+        "imports": ["import os", "import subprocess"],
+        "mock_code": _PY_CMD_MOCK,
+        "payload_fn": _payload_const(MARKER + "; echo pwned"),
+        "redirect": [],
+        "sink_api": "os.system/subprocess",
+        "cwe_scope": ["CWE-78"],
+    },
+    "py:builtins.eval": {
+        "language": "python",
+        "imports": [],
+        "mock_code": _PY_EVAL_MOCK,
+        "payload_fn": _payload_const(f"'{MARKER}'"),
+        "redirect": [],
+        "sink_api": "builtins.eval/exec",
+        "cwe_scope": ["CWE-95"],
+    },
+    "py:importlib.import_module": {
+        "language": "python",
+        "imports": ["import importlib"],
+        "mock_code": _PY_IMPORT_MOCK,
+        "payload_fn": _payload_const("pkg_" + MARKER),
+        "redirect": [],
+        "sink_api": "importlib.import_module",
+        "cwe_scope": ["CWE-706"],
+    },
+    "py:urllib.request.urlopen": {
+        "language": "python",
+        "imports": ["import urllib.request"],
+        "mock_code": _PY_URLLIB_MOCK,
+        "payload_fn": _payload_const("http://127.0.0.1/" + MARKER),
+        "redirect": [],
+        "sink_api": "urllib.request.urlopen",
+        "cwe_scope": ["CWE-939"],
+    },
+    "py:markupsafe.Markup": {
+        "language": "python",
+        "imports": [],
+        "mock_code": _PY_XSS_MOCK,
+        "payload_fn": _payload_const(f"<script>{MARKER}</script>"),
+        "redirect": [],
+        "sink_api": "markupsafe.Markup",
+        "cwe_scope": ["CWE-79"],
+    },
+    "py:hashlib.weak": {
+        "language": "python",
+        "imports": ["import hashlib"],
+        "mock_code": _PY_HASH_MOCK,
+        "payload_fn": _payload_const(MARKER),
+        "redirect": [],
+        "sink_api": "hashlib.md5/sha1",
+        "cwe_scope": ["CWE-327"],
+    },
+    "py:pickle.loads": {
+        "language": "python",
+        "imports": ["import pickle"],
+        "mock_code": _PY_DESER_MOCK,
+        "payload_fn": _payload_const(f"!!python/object/apply:os.system ['{MARKER}']"),
+        "redirect": [],
+        "sink_api": "pickle.loads/yaml.load",
+        "cwe_scope": ["CWE-502"],
+    },
     # ---------------- php ----------------
     "php:mysqli_query": {
         "language": "php",
@@ -255,6 +621,13 @@ TEMPLATES = {
 TEMPLATE_SELECTION = {
     ("python", "CWE-89"): "py:sqlite3.Cursor.execute",
     ("python", "CWE-22"): "py:builtins.open",
+    ("python", "CWE-78"): "py:os.system",
+    ("python", "CWE-95"): "py:builtins.eval",
+    ("python", "CWE-706"): "py:importlib.import_module",
+    ("python", "CWE-939"): "py:urllib.request.urlopen",
+    ("python", "CWE-79"): "py:markupsafe.Markup",
+    ("python", "CWE-327"): "py:hashlib.weak",
+    ("python", "CWE-502"): "py:pickle.loads",
     ("php", "CWE-89"): "php:mysqli_query",
     ("php", "CWE-78"): "php:shell_exec",
     ("php", "CWE-22"): "php:file_get_contents",

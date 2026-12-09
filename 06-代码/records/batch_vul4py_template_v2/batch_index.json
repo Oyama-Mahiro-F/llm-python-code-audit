@@ -1,0 +1,125 @@
+[
+ {
+  "vuln_id": "CVE-2023-26145",
+  "cwes": [
+   "CWE-78"
+  ],
+  "repo": "https://github.com/dgilland/pydash",
+  "audit_files": [
+   "helpers.py",
+   "test_objects.py"
+  ],
+  "sast_alerts": 0,
+  "prepare_ok": true
+ },
+ {
+  "vuln_id": "CVE-2023-32309",
+  "cwes": [
+   "CWE-22"
+  ],
+  "repo": "https://github.com/facelessuser/pymdown-extensions",
+  "audit_files": [
+   "__meta__.py",
+   "snippets.py",
+   "test_snippets.py"
+  ],
+  "sast_alerts": 1,
+  "prepare_ok": true
+ },
+ {
+  "vuln_id": "CVE-2023-41040",
+  "cwes": [
+   "CWE-22"
+  ],
+  "repo": "https://github.com/gitpython-developers/GitPython",
+  "audit_files": [
+   "symbolic.py",
+   "test_refs.py"
+  ],
+  "sast_alerts": 0,
+  "prepare_ok": true
+ },
+ {
+  "vuln_id": "CVE-2024-47164",
+  "cwes": [
+   "CWE-22"
+  ],
+  "repo": "https://github.com/gradio-app/gradio",
+  "audit_files": [
+   "blocks.py",
+   "base.py",
+   "file_explorer.py",
+   "data_classes.py",
+   "exceptions.py",
+   "route_utils.py",
+   "routes.py",
+   "utils.py",
+   "test_file_explorer.py",
+   "test_routes.py",
+   "test_utils.py"
+  ],
+  "sast_alerts": 6,
+  "prepare_ok": true
+ },
+ {
+  "vuln_id": "CVE-2024-4941",
+  "cwes": [
+   "CWE-22"
+  ],
+  "repo": "https://github.com/gradio-app/gradio",
+  "audit_files": [
+   "base.py",
+   "json_component.py",
+   "data_classes.py",
+   "helpers.py",
+   "processing_utils.py",
+   "test_json.py",
+   "test_helpers.py",
+   "test_processing_utils.py"
+  ],
+  "sast_alerts": 4,
+  "prepare_ok": true
+ },
+ {
+  "vuln_id": "CVE-2024-51998",
+  "cwes": [
+   "CWE-22"
+  ],
+  "repo": "https://github.com/dgtlmoon/changedetection.io",
+  "audit_files": [
+   "__init__.py",
+   "test_security.py"
+  ],
+  "sast_alerts": 3,
+  "prepare_ok": true
+ },
+ {
+  "vuln_id": "CVE-2025-58180",
+  "cwes": [
+   "CWE-78"
+  ],
+  "repo": "https://github.com/OctoPrint/OctoPrint",
+  "audit_files": [
+   "events.py",
+   "test_events.py"
+  ],
+  "sast_alerts": 0,
+  "prepare_ok": true
+ },
+ {
+  "vuln_id": "CVE-2025-58438",
+  "cwes": [
+   "CWE-22"
+  ],
+  "repo": "https://github.com/jjjake/internetarchive",
+  "audit_files": [
+   "__version__.py",
+   "files.py",
+   "utils.py",
+   "test_files.py",
+   "test_utils.py"
+  ],
+  "sast_alerts": 0,
+  "prepare_ok": true
+ }
+]

@@ -1,0 +1,288 @@
+{
+ "aggregate": {
+  "n_vulns": 8,
+  "total_candidates": 14,
+  "TP": 2,
+  "FP": 0,
+  "Unconfirmed": 12,
+  "vulns_with_tp_on_truth": 1
+ },
+ "per_vuln": [
+  {
+   "vuln_id": "CVE-2023-26145",
+   "cwes": [
+    "CWE-78"
+   ],
+   "repo": "https://github.com/dgilland/pydash",
+   "sast_alerts": 0,
+   "llm_alerts": null,
+   "counts": {
+    "TP": 0,
+    "FP": 0,
+    "Unconfirmed": 0
+   },
+   "tp_on_truth_file": false
+  },
+  {
+   "vuln_id": "CVE-2023-32309",
+   "cwes": [
+    "CWE-22"
+   ],
+   "repo": "https://github.com/facelessuser/pymdown-extensions",
+   "sast_alerts": 1,
+   "llm_alerts": null,
+   "counts": {
+    "TP": 0,
+    "FP": 0,
+    "Unconfirmed": 1
+   },
+   "tp_on_truth_file": false
+  },
+  {
+   "vuln_id": "CVE-2023-41040",
+   "cwes": [
+    "CWE-22"
+   ],
+   "repo": "https://github.com/gitpython-developers/GitPython",
+   "sast_alerts": 0,
+   "llm_alerts": null,
+   "counts": {
+    "TP": 0,
+    "FP": 0,
+    "Unconfirmed": 0
+   },
+   "tp_on_truth_file": false
+  },
+  {
+   "vuln_id": "CVE-2024-47164",
+   "cwes": [
+    "CWE-22"
+   ],
+   "repo": "https://github.com/gradio-app/gradio",
+   "sast_alerts": 6,
+   "llm_alerts": null,
+   "counts": {
+    "TP": 0,
+    "FP": 0,
+    "Unconfirmed": 6
+   },
+   "tp_on_truth_file": false
+  },
+  {
+   "vuln_id": "CVE-2024-4941",
+   "cwes": [
+    "CWE-22"
+   ],
+   "repo": "https://github.com/gradio-app/gradio",
+   "sast_alerts": 4,
+   "llm_alerts": null,
+   "counts": {
+    "TP": 2,
+    "FP": 0,
+    "Unconfirmed": 2
+   },
+   "tp_on_truth_file": true
+  },
+  {
+   "vuln_id": "CVE-2024-51998",
+   "cwes": [
+    "CWE-22"
+   ],
+   "repo": "https://github.com/dgtlmoon/changedetection.io",
+   "sast_alerts": 3,
+   "llm_alerts": null,
+   "counts": {
+    "TP": 0,
+    "FP": 0,
+    "Unconfirmed": 3
+   },
+   "tp_on_truth_file": false
+  },
+  {
+   "vuln_id": "CVE-2025-58180",
+   "cwes": [
+    "CWE-78"
+   ],
+   "repo": "https://github.com/OctoPrint/OctoPrint",
+   "sast_alerts": 0,
+   "llm_alerts": null,
+   "counts": {
+    "TP": 0,
+    "FP": 0,
+    "Unconfirmed": 0
+   },
+   "tp_on_truth_file": false
+  },
+  {
+   "vuln_id": "CVE-2025-58438",
+   "cwes": [
+    "CWE-22"
+   ],
+   "repo": "https://github.com/jjjake/internetarchive",
+   "sast_alerts": 0,
+   "llm_alerts": null,
+   "counts": {
+    "TP": 0,
+    "FP": 0,
+    "Unconfirmed": 0
+   },
+   "tp_on_truth_file": false
+  }
+ ],
+ "per_alert": [
+  {
+   "vuln_id": "CVE-2023-32309",
+   "alert_id": "A-001",
+   "cwe": "CWE-939",
+   "verdict": "Unconfirmed",
+   "reason": "payload 执行抛错(TypeError: download() missing 1 required positional argument: 'url'),未能到达危险操作点;不等同于漏洞不存在",
+   "file": "snippets.py",
+   "mock_template": "py:urllib.request.urlopen",
+   "exit_code": 0,
+   "stdout_tail": "@@RESULT@@{\"captured\": {\"sink_api\": \"urllib.request.urlopen\", \"calls\": []}, \"payload\": \"http://127.0.0.1/zxq-demo-marker\", \"error\": \"TypeError: download() missi"
+  },
+  {
+   "vuln_id": "CVE-2024-47164",
+   "alert_id": "A-001",
+   "cwe": "CWE-327",
+   "verdict": "Unconfirmed",
+   "reason": "harness 运行失败(exit=1),疑似环境/组装问题:...3\u0000,\u0000 \u0000i\u0000n\u0000 \u0000<\u0000m\u0000o\u0000d\u0000u\u0000l\u0000e\u0000>\u0000\n\u0000\n\u0000 \u0000 \u0000 \u0000 \u0000f\u0000i\u0000l\u0000e\u0000:\u0000 \u0000B\u0000i\u0000n\u0000a\u0000r\u0000y\u0000I\u0000O\u0000,\u0000\n\u0000\n\u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000^\u0000^\u0000^\u0000^\u0000^\u0000^\u0000^\u0000^\u0000\n\u0000\n\u0000N\u0000a\u0000m\u0000e\u0000E\u0000r\u0000r\u0000o\u0000r\u0000:\u0000 \u0000n\u0000a\u0000m\u0000e\u0000 \u0000'\u0000B\u0000i\u0000n\u0000a\u0000r\u0000y\u0000I\u0000O\u0000'\u0000 \u0000i\u0000s\u0000 \u0000n\u0000o\u0000t\u0000 \u0000d\u0000e\u0000f\u0000i\u0000n\u0000e\u0000d\u0000\n\u0000\n\u0000",
+   "file": "route_utils.py",
+   "mock_template": "py:hashlib.weak",
+   "exit_code": 1,
+   "stdout_tail": "\n"
+  },
+  {
+   "vuln_id": "CVE-2024-47164",
+   "alert_id": "A-002",
+   "cwe": null,
+   "verdict": "Unconfirmed",
+   "reason": "流水线前段失败:sink_line_not_in_any_function",
+   "file": "",
+   "mock_template": null,
+   "exit_code": null,
+   "stdout_tail": ""
+  },
+  {
+   "vuln_id": "CVE-2024-47164",
+   "alert_id": "A-003",
+   "cwe": "CWE-79",
+   "verdict": "Unconfirmed",
+   "reason": "payload 执行抛错(NameError: name 'markupsafe' is not defined),未能到达危险操作点;不等同于漏洞不存在",
+   "file": "routes.py",
+   "mock_template": "py:markupsafe.Markup",
+   "exit_code": 0,
+   "stdout_tail": "@@RESULT@@{\"captured\": {\"sink_api\": \"markupsafe.Markup\", \"calls\": []}, \"payload\": \"<script>zxq-demo-marker</script>\", \"error\": \"NameError: name 'markupsafe' is "
+  },
+  {
+   "vuln_id": "CVE-2024-47164",
+   "alert_id": "A-004",
+   "cwe": "CWE-706",
+   "verdict": "Unconfirmed",
+   "reason": "harness 运行失败(exit=1),疑似环境/组装问题:... \u0000M\u0000o\u0000d\u0000u\u0000l\u0000e\u0000T\u0000y\u0000p\u0000e\u0000 \u0000|\u0000 \u0000N\u0000o\u0000n\u0000e\u0000:\u0000\n\u0000\n\u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000^\u0000^\u0000^\u0000^\u0000\n\u0000\n\u0000N\u0000a\u0000m\u0000e\u0000E\u0000r\u0000r\u0000o\u0000r\u0000:\u0000 \u0000n\u0000a\u0000m\u0000e\u0000 \u0000'\u0000P\u0000a\u0000t\u0000h\u0000'\u0000 \u0000i\u0000s\u0000 \u0000n\u0000o\u0000t\u0000 \u0000d\u0000e\u0000f\u0000i\u0000n\u0000e\u0000d\u0000\n\u0000\n\u0000",
+   "file": "utils.py",
+   "mock_template": "py:importlib.import_module",
+   "exit_code": 1,
+   "stdout_tail": "\n"
+  },
+  {
+   "vuln_id": "CVE-2024-47164",
+   "alert_id": "A-005",
+   "cwe": "CWE-95",
+   "verdict": "Unconfirmed",
+   "reason": "harness 运行失败(exit=1),疑似环境/组装问题:... \u0000M\u0000o\u0000d\u0000u\u0000l\u0000e\u0000T\u0000y\u0000p\u0000e\u0000 \u0000|\u0000 \u0000N\u0000o\u0000n\u0000e\u0000:\u0000\n\u0000\n\u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000^\u0000^\u0000^\u0000^\u0000\n\u0000\n\u0000N\u0000a\u0000m\u0000e\u0000E\u0000r\u0000r\u0000o\u0000r\u0000:\u0000 \u0000n\u0000a\u0000m\u0000e\u0000 \u0000'\u0000P\u0000a\u0000t\u0000h\u0000'\u0000 \u0000i\u0000s\u0000 \u0000n\u0000o\u0000t\u0000 \u0000d\u0000e\u0000f\u0000i\u0000n\u0000e\u0000d\u0000\n\u0000\n\u0000",
+   "file": "utils.py",
+   "mock_template": "py:builtins.eval",
+   "exit_code": 1,
+   "stdout_tail": "\n"
+  },
+  {
+   "vuln_id": "CVE-2024-47164",
+   "alert_id": "A-006",
+   "cwe": "CWE-95",
+   "verdict": "Unconfirmed",
+   "reason": "harness 运行失败(exit=1),疑似环境/组装问题:... \u0000M\u0000o\u0000d\u0000u\u0000l\u0000e\u0000T\u0000y\u0000p\u0000e\u0000 \u0000|\u0000 \u0000N\u0000o\u0000n\u0000e\u0000:\u0000\n\u0000\n\u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000^\u0000^\u0000^\u0000^\u0000\n\u0000\n\u0000N\u0000a\u0000m\u0000e\u0000E\u0000r\u0000r\u0000o\u0000r\u0000:\u0000 \u0000n\u0000a\u0000m\u0000e\u0000 \u0000'\u0000P\u0000a\u0000t\u0000h\u0000'\u0000 \u0000i\u0000s\u0000 \u0000n\u0000o\u0000t\u0000 \u0000d\u0000e\u0000f\u0000i\u0000n\u0000e\u0000d\u0000\n\u0000\n\u0000",
+   "file": "utils.py",
+   "mock_template": "py:builtins.eval",
+   "exit_code": 1,
+   "stdout_tail": "\n"
+  },
+  {
+   "vuln_id": "CVE-2024-4941",
+   "alert_id": "A-001",
+   "cwe": "CWE-327",
+   "verdict": "Unconfirmed",
+   "reason": "harness 运行失败(exit=1),疑似环境/组装问题:...i\u0000n\u0000t\u0000 \u0000=\u0000 \u00001\u00002\u00008\u0000)\u0000 \u0000-\u0000>\u0000 \u0000s\u0000t\u0000r\u0000:\u0000\n\u0000\n\u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000^\u0000^\u0000^\u0000^\u0000\n\u0000\n\u0000N\u0000a\u0000m\u0000e\u0000E\u0000r\u0000r\u0000o\u0000r\u0000:\u0000 \u0000n\u0000a\u0000m\u0000e\u0000 \u0000'\u0000P\u0000a\u0000t\u0000h\u0000'\u0000 \u0000i\u0000s\u0000 \u0000n\u0000o\u0000t\u0000 \u0000d\u0000e\u0000f\u0000i\u0000n\u0000e\u0000d\u0000\n\u0000\n\u0000",
+   "file": "processing_utils.py",
+   "mock_template": "py:hashlib.weak",
+   "exit_code": 1,
+   "stdout_tail": "\n"
+  },
+  {
+   "vuln_id": "CVE-2024-4941",
+   "alert_id": "A-002",
+   "cwe": "CWE-327",
+   "verdict": "TP",
+   "reason": "payload 已到达危险操作点(共 1 次调用被拦截),且未净化——污点数据未处理即进入危险操作,漏洞成立",
+   "file": "processing_utils.py",
+   "mock_template": "py:hashlib.weak",
+   "exit_code": 0,
+   "stdout_tail": "@@RESULT@@{\"captured\": {\"sink_api\": \"hashlib.md5/sha1\", \"calls\": [{\"algo\": \"sha1\", \"args\": \"zxq-demo-marker\", \"sanitized\": false}]}, \"payload\": \"zxq-demo-marker"
+  },
+  {
+   "vuln_id": "CVE-2024-4941",
+   "alert_id": "A-003",
+   "cwe": "CWE-327",
+   "verdict": "TP",
+   "reason": "payload 已到达危险操作点(共 1 次调用被拦截),且未净化——污点数据未处理即进入危险操作,漏洞成立",
+   "file": "processing_utils.py",
+   "mock_template": "py:hashlib.weak",
+   "exit_code": 0,
+   "stdout_tail": "@@RESULT@@{\"captured\": {\"sink_api\": \"hashlib.md5/sha1\", \"calls\": [{\"algo\": \"sha1\", \"args\": \"zxq-demo-marker\", \"sanitized\": false}]}, \"payload\": \"zxq-demo-marker"
+  },
+  {
+   "vuln_id": "CVE-2024-4941",
+   "alert_id": "A-004",
+   "cwe": "CWE-327",
+   "verdict": "Unconfirmed",
+   "reason": "payload 执行抛错(AttributeError: '_FakeHash' object has no attribute 'block_size'),未能到达危险操作点;不等同于漏洞不存在",
+   "file": "processing_utils.py",
+   "mock_template": "py:hashlib.weak",
+   "exit_code": 0,
+   "stdout_tail": "@@RESULT@@{\"captured\": {\"sink_api\": \"hashlib.md5/sha1\", \"calls\": []}, \"payload\": \"zxq-demo-marker\", \"error\": \"AttributeError: '_FakeHash' object has no attribut"
+  },
+  {
+   "vuln_id": "CVE-2024-51998",
+   "alert_id": "A-001",
+   "cwe": "CWE-706",
+   "verdict": "Unconfirmed",
+   "reason": "payload 执行抛错(NameError: name 'pkgutil' is not defined),未能到达危险操作点;不等同于漏洞不存在",
+   "file": "__init__.py",
+   "mock_template": "py:importlib.import_module",
+   "exit_code": 0,
+   "stdout_tail": "@@RESULT@@{\"captured\": {\"sink_api\": \"importlib.import_module\", \"calls\": [{\"args\": \"pkg_zxq-demo-marker\"}]}, \"payload\": \"pkg_zxq-demo-marker\", \"error\": \"NameErro"
+  },
+  {
+   "vuln_id": "CVE-2024-51998",
+   "alert_id": "A-002",
+   "cwe": "CWE-706",
+   "verdict": "Unconfirmed",
+   "reason": "payload 执行抛错(TypeError: find_processors() takes 0 positional arguments but 1 was given),未能到达危险操作点;不等同于漏洞不存在",
+   "file": "__init__.py",
+   "mock_template": "py:importlib.import_module",
+   "exit_code": 0,
+   "stdout_tail": "@@RESULT@@{\"captured\": {\"sink_api\": \"importlib.import_module\", \"calls\": []}, \"payload\": \"pkg_zxq-demo-marker\", \"error\": \"TypeError: find_processors() takes 0 po"
+  },
+  {
+   "vuln_id": "CVE-2024-51998",
+   "alert_id": "A-003",
+   "cwe": "CWE-706",
+   "verdict": "Unconfirmed",
+   "reason": "payload 执行抛错(AttributeError: 'str' object has no attribute '__name__'),未能到达危险操作点;不等同于漏洞不存在",
+   "file": "__init__.py",
+   "mock_template": "py:importlib.import_module",
+   "exit_code": 0,
+   "stdout_tail": "@@RESULT@@{\"captured\": {\"sink_api\": \"importlib.import_module\", \"calls\": []}, \"payload\": \"pkg_zxq-demo-marker\", \"error\": \"AttributeError: 'str' object has no att"
+  }
+ ]
+}
